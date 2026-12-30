@@ -17,7 +17,11 @@ Six illustrated games for little hands. Tap a picture to begin, tap the koala fo
 
 ## On a phone or tablet
 
-Open the [game](https://wiltaylor.github.io/liv-game/) in a browser. For a home screen icon, use **Add to Home Screen** or the browser’s install option. Keep the first visit online while the game downloads its pictures, voices and sounds. Once the browser has saved them, the game can open offline. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+Scan this card with your phone camera or [open the game](https://wiltaylor.github.io/liv-game/) in a browser.
+
+<a href="docs/play-on-phone.png"><img src="docs/play-on-phone.png" alt="QR code for Olivia’s Play Garden" width="280"></a>
+
+For a home screen icon, use **Add to Home Screen** or the browser’s install option. Keep the first visit online while the game downloads its pictures, voices and sounds. Once the browser has saved them, the game can open offline. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
 
 The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. It saves the drawing and garden in this browser only. All artwork, audio and fonts are served with the game.
 
