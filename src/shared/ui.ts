@@ -1,0 +1,83 @@
+const icons = {
+  sound: '<path fill="currentColor" d="M3 11q0-2 2-2h4l6-5q2-1 2 1v22q0 2-2 1l-6-5H5q-2 0-2-2z"/><path d="M21 11q4 5 0 10m3.8-14q8 9 0 18"/>',
+  muted: '<path fill="currentColor" d="M3 11q0-2 2-2h4l6-5q2-1 2 1v22q0 2-2 1l-6-5H5q-2 0-2-2z"/><path d="m22 12 7 8m0-8-7 8"/>',
+  home: '<path fill="currentColor" stroke-width="2" d="M2.5 15 14 4q2-2 4 0l11.5 11q1.5 2-1 2H26v9q0 2-2 2h-5v-8h-6v8H8q-2 0-2-2v-9H3.5q-2.5 0-1-2Z"/>',
+  undo: '<path d="M12 5 4 12l8 7M6 12h11q11 0 11 8t-11 7h-5"/>',
+  redo: '<path d="m20 5 8 7-8 7m6-7H15Q4 12 4 20t11 7h5"/>',
+  clear: '<path d="M4 7h24m-16 0V4h8v3M7 8l1.5 19q.2 2 3 2h9q3 0 3-2L25 8m-12 5 .5 10m5-10L18 23"/>',
+  again: '<path d="M27 14a11 11 0 1 0-1 8M27 5v10H17"/>',
+  tick: '<path stroke="white" stroke-width="4.5" d="m6 16 7 7L26 9"/>',
+  hand: '<path fill="#fff9e6" stroke="#774b38" stroke-width="2" d="M9 17V5c0-4.6 5.5-4.6 5.5 0v8q2-3 5-1 4-2 5 2 5-1 4 6l-2 8q-.6 2-3 2h-9q-2 0-4-2L3 19c-2-3 1.2-6 4-3l2 2z"/>',
+}
+
+export function icon(name: keyof typeof icons) {
+  return '<svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + icons[name] + '</svg>'
+}
+
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
+  const node = document.createElement(tag)
+  node.className = className
+  if (text) node.textContent = text
+  return node
+}
+
+export function button(label: string, className: string, action?: () => void) {
+  const node = el('button', className)
+  node.type = 'button'
+  node.setAttribute('aria-label', label)
+  if (action) node.addEventListener('click', action)
+  return node
+}
+
+export function image(name: string, className = '', alt = '') {
+  const img = el('img', className)
+  img.src = './art/' + name + '.webp'
+  img.alt = alt
+  img.draggable = false
+  return img
+}
+
+export function shuffle<T>(items: readonly T[]) {
+  const list = [...items]
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[list[i], list[j]] = [list[j], list[i]]
+  }
+  return list
+}
+
+export function animate(node: HTMLElement, name: string) {
+  node.classList.remove(name)
+  void node.offsetWidth
+  node.classList.add(name)
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+export function burst(target: HTMLElement, motif = 'stars', count = 10) {
+  const box = target.getBoundingClientRect()
+  const x = box.left + box.width / 2
+  const y = box.top + box.height / 2
+  const colours = ['#ffcd30', '#ff7f9c', '#6fdeb3', '#fff9c4', '#ae8bf9']
+  const parent = document.getElementById('effects')!
+  if (parent.childElementCount > 50) return
+  const still = reducedMotion.matches
+  for (let i = 0; i < count; i++) {
+    const piece = el('i', 'spark ' + motif)
+    piece.style.backgroundColor = colours[i % colours.length]
+    const angle = Math.PI * 2 * (i + Math.random() / 2) / count
+    const radius = Math.min(167, Math.max(56, box.width * 0.7)) * (0.85 + Math.random() * 0.4)
+    const dx = Math.cos(angle) * radius
+    const dy = Math.sin(angle) * radius
+    piece.style.left = x + (still ? dx : 0) + 'px'
+    piece.style.top = y + (still ? dy : 0) + 'px'
+    parent.append(piece)
+    const frames = still ? [{ opacity: 1 }, { opacity: 0 }] : [
+      { transform: 'scale(.4)', opacity: 0 },
+      { transform: 'translate(' + dx * .72 + 'px,' + (dy * .72 - 15) + 'px) scale(1.1) rotate(58deg)', opacity: 1, offset: .34 },
+      { transform: 'translate(' + dx + 'px,' + (dy + 15) + 'px) scale(.45) rotate(140deg)', opacity: 0 },
+    ]
+    const animation = piece.animate(frames, { duration: 580 + Math.random() * 310, easing: 'ease-out' })
+    animation.onfinish = () => piece.remove()
+  }
+}
