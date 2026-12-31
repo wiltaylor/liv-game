@@ -4,18 +4,38 @@ const version = prefix + '__VERSION__'
 const files = /* files */ []
 const root = self.registration.scope
 
+async function previousCaches() {
+  const keys = await caches.keys()
+  return keys.filter(key => key.startsWith(prefix) && key !== version)
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll(files.map(path => new Request(new URL(path, root), { cache: 'reload' })))
-  ))
+  event.waitUntil((async () => {
+    const cache = await caches.open(version)
+    await cache.addAll(files.map(path => new Request(new URL(path, root), { cache: 'reload' })))
+
+    // Retire the origin-wide app ID on the next refresh, even with other tabs open.
+    // Ordinary updates still wait for the previous session to finish.
+    for (const key of await previousCaches()) {
+      const old = await caches.open(key)
+      const manifest = await old.match(new URL('manifest.webmanifest', root))
+      const data = await manifest?.json().catch(() => null)
+      if (data?.id !== './') continue
+
+      // A refresh during activation may still have HTML referencing the old bundles.
+      for (const request of await old.keys()) {
+        if (!request.url.startsWith(root + 'assets/') || await cache.match(request)) continue
+        const bundle = await old.match(request)
+        if (bundle) await cache.put(request, bundle)
+      }
+      await self.skipWaiting()
+    }
+  })())
 })
 
-// Let the previous session finish before switching versions.
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const keys = await caches.keys()
-    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== version)
-      .map(key => caches.delete(key)))
+    await Promise.all((await previousCaches()).map(key => caches.delete(key)))
     await self.clients.claim()
   })())
 })

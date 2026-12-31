@@ -21,7 +21,14 @@ Scan this card with your phone camera or [open the game](https://wiltaylor.githu
 
 <a href="docs/play-on-phone.png"><img src="docs/play-on-phone.png" alt="QR code for Olivia’s Play Garden" width="280"></a>
 
-For a home screen icon, use **Add to Home Screen** or the browser’s install option. Keep the first visit online while the game downloads its pictures, voices and sounds. Once the browser has saved them, the game can open offline. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+Tap **Install** in the top left of the game menu. In a short landscape window, look for the download arrow. The game never asks to install while a child is playing.
+
+- **Android** — In Chrome, tap **Install app** and confirm. If Chrome hasn’t offered the prompt, use its **⋮** menu, choose **Install and create shortcut** or **Add to Home screen**, then **Install**.
+- **iPhone and iPad** — In Safari, tap **Share**, then **Add to Home Screen**. Look under **View More** if needed. Turn on **Open as Web App** if shown and tap **Add**.
+
+Open the new **Play Garden** koala icon once while online. Let the pictures, voices and sounds download before going offline. Later, all six games can open without a connection. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+
+If you visited before the Install button was added, leave the game online for a few seconds and refresh. An older installation may need to be added again because Play Garden now has its own app ID. Check the new icon works before removing an old one and keep site data if prompted.
 
 The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. It saves the drawing and garden in this browser only. All artwork, audio and fonts are served with the game.
 
@@ -48,7 +55,8 @@ For local offline testing, open the preview on `localhost`. Service workers requ
 
 - `src/main.ts` registers the games and handles the menu, hash navigation and browser Back.
 - `src/games/` holds the game logic, layout and animations. Bunny and Shape Match share the matching rules.
-- `src/shared/` handles sounds, the koala, idle hints, effects and local saves.
+- `src/shared/` handles installation, sounds, the koala, idle hints, effects and local saves.
+- `public/manifest.webmanifest` uses `/liv-game/` as its stable app ID. A relative ID resolves from the origin, so `./` would collide with other games on the same GitHub Pages domain.
 - [Artwork notes](docs/artwork.md) describe the illustration sheets and assets. The locally served Fredoka and DynaPuff fonts are covered by the licences in `public/`.
 - `scripts/build-worker.mjs` lists the final build files and gives each release its own offline cache. Close open game tabs and reopen the game online to pick up a new installed version.
 

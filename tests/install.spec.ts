@@ -1,0 +1,146 @@
+import { devices, expect, test, type Page } from '@playwright/test'
+
+const install = (page: Page) => page.getByRole('button', { name: 'Install Play Garden' })
+
+test('the installed app has its own identity, launch path and working home screen icons', async ({ page, browserName }) => {
+  await page.goto('./')
+  const app = await page.evaluate(async () => {
+    const manifestURL = document.querySelector<HTMLLinkElement>('link[rel="manifest"]')!.href
+    const manifest = await (await fetch(manifestURL)).json()
+    const icons = manifest.icons.map(({ src }: { src: string }) => new URL(src, manifestURL).href)
+    icons.push(document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')!.href)
+    const sizes = await Promise.all(icons.map(async (src: string) => {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      return [img.naturalWidth, img.naturalHeight]
+    }))
+    return {
+      id: new URL(manifest.id, location.origin).href,
+      start: new URL(manifest.start_url, manifestURL).href,
+      scope: new URL(manifest.scope, manifestURL).href,
+      display: manifest.display,
+      sizes,
+    }
+  })
+  const url = page.url()
+  expect(app).toMatchObject({ id: url, start: url, scope: url, display: 'standalone' })
+  expect(app.sizes).toEqual(expect.arrayContaining([[180, 180], [192, 192], [512, 512]]))
+  if (browserName === 'chromium') {
+    const chrome = await page.context().newCDPSession(page)
+    const { manifest, errors } = await chrome.send('Page.getAppManifest')
+    expect(errors).toEqual([])
+    expect(manifest).toMatchObject({ id: url, startUrl: url, scope: url })
+  }
+})
+
+test('an upgrade keeps old bundles available during refresh and leaves other apps alone', async ({ page, context }) => {
+  // Simulate an older tab that's still open when a new tab loads the update.
+  const oldTab = await context.newPage()
+  await oldTab.route('**/old-session', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
+  await oldTab.goto('./old-session')
+  const previous = await oldTab.evaluate(async () => {
+    const key = 'play-garden:' + new URL('./', location.href).href + ':old'
+    const old = await caches.open(key)
+    await old.put('./manifest.webmanifest', new Response('{"id":"./"}'))
+    await old.put('./assets/old.js', new Response('old bundle'))
+    await caches.open('play-garden:' + location.origin + '/another-game/:old')
+    return key
+  })
+  await page.goto('./')
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  const result = await page.evaluate(async () => ({
+    keys: await caches.keys(),
+    bundle: await (await caches.match('./assets/old.js'))?.text(),
+  }))
+  expect(result.keys).not.toContain(previous)
+  expect(result.keys).toContain('play-garden:' + new URL(page.url()).origin + '/another-game/:old')
+  expect(result.bundle).toBe('old bundle')
+})
+
+test.describe('Android', () => {
+  test.use({ userAgent: devices['Pixel 7'].userAgent })
+
+  test('installation is opt-in, handles a delayed prompt and allows a retry after dismissal', async ({ page }) => {
+    await page.goto('./')
+    const offer = (outcome: 'accepted' | 'dismissed') => page.evaluate(result => {
+      const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+        prompt: async () => { document.title = result },
+        userChoice: Promise.resolve({ outcome: result }),
+      })
+      window.dispatchEvent(event)
+      return event.defaultPrevented
+    }, outcome)
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeHidden()
+    await install(page).click()
+    await expect(dialog).toContainText('Chrome')
+    expect(await offer('dismissed')).toBe(true)
+    const confirm = dialog.getByRole('button', { name: 'Install app' })
+    await expect(confirm).toBeVisible()
+    await expect(page).toHaveTitle('Olivia’s Play Garden')
+    await confirm.click()
+    await expect(page).toHaveTitle('dismissed')
+    await expect(dialog).toBeHidden()
+    await install(page).click()
+    await expect(confirm).toBeHidden()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await page.getByRole('button', { name: 'My Garden' }).click()
+    expect(await offer('accepted')).toBe(true)
+    await expect(install(page)).toBeHidden()
+    await page.getByRole('button', { name: 'Home' }).click()
+    await install(page).click()
+    await confirm.click()
+    await expect(page).toHaveTitle('accepted')
+    await expect(install(page)).toBeHidden()
+  })
+
+  test('installing from the browser menu closes the instructions', async ({ page }) => {
+    await page.goto('./')
+    await install(page).click()
+    await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')))
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(install(page)).toBeHidden()
+  })
+})
+
+test.describe('Apple mobile devices', () => {
+  test.use({ userAgent: devices['iPhone 13'].userAgent })
+
+  test('shows the Safari steps and keeps the game accessible after closing', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    await page.goto('./')
+    if (test.info().project.use.hasTouch) await install(page).tap()
+    else await install(page).click()
+    const dialog = page.getByRole('dialog', { name: 'Install Play Garden' })
+    await expect(dialog).toContainText('Share')
+    await expect(dialog).toContainText('Add to Home Screen')
+    await expect(dialog).toContainText('Open as Web App')
+    await expect(dialog).toBeInViewport({ ratio: .98 })
+    await page.setViewportSize({ width: 568, height: 320 })
+    await expect(dialog).toBeInViewport({ ratio: .98 })
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    await page.getByRole('button', { name: 'Bubble Pop' }).click()
+    await expect(install(page)).toBeHidden()
+  })
+
+  test('an iPad requesting desktop sites still gets Safari instructions', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperties(navigator, {
+      userAgent: { value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) Safari' },
+      platform: { value: 'MacIntel' },
+      maxTouchPoints: { value: 5 },
+    }))
+    await page.goto('./')
+    await install(page).click()
+    await expect(page.getByRole('dialog')).toContainText('Add to Home Screen')
+  })
+
+  test('a home screen launch never offers to install again', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+    await page.goto('./')
+    await expect(page.getByRole('navigation')).toBeVisible()
+    await expect(install(page)).toBeHidden()
+  })
+})

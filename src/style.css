@@ -83,14 +83,83 @@ h1 { margin: 0; font-weight: 700; }
 }
 .round[hidden] { display: none; }
 .round svg { width: 56%; height: 56%; }
-.sound, .home {
+.sound, .home, .install {
   position: absolute;
   z-index: 5;
   top: var(--top);
 }
 .sound { right: var(--right); }
-.home { left: var(--left); }
+.home, .install { left: var(--left); }
 .round:active:not(:disabled) { transform: translateY(3px) scale(.94); }
+
+.install {
+  display: flex;
+  justify-content: center;
+  gap: .12em;
+  font-size: clamp(44px, 6.3vmin, 58px);
+  height: 1em;
+  width: auto;
+  padding: 0 .32em 0 .24em;
+  border-radius: 1em;
+}
+.install svg { width: .46em; height: .46em; }
+.install span { font-size: .39em; font-weight: 600; }
+.install-dialog {
+  width: min(398px, 100vw - var(--left) - var(--right));
+  max-width: none;
+  max-height: calc(100dvh - var(--top) - var(--bottom));
+  padding: 0;
+  border: 4px solid white;
+  border-radius: 30px;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 5px 0 #ead9b9, 0 12px 36px #2743394d;
+  text-align: center;
+  overscroll-behavior: contain;
+}
+.install-dialog::backdrop { background: #1e394a75; }
+.install-card { padding: 24px clamp(18px, 5vw, 30px) 26px; }
+.install-icon { width: 80px; margin: 0 auto; border-radius: 24%; }
+.install-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f5ecd6;
+  border-radius: 50%;
+}
+.install-close svg { width: 26px; }
+.install-dialog h2 { margin: 16px 0 0; font: 600 clamp(21px, 6vw, 27px)/1.2 DynaPuff, sans-serif; }
+.install-instructions { font-size: 18px; line-height: 1.3; }
+.install-steps { padding-left: 1.3em; text-align: left; }
+.install-steps li + li { margin-top: .6em; }
+.install-steps li::marker { color: #237650; font-weight: 650; }
+.install-steps strong { font-weight: 600; }
+.install-steps svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.13em; }
+.install-note { margin: 12px 0 0; }
+.install-steps + .install-note { border-top: 2px solid #efdfc4; padding-top: 14px; font-size: 16px; }
+.install-confirm {
+  margin-top: 20px;
+  padding: 12px 32px;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 40px;
+  background: #227951;
+  box-shadow: 0 4px #155637;
+}
+.install-confirm:active { transform: translateY(3px); box-shadow: 0 1px #155637; }
+@media (max-height: 500px) {
+  .install-card { padding: 16px 24px; }
+  .install-icon { display: none; }
+  .install-dialog h2 { margin: 4px 36px 14px; font-size: 20px; }
+  .install-instructions { font-size: 16px; }
+  .install-steps li + li { margin-top: .35em; }
+  .install-steps + .install-note { padding-top: 10px; font-size: 15px; }
+}
 
 /* The masthead and illustrations share the same scale as the board. */
 .menu {
@@ -283,6 +352,19 @@ h1 { margin: 0; font-weight: 700; }
   :root { --control: 46px; --edge: 10px; }
   .menu { width: min(82vw, 128dvh); }
   .butterfly { width: 6vw; }
+}
+@media (max-width: 369px) {
+  .install { gap: .08em; padding: 0 .24em 0 .17em; }
+  .install span { font-size: .34em; }
+}
+@media (max-width: 659px) and (min-aspect-ratio: 1/2) and (max-aspect-ratio: 4/5) {
+  #app:has(.install:not([hidden])) .bee { display: none; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-aspect-ratio: 2/1) {
+  .install { width: 1em; padding: 0; }
+  .install span { display: none; }
+  .install svg { width: .54em; height: .54em; }
+  #app:has(.install:not([hidden])) .menu { max-width: calc(100vw - var(--left) - var(--right) - 96px); }
 }
 
 .effects { position: fixed; inset: 0; z-index: 15; pointer-events: none; }

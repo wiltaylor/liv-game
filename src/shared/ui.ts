@@ -1,4 +1,7 @@
 const icons = {
+  install: '<path d="M16 3v17m-7-7 7 7 7-7M5 20v5q0 3 3 3h16q3 0 3-3v-5"/>',
+  share: '<path stroke-width="2.5" d="M16 19V3m-6 6 6-6 6 6m-1 5h4q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V16q0-2 2-2h4"/>',
+  close: '<path stroke-width="4" d="m8 8 16 16M24 8 8 24"/>',
   sound: '<path fill="currentColor" d="M3 11q0-2 2-2h4l6-5q2-1 2 1v22q0 2-2 1l-6-5H5q-2 0-2-2z"/><path d="M21 11q4 5 0 10m3.8-14q8 9 0 18"/>',
   muted: '<path fill="currentColor" d="M3 11q0-2 2-2h4l6-5q2-1 2 1v22q0 2-2 1l-6-5H5q-2 0-2-2z"/><path d="m22 12 7 8m0-8-7 8"/>',
   home: '<path fill="currentColor" stroke-width="2" d="M2.5 15 14 4q2-2 4 0l11.5 11q1.5 2-1 2H26v9q0 2-2 2h-5v-8h-6v8H8q-2 0-2-2v-9H3.5q-2.5 0-1-2Z"/>',

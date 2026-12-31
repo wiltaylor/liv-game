@@ -1,6 +1,7 @@
 import './style.css'
 import './games/games.css'
 import { sound } from './shared/audio'
+import { installButton } from './shared/install'
 import { Scene } from './shared/scene'
 import { animate, button, el, icon, image } from './shared/ui'
 import { playBubbles } from './games/bubbles'
@@ -87,7 +88,7 @@ function menu() {
   }
   group.append(masthead, choices)
   const butterfly = image('butterfly', 'butterfly')
-  root.append(group, butterfly)
+  root.append(group, butterfly, installButton)
   scene.guide(() => choices.querySelector('button')!, 10500)
   if (previous) document.getElementById('play-' + previous)?.focus({ preventScroll: true })
   previous = undefined

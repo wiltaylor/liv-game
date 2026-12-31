@@ -3,7 +3,7 @@
   "short_name": "Play Garden",
   "description": "Six little games to explore at your own pace.",
   "lang": "en-AU",
-  "id": "./",
+  "id": "/liv-game/",
   "scope": "./",
   "start_url": "./",
   "display": "standalone",
