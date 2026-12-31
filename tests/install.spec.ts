@@ -209,6 +209,25 @@ test.describe('Apple mobile devices', () => {
   })
 })
 
+test('an installed game waits for activation before offering to reopen', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.goto('./')
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  // Simulate a browser that announces the new controller during activation.
+  await page.evaluate(() => {
+    const worker = Object.assign(new EventTarget(), { state: 'activating' })
+    Object.defineProperty(navigator.serviceWorker, 'controller', { value: worker })
+    navigator.serviceWorker.dispatchEvent(new Event('controllerchange'))
+  })
+  await expect(page.getByRole('button', { name: 'Check for updates' })).toBeVisible()
+  await page.evaluate(() => {
+    const worker = navigator.serviceWorker.controller!
+    Object.assign(worker, { state: 'activated' })
+    worker.dispatchEvent(new Event('statechange'))
+  })
+  await expect(page.getByRole('button', { name: 'Update ready' })).toBeVisible()
+})
+
 test('a new offline version waits for the menu and preserves the saved town', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
   await page.goto('./#town')

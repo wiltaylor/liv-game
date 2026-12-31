@@ -33,19 +33,26 @@ if (import.meta.env.PROD && workers) {
     void register().catch(() => { /* The games still work online without an offline cache. */ })
   })
 
-  workers.addEventListener('controllerchange', () => {
+  workers.addEventListener('controllerchange', async () => {
     const next = workers.controller
-    if (!next) return
-    if (current && current !== next) {
-      // A complete update is now available. Never interrupt a game or an
-      // unfinished paint stroke, even when another window did the updating.
-      newVersion = true
-      updateButton.classList.add('ready')
-      updateButton.title = 'Update ready'
-      updateButton.setAttribute('aria-label', 'Update ready')
-      if (dialog.open) location.reload()
-    }
+    if (!next || current === next) return
+    const previous = current
     current = next
+    if (!previous) return
+    // WebKit can change controllers before the worker finishes activating.
+    // Reloading at that point can leave the new page stuck mid-activation.
+    try {
+      await activated(next)
+    } catch {
+      return
+    }
+    if (next !== current) return
+    newVersion = true
+    updateButton.classList.add('ready')
+    updateButton.title = 'Update ready'
+    updateButton.setAttribute('aria-label', 'Update ready')
+    // Only a parent still checking on the menu requested an immediate reload.
+    if (dialog.open) location.reload()
   })
 }
 
