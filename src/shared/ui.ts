@@ -1,4 +1,5 @@
 const icons = {
+  gallery: '<rect x="3" y="3" width="10" height="10" rx="2"/><rect x="19" y="3" width="10" height="10" rx="2"/><rect x="3" y="19" width="10" height="10" rx="2"/><rect x="19" y="19" width="10" height="10" rx="2"/>',
   previous: '<path d="m20 6-10 10 10 10" stroke-width="5"/>',
   next: '<path d="m12 6 10 10-10 10" stroke-width="5"/>',
   page: '<path fill="#fffdf5" d="M5 5q0-2 2-2h12l8 8v16q0 2-2 2H7q-2 0-2-2Z"/><path d="M18 4v8h8M11 20h10m-5-5v10"/>',

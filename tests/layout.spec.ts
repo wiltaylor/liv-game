@@ -6,7 +6,7 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
     [768, 1024], [1024, 768], [480, 320], [568, 320], [844, 390], [1366, 768],
   ]
   await page.goto('./')
-  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo']) {
+  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo', 'colouring']) {
     if (game !== 'menu') await page.evaluate(hash => { location.hash = hash }, game)
     await expect(page.locator('#app')).toHaveAttribute('data-page', game)
     await page.evaluate(() => document.fonts.ready)
@@ -15,13 +15,13 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
       const problems = await page.evaluate(async () => {
         await new Promise(requestAnimationFrame)
         const issues = []
-        for (const control of document.querySelectorAll<HTMLElement>('button:not([hidden]), canvas, h1')) {
+        for (const control of document.querySelectorAll<HTMLElement>('button:not([hidden]), canvas, .colour-paper, h1')) {
           const { left, top, right, bottom, width, height } = control.getBoundingClientRect()
           const label = control.getAttribute('aria-label') || control.className
           if (left < -1 || top < -1 || right > innerWidth + 1 || bottom > innerHeight + 1) {
             issues.push(label + ' clipped')
           }
-          if (control.matches('button, canvas')) {
+          if (control.matches('button, canvas, .colour-paper')) {
             if (Math.min(width, height) < 36) issues.push(label + ' too small')
             const hit = document.elementFromPoint(left + width / 2, top + height / 2)
             if (!control.contains(hit)) issues.push(label + ' obscured')
@@ -32,6 +32,22 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
       expect(problems, game + ' at ' + width + '×' + height).toEqual([])
     }
   }
+})
+
+test('the installed menu and colouring book are usable in a small split window', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.setViewportSize({ width: 360, height: 390 })
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Show me a game' }).click()
+  await expect(page.locator('.choice .hand')).toBeVisible()
+  await page.getByRole('button', { name: 'Colouring In' }).click()
+  const paper = page.locator('.colour-paper')
+  await expect(paper).toBeInViewport({ ratio: 1 })
+  expect((await paper.boundingBox())!.width).toBeGreaterThan(170)
+  await page.getByRole('button', { name: 'blue' }).click()
+  const face = page.getByRole('button', { name: 'Face', exact: true })
+  await face.click()
+  await expect(face).toHaveAttribute('aria-description', 'blue')
 })
 
 test('the speaker and Home work with motion on, even during a celebration', async ({ page }) => {

@@ -1,0 +1,211 @@
+#app[data-page="colouring"] {
+  --title: #df486d;
+  background: #9debcf url('/art/crayon-table.webp') center / 100% 100% no-repeat;
+}
+
+/* The paper and the crayon box sit together on the same craft table. */
+.colouring {
+  --space: clamp(6px, 2.6cqmin, 24px);
+  --key: clamp(40px, min(13cqh, 7cqw), 84px);
+  --crayon: clamp(42px, min(19cqh, 8.8cqw), 134px);
+  --side: min(94cqh, 52cqw, 900px);
+  width: min(98cqw, 200cqh, 1710px);
+  display: grid;
+  grid-template-areas: 'paper nav' 'paper crayons' 'paper tools';
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+  gap: var(--space) 4cqmin;
+  justify-items: center;
+}
+.colour-paper {
+  grid-area: paper;
+  position: relative;
+  align-self: center;
+  isolation: isolate;
+  width: var(--side);
+  aspect-ratio: 1;
+  border-radius: 6%;
+  background: white;
+  box-shadow: inset 0 0 0 .65cqmin #fff7e1, 0 .65cqmin #eed8ab, 0 1.2cqmin #fff9eb,
+              0 1.9cqmin #ed9873, 0 2.4cqmin 3cqmin #3c75565c;
+  touch-action: none;
+}
+.colour-paper::before, .colour-paper::after {
+  content: '';
+  position: absolute;
+  width: 18%;
+  height: 6.5%;
+  rotate: -36deg;
+  border-radius: 4%;
+  background: repeating-linear-gradient(100deg, #ffbd5a 0 10%, #ffdb8b 10% 20%);
+  box-shadow: 0 1px 2px #88512720;
+  pointer-events: none;
+}
+.colour-paper::before { left: -1.7%; top: 2.7%; }
+.colour-paper::after { right: -1.7%; bottom: 2.7%; }
+.colour-paper > svg { position: absolute; inset: 1%; width: 98%; height: 98%; pointer-events: auto; }
+.colour-paper > svg * { pointer-events: none; }
+.colour-paper [data-area] { pointer-events: all; cursor: pointer; }
+.colour-paper [data-area]:focus { outline: none; }
+.colour-paper [data-area]:focus-visible {
+  stroke: #862dce;
+  stroke-width: 6;
+  stroke-dasharray: 7 4;
+}
+.colour-hint, .colour-splash { position: absolute; pointer-events: none; }
+.colour-hint { z-index: 2; }
+.colour-hint .hand { left: -1vmin; top: -.5vmin; }
+.colour-splash {
+  width: 15%; aspect-ratio: 1;
+  border-radius: 50%; border: .95cqmin solid white;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 .2cqmin #b6876244;
+  animation: ink-spread .42s ease-out forwards;
+}
+@keyframes ink-spread { from { scale: .18; } to { scale: 1.18; opacity: 0; } }
+.colour-nav, .colour-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .85em;
+  font-size: calc(.2 * var(--key));
+}
+.colour-nav { grid-area: nav; align-self: end; width: 100%; }
+.colour-tools { grid-area: tools; align-self: start; }
+.colour-nav button, .colour-tools button {
+  width: var(--key);
+  height: var(--key);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fffbee;
+  border: max(2px, .42cqmin) solid white;
+  border-radius: 50%;
+  box-shadow: 0 .6cqmin #e4c28a, 0 1.1cqmin 1.3cqmin #1b614833;
+}
+.colour-tools button:disabled svg { opacity: .36; }
+.colour-nav button:active, .colour-tools button:active:not(:disabled) { scale: .93; }
+.colour-nav svg, .colour-tools svg { width: 58%; height: 58%; }
+.colour-tools .colour-clear { color: #cc5053; background: #ffe1cb; }
+.colour-eraser svg { width: 74%; height: 74%; }
+.colour-eraser[aria-pressed="true"] { outline: .7cqmin solid #7f478c; background: #ffdcf5; }
+.colour-nav .turn-page { color: #fffef9; background: #169f9b; box-shadow: 0 .6cqmin #117d78, 0 1cqmin 1.5cqmin #1b614833; }
+.colour-nav .browse-colouring {
+  width: min(100% - 2.4 * var(--key), 3.65 * var(--key));
+  border-radius: var(--key);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48em;
+  color: #844296;
+  font-size: calc(var(--key) * .34);
+  font-weight: 600;
+  line-height: 1;
+}
+.browse-colouring svg { width: 1.4em; height: 1.4em; flex: none; }
+.colour-page-info { display: grid; justify-items: center; gap: .12em; }
+.colour-name { font-size: .82em; white-space: nowrap; }
+.colour-count { font-size: .75em; }
+.browse-colouring.coloured { background: #fff19f; }
+.crayons {
+  grid-area: crayons;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--crayon);
+  padding: calc(.17 * var(--crayon)) calc(.1 * var(--crayon)) calc(.1 * var(--crayon));
+  gap: calc(.14 * var(--crayon)) 0;
+  background: #fff7d9;
+  border: max(2px, .5cqmin) solid #fffdf1;
+  width: 100%;
+  border-radius: calc(.37 * var(--crayon));
+  box-shadow: 0 .75cqmin #f4b356, 0 1.35cqmin 1.9cqmin #28593842;
+}
+.crayon { display: grid; place-items: center; touch-action: none; }
+.wax {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(81%, .72 * var(--crayon));
+  height: 71%;
+  margin-top: auto;
+  background:
+    linear-gradient(to right, #49184026, #ffffff55 23%, #ffffff1a 51%, transparent 68%, #43133133),
+    linear-gradient(var(--wax) 0 10%, #ffffff8c 10% 16%, transparent 16% 79%, #ffffff8c 79% 85%, transparent 85%),
+    var(--wax);
+  border-radius: 12% 12% 18% 18%;
+  box-shadow: inset 0 -.45cqmin #36142d26, 0 .32cqmin .55cqmin #70341830;
+  transition: translate .16s ease-out;
+}
+.wax::before {
+  content: '';
+  position: absolute;
+  width: 91%;
+  height: 43%;
+  bottom: 97%;
+  background: linear-gradient(to right, #63153d30, #ffffff50 34%, #ffffff03 62%, #56152b25), var(--wax);
+  clip-path: polygon(0 100%, 0 73%, 32% 7%, 40% 0, 60% 0, 68% 7%, 100% 73%, 100% 100%);
+}
+.wax svg { display: none; width: 77%; height: 77%; filter: drop-shadow(0 1px 2px #42183f80); }
+.crayon[aria-pressed="true"] .wax { translate: 0 -15%; }
+.crayon[aria-pressed="true"] svg { display: block; }
+.crayon:active .wax { scale: .94; }
+@media (hover: hover) {
+  .crayon:hover .wax { translate: 0 -15%; }
+  .colour-paper [data-area]:hover { stroke: #873154; }
+}
+.colouring-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.colouring-list .colour-thumbnail { background: white; padding: 4%; aspect-ratio: 1; }
+.colour-thumbnail svg { width: 100%; height: 100%; }
+@media (max-width: 540px) { .colouring-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .colour-splash { display: none; } }
+
+@container (aspect-ratio >= 1.18) and (width >= 440px) and ((width < 600px) or (height < 280px)) {
+  .colouring { --side: min(94cqh, 49cqw); --crayon: clamp(36px, 15cqh, 66px); --space: 6px; }
+  .crayons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .colour-nav, .colour-tools { gap: 5px; }
+  .colour-name { display: none; }
+  .colour-count { font-size: 1em; }
+}
+@container (aspect-ratio < 1.18) or (width < 440px) {
+  .colouring {
+    --space: clamp(6px, 2.6cqmin, 22px);
+    --key: clamp(37px, min(14cqw, 8.2cqh), 84px);
+    --crayon: clamp(39px, min(21cqw, 11cqh), 134px);
+    --side: min(98cqw, 98cqh - 2 * var(--key) - 2.58 * var(--crayon) - 3 * var(--space), 990px);
+    width: min(99cqw, 79cqh, 1010px);
+    grid-template-areas: 'nav' 'paper' 'crayons' 'tools';
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+    gap: var(--space);
+  }
+  .colour-paper { margin-bottom: 1.3cqmin; }
+}
+@container (aspect-ratio >= .68) and ((aspect-ratio < 1.18) or (width < 440px)) {
+  .colouring {
+    --key: clamp(36px, min(10cqw, 8.8cqh), 69px);
+    --crayon: clamp(36px, 9cqh, 105px);
+    --side: min(98cqw, 97cqh - var(--key) - 2.58 * var(--crayon) - 2 * var(--space), 880px);
+    --space: clamp(6px, 2cqmin, 14px);
+    width: min(100cqw, max(287px, 75cqh), 900px);
+    grid-template-areas: 'nav tools' 'paper paper' 'crayons crayons';
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto;
+  }
+  .colour-nav, .colour-tools { gap: .45em; }
+  .colour-page-info { display: none; }
+  .browse-colouring svg { width: 1.65em; height: 1.65em; }
+  .colour-nav .browse-colouring { width: min(2.2 * var(--key), 100% - 2.25 * var(--key)); }
+}
+/* In a small split window put the crayons beside the picture so the
+   controls don't use up most of the available drawing space. */
+@container (height < 400px) and (aspect-ratio >= .94) and ((aspect-ratio < 1.18) or (width < 440px)) {
+  .colouring {
+    --key: clamp(36px, 11cqw, 48px);
+    --side: min(55cqw, 94cqh - var(--key) - var(--space));
+    --crayon: max(36px, (94cqh - var(--key) - 2 * var(--space)) / 4.7);
+    width: 100cqw;
+    grid-template-areas: 'nav tools tools' 'paper paper crayons';
+    grid-template-columns: 1fr auto 42cqw;
+  }
+  .crayons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

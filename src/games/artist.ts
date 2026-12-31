@@ -1,3 +1,4 @@
+import { picturePicker, saveWarning } from '../shared/picture-picker'
 import './artist.css'
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
@@ -63,36 +64,7 @@ function start(scene: Scene, book: Sketchbook) {
   let unit = 1
   let dirty = false
 
-  // A scrolling chooser uses regular clicks so a swipe can't select an item.
-  const chooser = el('dialog', 'picture-picker')
-  const title = el('h2', '')
-  title.id = 'picker-title'
-  chooser.setAttribute('aria-labelledby', title.id)
-  const close = button('Close', 'round picker-close', () => chooser.close())
-  close.innerHTML = icon('close')
-  const download = button('Download starred picture', 'round picker-download', savePicture)
-  download.title = 'Download starred picture'
-  download.innerHTML = icon('install')
-  const grid = el('div', 'picture-list')
-  const heading = el('header', 'picker-heading')
-  heading.append(download, title, close)
-  chooser.append(heading, grid)
-  chooser.addEventListener('click', e => { if (e.target === chooser) chooser.close() })
-  chooser.addEventListener('close', () => {
-    if (!chooser.open) {
-      chooser.remove()
-      grid.replaceChildren()
-    }
-  })
-
-  function showPicker(name: string, kind: string) {
-    title.textContent = name
-    grid.className = 'picture-list ' + kind
-    download.hidden = kind !== 'picture-pages' || !book.current.starred
-    document.body.append(chooser)
-    chooser.showModal()
-    grid.scrollTop = 0
-  }
+  const { chooser, grid, download, showPicker } = picturePicker(scene, 'Download starred picture', savePicture)
 
   function commit() {
     if (!dirty) return
@@ -176,8 +148,7 @@ function start(scene: Scene, book: Sketchbook) {
   pages.append(count)
   pager.append(previous, pages, next)
   toolbar.append(star, pager, add, history)
-  const warning = el('div', 'save-warning', 'This browser couldn’t save your changes. Keep the game open.')
-  warning.setAttribute('role', 'status')
+  const warning = saveWarning()
   book.onSaveError = () => { warning.hidden = false }
 
   function step(direction: number) {
@@ -220,8 +191,7 @@ function start(scene: Scene, book: Sketchbook) {
         if (sticker && !sticker.complete) sticker.addEventListener('load', paintPreview, { once: true })
       }
     }
-    showPicker('My pictures', 'picture-pages')
-    grid.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
+    showPicker('My pictures', 'picture-pages', book.current.starred)
   }
 
   // Keep a copy outside browser storage. Use the original paper shape even
@@ -431,8 +401,6 @@ function start(scene: Scene, book: Sketchbook) {
   window.addEventListener('pagehide', commit, { signal })
   signal.addEventListener('abort', () => {
     observer.disconnect()
-    chooser.close()
-    chooser.remove()
     book.onSaveError = undefined
     commit()
   })

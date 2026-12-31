@@ -493,3 +493,35 @@ Use case: illustration-story. A single square full-bleed picture book game backg
 ```
 
 </details>
+
+## Colouring In
+
+The 36 original [line drawings](../src/games/colouring) are SVG shapes written in TypeScript. Each named region can take a crayon colour. Small details such as whiskers and eyes let taps through to the region underneath. The gallery and PNG downloads use the same shapes as the game.
+
+The built-in image generation tool created the menu cover and craft table in [public/art](../public/art).
+
+### Butterfly cover
+
+`colouring.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. A joyful single full bleed 3:2 landscape menu illustration for a new colouring book game for a three year old. Top down close up of a warm white slightly textured paper page with one very large adorable smiling BUTTERFLY in a children's colouring book. The butterfly has four big rounded wings like petals, a happy yellow body with dot eyes, tiny smile, rosy cheeks and two curly antennae. Very clear bold smooth dark warm brown outlines. The two left wings are already coloured in with beautiful bright coral pink, sunny yellow and turquoise crayon, the upper right wing is partially coloured pink, the lower right wing is uncoloured, white inside with just an outline and one heart. Make it clear this is a page in the middle of being coloured. At the right edge, a CHUNKY PINK WAX CRAYON coming diagonally from bottom right towards the wing, tip just touching the pink area. At the left edge a stubby yellow and aqua wax crayon, one partly cropped. A few scattered tiny stars, small hearts, a little scribble of blue on the page. Hints of mint green desktop in two corners. Centred, simple bold silhouette, readable even as a tiny icon, main butterfly with some margin above and below it. Whimsical, handcrafted professional Australian picture-book illustration, gorgeous rich gouache and dry crayon grain, luminous candy colours, soft shadows, daylight, inviting. Beautiful and charming, no text, no characters from media, no letters or numbers on the crayons, no logo, no people, no hands, no borders, no interface. No paint palette or paintbrush.
+```
+
+</details>
+
+### Crayon table
+
+`crayon-table.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Single full bleed square background painting for a colourful toddler's colouring book website. Straight overhead flat-lay. Mint green craft table with softly mottled turquoise gouache paper texture, gorgeous sunny soft light from top left. The essential middle 84 percent is plain calm pale mint. Just a few gorgeously painted chunky wax crayons lying on the table around the outer edges, cropped off by the image edges, small cheerful pencil scribbles in between. Show only two grouped crayons at the left lower edge (coral pink and golden yellow) and a pair of lovely blue and purple crayons at the right upper edge. Chunky wrinkled paper wrappers with double bands and no text or logos, waxy tips. Loose little doodles of hearts, squiggly dashes, a small sketch of a daisy in white wax, a yellow star drawn with a crayon here and there along the very outside side edges of the table. Whimsical, polished traditional mixed media children's picture book illustration with painterly paper texture, bright gouache colours, dry crayon strokes, soft convincing shadows, pale luminous mint. No page, no paper sheet, no sketchbook, no palette, no paint, no UI, no human, no numbers, no words, no frame or borders, quiet open blank centre and blank top centre. Not photorealistic.
+```
+
+</details>

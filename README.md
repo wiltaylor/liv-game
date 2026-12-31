@@ -2,9 +2,9 @@
 
 [Play in your browser](https://wiltaylor.github.io/liv-game/)
 
-Nine illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices or time limits.
+Ten illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices or time limits.
 
-[![The garden menu with a koala and nine illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
+[![The garden menu with a koala and ten illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
 
 | Game | How to play |
 | --- | --- |
@@ -17,12 +17,14 @@ Nine illustrated games for little hands. Touch a picture to begin, tap the koala
 | [Cheeky Parrot](https://wiltaylor.github.io/liv-game/#parrot) | Find the parrot and touch it to send it flying to the next picture. Look for new hiding places each time you revisit the six scenes. |
 | [Tiny Town](https://wiltaylor.github.io/liv-game/#town) | Tap a building, then tap a plot or drag the building into town. Use trees to clear a plot. Watch the bunny, koala and fox park and deliver things between buildings. |
 | [X & O](https://wiltaylor.github.io/liv-game/#xo) | Two people share one screen. Take turns putting a piece in an empty square. Make a line of three across, down or diagonally. Tap **Play again** to swap who goes first. |
+| [Colouring In](https://wiltaylor.github.io/liv-game/#colouring) | Pick a crayon and tap a shape to fill it. Use the arrows or the grid to choose from 36 pictures, including Cheeky Parrot. |
 
 <p>
-  <a href="https://wiltaylor.github.io/liv-game/#garden"><img src="docs/again.webp" width="24%" alt="The big pink Again button among three flowers"></a>
-  <a href="https://wiltaylor.github.io/liv-game/#artist"><img src="docs/artist.webp" width="24%" alt="A starred drawing with a rainbow, Cheeky Parrot and a bunny"></a>
-  <a href="https://wiltaylor.github.io/liv-game/#town"><img src="docs/town.webp" width="24%" alt="The koala picking up apples from a farm in Tiny Town"></a>
-  <a href="https://wiltaylor.github.io/liv-game/#xo"><img src="docs/xo.webp" width="24%" alt="Three X pieces in a winning diagonal"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#garden"><img src="docs/again.webp" width="19%" alt="The big pink Again button among three flowers"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#artist"><img src="docs/artist.webp" width="19%" alt="A starred drawing with a rainbow, Cheeky Parrot and a bunny"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#town"><img src="docs/town.webp" width="19%" alt="The koala picking up apples from a farm in Tiny Town"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#xo"><img src="docs/xo.webp" width="19%" alt="Three X pieces in a winning diagonal"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#colouring"><img src="docs/colouring.webp" width="19%" alt="A butterfly with heart-shaped spots and a box of twelve crayons"></a>
 </p>
 
 ## Olivia’s picture book
@@ -32,6 +34,12 @@ Nine illustrated games for little hands. Touch a picture to begin, tap the koala
 - Tap the page with a **+** for a new sheet. Use the arrows to turn pages or tap the page number to see all the pictures.
 - The book keeps the last 20 pictures you worked on, plus every starred picture. A blank sheet uses no picture slot. If you draw on a starred page, the game makes an editable copy and keeps the original safe. Tap the gold star again to remove that protection.
 - For a copy you can keep outside the app, open a starred page, tap its page number and use the download arrow at the top left of **My pictures**. This saves a PNG on your device.
+
+## Colouring In
+
+- Pick one of 12 crayons and touch any part of a picture to fill it right up to the outline. Tap again with a different colour to change it. The eraser turns a shape white.
+- Tap the grid between the arrows to see all 36 pictures with their colours. Each page saves automatically on this device. The book opens at the last picture you used.
+- The bin clears just the current picture. **Undo** brings the colours back. To keep a PNG, open the grid after colouring and tap the download arrow in the top left.
 
 ## On a phone or tablet
 
@@ -44,7 +52,7 @@ Tap **Install** in the top left of the game menu. In a short landscape window, l
 - **Android** — In Chrome, tap **Install app** and confirm. If Chrome hasn’t offered the prompt, use its **⋮** menu, choose **Install and create shortcut** or **Add to Home screen**, then **Install**.
 - **iPhone and iPad** — In Safari, tap **Share**, then **Add to Home Screen**. Look under **View More** if needed. Turn on **Open as Web App** if shown and tap **Add**.
 
-Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All nine games can then open without a connection.
+Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All ten games can then open without a connection.
 
 The installed game asks to open in full screen. On devices that open it in a window and support [full screen after a tap](https://web.dev/learn/pwa/app-design), use the four corners button at the top left of the menu. Some phones keep the status bar visible.
 
@@ -56,7 +64,7 @@ Tap **Update** on the main menu. On smaller screens, look for the two circular a
 
 If your installed game predates the Update button, open it while online, give it time to download, then fully close and reopen it.
 
-The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. The picture book, town, garden and sound preference stay in the current browser or installed app on this device. They survive normal updates. Clearing app or site data removes them, including starred pictures. All artwork, audio and fonts are served with the game.
+The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. The picture book, colouring pages, town, garden and sound preference stay in the current browser or installed app on this device. They survive normal updates. Clearing app or site data removes them, including starred pictures. All artwork, audio and fonts are served with the game.
 
 ## Run locally
 

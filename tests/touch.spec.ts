@@ -80,3 +80,40 @@ test('the final watering and a quick second contact cannot restart the garden by
   await expect(again).toBeHidden()
   await expect(page.getByRole('button', { name: /^Plant a seed/ })).toHaveCount(3)
 })
+
+test('colouring allows a resting thumb and a near miss without painting across a slide', async ({ page, browserName }) => {
+  await page.goto('./#colouring')
+  const paper = page.locator('.colour-paper > svg')
+  const wing = page.getByRole('button', { name: 'Left upper wing' })
+  const { x, y, width } = (await paper.boundingBox())!
+  const line = y + width * .36
+  const edge = await wing.evaluate((wing, { x, line }) => {
+    for (let left = x; left < x + 100; left++) {
+      if (document.elementFromPoint(left, line) === wing) return left
+    }
+    throw new Error('Wing missing')
+  }, { x, line })
+  await page.touchscreen.tap(x + 6, y + 6)
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled()
+  const finger = { x: edge - 6, y: line, id: 2 }
+  if (browserName === 'chromium') {
+    const cdp = await page.context().newCDPSession(page)
+    const thumb = { x: 3, y: 130, id: 1 }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [thumb] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [thumb, finger] })
+    await expect(wing).toHaveAttribute('aria-description', 'pink')
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove', touchPoints: [thumb, { ...finger, x: x + width / 2 }],
+    })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  } else {
+    await page.touchscreen.tap(finger.x, finger.y)
+  }
+  await expect(wing).toHaveAttribute('aria-description', 'pink')
+  await expect(paper.locator('[aria-description="pink"]')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Undo' }).tap()
+  await expect(paper.locator('[aria-description="pink"]')).toHaveCount(0)
+  // A tap on the little black eye still colours the face around it.
+  await page.touchscreen.tap(x + width * 137 / 320, y + width * 122 / 320)
+  await expect(page.getByRole('button', { name: 'Face', exact: true })).toHaveAttribute('aria-description', 'pink')
+})
