@@ -1,4 +1,12 @@
 const icons = {
+  previous: '<path d="m20 6-10 10 10 10" stroke-width="5"/>',
+  next: '<path d="m12 6 10 10-10 10" stroke-width="5"/>',
+  page: '<path fill="#fffdf5" d="M5 5q0-2 2-2h12l8 8v16q0 2-2 2H7q-2 0-2-2Z"/><path d="M18 4v8h8M11 20h10m-5-5v10"/>',
+  book: '<path fill="#fff" d="M2 6Q9 3 16 8q7-5 14-2v20q-7-3-14 1Q9 23 2 26Z"/><path d="M16 8v19"/>',
+  favourite: '<path stroke-width="2.3" d="M14 4q2-4 4 0l3.2 6.6 7.2 1q4 .6 1 3.5l-5.1 5.1 1.2 7.1q.7 4-3 2L16 26l-6.5 3.3q-3.7 2-3-2l1.2-7.1-5.1-5.1q-3-2.9 1-3.5l7.2-1Z"/>',
+  eraser: '<g stroke="#754751" stroke-width="2.2"><path fill="#ff8da6" d="m3 18 13-14q2-2 4 0l8 7q2 2 0 4L16 28H10L3 22q-2-2 0-4Z"/><path fill="#ffedd4" d="m3 18 4-4 12 11-3 3h-6l-7-6q-2-2 0-4Z"/><path d="M16 28h13"/></g>',
+  more: '<g fill="currentColor" stroke="none"><circle cx="5" cy="16" r="3.5"/><circle cx="16" cy="16" r="3.5"/><circle cx="27" cy="16" r="3.5"/></g>',
+  update: '<path d="M4 14a12 12 0 0 1 21-6l3 4M28 4v8h-8M28 18A12 12 0 0 1 7 24l-3-4M4 28v-8h8"/>',
   expand: '<path d="M12 5H5v7M20 5h7v7M5 20v7h7m8 0h7v-7"/>',
   shrink: '<path d="M5 12h7V5m15 7h-7V5M5 20h7v7m15-7h-7v7"/>',
   install: '<path d="M16 3v17m-7-7 7 7 7-7M5 20v5q0 3 3 3h16q3 0 3-3v-5"/>',

@@ -98,6 +98,30 @@ test('only a windowed app offers a full screen button and games stay in full scr
   await expect(install(page)).toBeHidden()
 })
 
+test('parents can check for updates on the installed menu and retry after going offline', async ({ page, context }) => {
+  const update = page.getByRole('button', { name: 'Check for updates' })
+  await page.goto('./')
+  await expect(update).toBeHidden()
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.reload()
+  await update.click()
+  const dialog = page.getByRole('dialog', { name: 'Update Play Garden' })
+  await expect(dialog).toContainText('up to date')
+  await dialog.getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('button', { name: 'Tiny Town' }).click()
+  await expect(update).toBeHidden()
+  await page.getByRole('button', { name: 'Home' }).click()
+  await context.setOffline(true)
+  await update.click()
+  await expect(dialog).toContainText('still play offline')
+  await context.setOffline(false)
+  await dialog.getByRole('button', { name: 'Try again' }).click()
+  await expect(dialog).toContainText('up to date')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+})
+
 test.describe('Android', () => {
   test.use({ userAgent: devices['Pixel 7'].userAgent })
 
@@ -183,4 +207,25 @@ test.describe('Apple mobile devices', () => {
     await expect(page.getByRole('navigation')).toBeVisible()
     await expect(install(page)).toBeHidden()
   })
+})
+
+test('a new offline version waits for the menu and preserves the saved town', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.goto('./#town')
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  await page.getByRole('button', { name: 'Open plot 2' }).click()
+  await page.evaluate(async () => {
+    // A different worker URL triggers a real service worker change in this isolated browser.
+    const changed = new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }))
+    await navigator.serviceWorker.register('./sw.js?next')
+    await changed
+  })
+  const ready = page.getByRole('button', { name: 'Update ready' })
+  await expect(ready).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Fruit shop 2' })).toBeVisible()
+  await page.getByRole('button', { name: 'Home' }).click()
+  await expect(ready).toBeVisible()
+  await Promise.all([page.waitForEvent('load'), ready.click()])
+  await page.getByRole('button', { name: 'Tiny Town' }).click()
+  await expect(page.getByRole('button', { name: 'Fruit shop 2' })).toBeVisible()
 })

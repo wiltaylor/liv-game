@@ -84,13 +84,14 @@ h1 { margin: 0; font-weight: 700; }
 }
 .round[hidden] { display: none; }
 .round svg { width: 56%; height: 56%; }
-.sound, .home, .install, .fullscreen {
+.sound, .home, .menu-actions {
   position: absolute;
   z-index: 5;
   top: var(--top);
 }
 .sound { right: var(--right); }
-.home, .install, .fullscreen { left: var(--left); }
+.home, .menu-actions { left: var(--left); }
+.menu-actions { display: flex; gap: max(8px, 1.2vmin); align-items: center; }
 .round:active:not(:disabled) { transform: translateY(3px) scale(.94); }
 
 .install {
@@ -105,6 +106,21 @@ h1 { margin: 0; font-weight: 700; }
 }
 .install svg { width: .46em; height: .46em; }
 .install span { font-size: .39em; font-weight: 600; }
+.update.ready { background: #ffef90; color: #0f634e; }
+.update.ready::after {
+  content: '';
+  position: absolute;
+  top: -.08em;
+  right: -.05em;
+  width: .26em;
+  height: .26em;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  background: #e73d65;
+}
+.fullscreen:not([hidden]) + .update { width: 1em; padding: 0; }
+.fullscreen:not([hidden]) + .update span { display: none; }
+.fullscreen:not([hidden]) + .update svg { width: .54em; height: .54em; }
 .install-dialog {
   width: min(398px, 100vw - var(--left) - var(--right));
   max-width: none;
@@ -163,9 +179,13 @@ h1 { margin: 0; font-weight: 700; }
 }
 
 /* The masthead and illustrations share the same scale as the board. */
+#app[data-page="menu"] {
+  --usable-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
 .menu {
-  width: min(85vw, 146vh, 1440px);
-  width: min(85vw, 146dvh, 1440px);
+  width: min(86vw, 109vh, 1340px);
+  width: min(86vw, 1.09 * var(--usable-height), 1340px);
   container-type: inline-size;
   margin-bottom: 3vh;
   position: relative;
@@ -222,6 +242,7 @@ h1 { margin: 0; font-weight: 700; }
   position: absolute;
   bottom: -1.2cqw;
   width: 17.3%;
+  min-height: 38px;
   left: 1.1%;
   z-index: 3;
 }
@@ -242,20 +263,17 @@ h1 { margin: 0; font-weight: 700; }
 .butterfly {
   position: absolute;
   width: clamp(58px, 8.2vmin, 112px);
-  left: 9%;
-  top: 67%;
+  left: 1.2%;
+  top: 55%;
   transform: rotate(-13deg);
   animation: hover-friend 6s ease-in-out infinite reverse;
 }
 .choices {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 2.25cqw 2cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4cqw;
 }
-/* Four games above three centred games. */
-.choice:nth-child(5) { grid-column: 2 / span 2; }
 .choice {
-  grid-column: span 2;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -263,7 +281,7 @@ h1 { margin: 0; font-weight: 700; }
   align-items: stretch;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.25;
+  aspect-ratio: 1.44;
   border-radius: 2.6cqw;
   border: .56cqw solid var(--cream);
   background: var(--cream);
@@ -279,6 +297,10 @@ h1 { margin: 0; font-weight: 700; }
   object-fit: cover;
   border-radius: 2cqw 2cqw 0 0;
 }
+/* Leave room for the tips of the X above the curved caption. */
+@media (aspect-ratio > 4/5) {
+  #play-xo .cover { height: 91%; top: -5%; object-fit: fill; }
+}
 .label {
   position: relative;
   display: grid;
@@ -286,7 +308,7 @@ h1 { margin: 0; font-weight: 700; }
   height: 20%;
   background: var(--cream);
   font-weight: 650;
-  font-size: 2.52cqw;
+  font-size: 3.05cqw;
   letter-spacing: -.018em;
   line-height: 1;
   padding-bottom: .37cqw;
@@ -316,14 +338,18 @@ h1 { margin: 0; font-weight: 700; }
   #app[data-page="menu"], #app[data-page="bunny"], #app[data-page="artist"] {
     background-image: url("/art/portrait.webp"); background-size: 100% 100%;
   }
-  .menu { width: 92vw; }
+  .menu { width: min(92vw, .94 * var(--usable-height)); }
   .masthead { height: 19cqw; }
   .logo { bottom: 5.6cqw; font-size: 6.95cqw; }
   .butterfly { top: auto; bottom: 2.5%; left: 8%; }
   .bee { right: 3cqw; top: 0; }
 }
-@media (max-aspect-ratio: 4/5) {
-  .menu { width: min(92.5vw, 47dvh); margin-bottom: 1.5dvh; }
+@media (3/5 < aspect-ratio <= 4/5) {
+  .choice { aspect-ratio: 1.2; }
+  .label { font-size: 3.65cqw; }
+}
+@media (max-aspect-ratio: 3/5) {
+  .menu { width: min(92.5vw, .39 * var(--usable-height)); margin-bottom: 1.5dvh; }
   .masthead { height: 35cqw; }
   .logo {
     inset: auto 0 5.7cqw 16cqw;
@@ -338,8 +364,7 @@ h1 { margin: 0; font-weight: 700; }
   .bee { width: 18cqw; top: 2cqw; right: auto; left: 6cqw; }
   .bee svg { top: 4cqw; }
   .choices { grid-template-columns: repeat(2, 1fr); gap: 4cqw 3.8cqw; }
-  .choice, .choice:nth-child(5) {
-    grid-column: auto;
+  .choice {
     aspect-ratio: 1.24;
     border-radius: 5.8cqw;
     border-width: 1.2cqw;
@@ -348,17 +373,18 @@ h1 { margin: 0; font-weight: 700; }
   .label { font-size: 5.55cqw; height: 22%; }
   .label::before { height: 22%; }
   .cover { border-radius: 4.6cqw 4.6cqw 0 0; }
-  #play-parrot { grid-column: 1 / -1; aspect-ratio: 3.7; flex-direction: row; }
-  #play-parrot .cover {
+  #play-xo { grid-column: 1 / -1; aspect-ratio: 3.7; flex-direction: row; }
+  #play-xo .cover {
     left: 0;
     width: 49%;
-    height: 100%;
-    object-position: 50% 35%;
+    top: -5%;
+    height: 110%;
+    object-fit: fill;
     border-radius: 4.6cqw 0 0 4.6cqw;
   }
-  #play-parrot .label { height: 100%; width: 52%; font-size: 6cqw; }
-  #play-parrot .label::before { inset: -10% auto auto -2.5%; height: 120%; width: 6%; border-radius: 50%; }
-  .butterfly { width: min(11vw, 6dvh); bottom: 1.3%; left: 86%; }
+  #play-xo .label { height: 100%; width: 52%; font-size: 7.5cqw; }
+  #play-xo .label::before { inset: -10% auto auto -2.5%; height: 120%; width: 6%; border-radius: 50%; }
+  .butterfly { display: none; }
 }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 6/5) {
   .menu { width: 87vw; }
@@ -366,21 +392,24 @@ h1 { margin: 0; font-weight: 700; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --control: 46px; --edge: 10px; }
-  .menu { width: min(84vw, 150dvh); }
+  .menu { width: min(84vw, 1.09 * var(--usable-height)); }
   .butterfly { width: 6vw; }
 }
 @media (max-width: 369px) {
   .install { gap: .08em; padding: 0 .24em 0 .17em; }
   .install span { font-size: .34em; }
+  .menu-actions { gap: 6px; }
+  .fullscreen { height: 44px; width: 44px; font-size: 44px; }
 }
 @media (max-width: 659px) and (min-aspect-ratio: 1/2) and (max-aspect-ratio: 4/5) {
-  #app:has(:is(.install, .fullscreen):not([hidden])) .bee { display: none; }
+  #app:has(.menu-actions button:not([hidden])) .bee { display: none; }
 }
-@media (orientation: landscape) and (max-height: 600px) and (max-aspect-ratio: 2/1) {
+@media (1/1 <= aspect-ratio <= 1.64), (orientation: landscape) and (max-height: 600px) and (max-aspect-ratio: 2/1) {
+  .menu-actions { flex-direction: column; }
   .install { width: 1em; padding: 0; }
   .install span { display: none; }
   .install svg { width: .54em; height: .54em; }
-  #app:has(:is(.install, .fullscreen):not([hidden])) .menu { max-width: calc(100vw - var(--left) - var(--right) - 96px); }
+  .menu { max-width: calc(100vw - var(--left) - var(--right) - 2 * var(--control) - 10px); }
 }
 
 .effects { position: fixed; inset: 0; z-index: 15; pointer-events: none; }

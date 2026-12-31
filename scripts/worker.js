@@ -14,24 +14,22 @@ self.addEventListener('install', event => {
     const cache = await caches.open(version)
     await cache.addAll(files.map(path => new Request(new URL(path, root), { cache: 'reload' })))
 
-    // Apply changes to the app identity or launch mode on the next refresh,
-    // even with other tabs open. Ordinary updates wait for the session to end.
-    const manifestURL = new URL('manifest.webmanifest', root)
-    const current = await (await cache.match(manifestURL)).json()
+    // An open window may still be loading a previous index.html during the
+    // handover. Preserve its referenced bundles, without accumulating older
+    // generations of scripts, images or sounds.
     for (const key of await previousCaches()) {
       const old = await caches.open(key)
-      const manifest = await old.match(manifestURL)
-      const data = await manifest?.json().catch(() => null)
-      if (!data || (data.id === current.id && data.display === current.display)) continue
-
-      // A refresh during activation may still have HTML referencing the old bundles.
+      const index = await (await old.match(new URL('index.html', root)))?.text()
       for (const request of await old.keys()) {
         if (!request.url.startsWith(root + 'assets/') || await cache.match(request)) continue
+        if (index && !index.includes(request.url.slice(root.length))) continue
         const bundle = await old.match(request)
         if (bundle) await cache.put(request, bundle)
       }
-      await self.skipWaiting()
     }
+    // Only fully cached releases take over. Existing games keep running
+    // until a parent taps Update on the menu or reopens the app.
+    await self.skipWaiting()
   })())
 })
 

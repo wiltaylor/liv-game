@@ -2,6 +2,7 @@ import './style.css'
 import './games/games.css'
 import { sound } from './shared/audio'
 import { fullscreenButton, installButton } from './shared/install'
+import { updateButton } from './shared/update'
 import { Scene } from './shared/scene'
 import { animate, button, el, enablePictureTouches, icon, image, pictureButton } from './shared/ui'
 import { playBubbles } from './games/bubbles'
@@ -10,6 +11,8 @@ import { paint } from './games/artist'
 import { visitFarm } from './games/farm'
 import { plantGarden } from './games/garden'
 import { cheekyParrot } from './games/parrot'
+import { buildTown } from './games/town'
+import { playXO } from './games/xo'
 
 const games = {
   bubbles: { title: 'Bubble Pop', play: playBubbles },
@@ -19,6 +22,8 @@ const games = {
   garden: { title: 'My Garden', play: plantGarden },
   shapes: { title: 'Shape Match', play: matchShapes },
   parrot: { title: 'Cheeky Parrot', play: cheekyParrot },
+  town: { title: 'Tiny Town', play: buildTown },
+  xo: { title: 'X & O', play: playXO },
 }
 type GameId = keyof typeof games
 const ids = Object.keys(games) as GameId[]
@@ -89,7 +94,9 @@ function menu() {
   }
   group.append(masthead, choices)
   const butterfly = image('butterfly', 'butterfly')
-  root.append(group, butterfly, installButton, fullscreenButton)
+  const actions = el('div', 'menu-actions')
+  actions.append(installButton, fullscreenButton, updateButton)
+  root.append(group, butterfly, actions)
   scene.guide(() => choices.querySelector('button')!, 10500)
   if (previous) document.getElementById('play-' + previous)?.focus({ preventScroll: true })
   previous = undefined
@@ -128,16 +135,8 @@ function render() {
 
 window.addEventListener('popstate', render)
 window.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && previous) home()
+  if (event.key === 'Escape' && previous && !document.querySelector('dialog[open]')) home()
 })
 root.addEventListener('contextmenu', event => event.preventDefault())
 enablePictureTouches(root)
 render()
-
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('./sw.js').catch(() => {
-      // The online version also works on plain HTTP local networks.
-    })
-  })
-}

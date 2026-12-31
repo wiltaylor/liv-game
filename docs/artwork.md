@@ -326,3 +326,170 @@ A magical twilight woodland with tiny cosy mushroom houses. This one scene is at
 ```
 
 </details>
+
+## Picture book and new games
+
+Little Artist also reuses existing game illustrations, including Cheeky Parrot. The roads and the game board are drawn in the browser.
+
+### Little Artist stamps
+
+`rainbow.webp`, `sun.webp`, `moon.webp`, `raincloud.webp`, `rocket.webp`, `train.webp`, `castle.webp`, `yellow-car.webp`, `unicorn.webp`, `dinosaur.webp`, `fox.webp`, `penguin.webp`, `whale.webp`, `octopus.webp`, `turtle.webp`, `clownfish.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Produce ONE square transparent sprite atlas for a preschool child's picture-book painting game. Arrange exactly 16 separate, easily recognisable illustrated stamps in a strict even 4 column × 4 row grid. Each occupies its own identical square cell with 10% clear margin on ALL sides. Each item is complete, centred and entirely inside its own cel. Isolated stamps on genuinely transparent alpha. No square backgrounds, no white outlines, no ground shadows, no border or gridlines, no text, no numbers, no logo.
+Aim for the enchanting soft hand-painted gouache and subtle coloured pencil texture of a sunny Australian children's storybook. Rounded simplified shapes with a little dimensionality, plump forms, velvety painted edges, warm highlights and vibrant cheerful colour, luminous and detailed yet very legible when tiny. Animals have kind, welcoming faces with tiny rosy cheeks and shiny black eyes. Design entirely original characters.
+Top row, left to right: (1) a bright arching rainbow with two little fluffy clouds at its ends, (2) a happy golden sun with thick round rays and a smiling face, (3) a sleepy golden crescent moon hugging a lavender star, (4) a friendly puffy white cloud with sky-blue shaded edges and three blue raindrops.
+Second row, left to right: (1) a single red and ivory rocket with a round blue window and a tiny orange flame, (2) a chubby little turquoise steam train engine on red wheels, (3) a fairytale violet and peach castle with pink turret roofs and tiny gold flags, (4) a sunny yellow little toy car with two round wheels in side view.
+Third row, left to right: (1) a cute seated white unicorn with golden horn and flowing pastel pink and mint mane, (2) a smiling mint-green baby stegosaurus with peach plates down its back, (3) a fluffy seated red fox cub curled around its white-tipped tail, (4) a very sweet round little blue-grey penguin.
+Bottom row, left to right: (1) a joyful bright blue baby whale with its lifted tail and a tiny splash from its blowhole, (2) a friendly plump coral-pink octopus with curled tentacles, (3) a little swimming sea turtle with a teal shell and pale green flippers, (4) a single bright orange and white clownfish facing left. Leave generous fully transparent space between all subjects, including between rows.
+```
+
+</details>
+
+### Town deliveries and stamps
+
+`apples.webp`, `bread.webp`, `ice-cream.webp`, `beach-ball.webp`, `books.webp`, `helmet.webp`, `present.webp`, `letter.webp`
+
+The teddy bear was left out of the game.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Single SQUARE sprite atlas with nine small objects on a truly TRANSPARENT background. Each object is a single bold adorable stamp for preschoolers. Strict even grid 3 columns × 3 rows, centered within each square cell, separated on every side by lots of clear space. 15% fully transparent margins on each side of every item. No labels, no text or letters, no grid lines, no ground, no drop shadows, no white outlines, no borders or UI. The objects have no faces. Sunny soft hand-painted children's book gouache in bright happy colours, gentle 3D-looking volume from light and shade, delicate coloured pencil surface texture, chunky round shapes, golden highlights, simple silhouettes instantly legible even when tiny. Angle from front, with slight top view.
+TOP row left to right: a wicker basket filled with bright red apples, a golden loaf of bread with three score marks on top, a single pink strawberry ice cream in a crunchy waffle cone with a cherry on top.
+MIDDLE row left to right: a colourful striped beach ball, three stacked story books in red green blue without any writing, a red firefighter's helmet with a gold star badge.
+BOTTOM row left to right: a square wrapped turquoise present with a bright yellow ribbon and a big bow, an adorable golden teddy bear with a pink heart on his tummy, a small cream envelope with a big bright pink heart seal. All nine isolated with ample transparent gaps.
+```
+
+</details>
+
+### Tiny Town buildings and trees
+
+`town-house.webp`, `town-shop.webp`, `town-farm.webp`, `town-bakery.webp`, `town-school.webp`, `town-fire-station.webp`, `town-ice-cream-shop.webp`, `town-playground.webp`, `town-trees.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Single square TRANSPARENT game sprite sheet with exactly NINE fully isolated painted illustrations arranged in a strict 3 column × 3 row grid. The first eight are adorable miniature buildings and play areas for a tiny children's play town. The last is a group of trees. Generous clear transparent space all the way around each asset. Each subject fits entirely within its identical square grid cell, about 80% of cell width, centred and fully visible. Transparent alpha between them. NO tile backgrounds, white borders, grid lines, vignettes or ground shadows.
+Style like an exquisite Australian children's picture book. Luminous saturated gouache, delicately brushed with textured coloured pencil highlights, chunky soft shapes, soft upper-left sunlight, teal shadows, cinnamon wood, creamy trim, very readable clean silhouettes for a three year old. Consistent slightly elevated view from the FRONT and a little to one side showing the roofs, as if looking down at the buildings of a beautiful little toy village. Charming little details like flower boxes and a few tiny tufts of grass against the base, but NO platforms or lawns and no roads. No people, animals or vehicles, no signs with writing, no numbers or text anywhere.
+Rows left to right, each subject distinct:
+TOP LEFT: a cosy buttery yellow cottage with a strawberry red sloping roof and chimney, turquoise door, a round attic window and pink window boxes. TOP MIDDLE: a mint green neighbourhood fruit market with striped green and cream scalloped shade awning, large red apple emblem on roof and little crates of fruit in front. TOP RIGHT: a classic bright red farm barn with cream crossbuck doors, grey blue pitched roof, golden hay bales and wooden fence and a small silver silo.
+MIDDLE LEFT: a beautiful peach pink bakery with a big golden croissant ornament on its roof, pink stripe awning and lovely bread in its window. MIDDLE CENTRE: a cheerful yellow primary school with a central clock tower, blue tiled roofs and bright red flag at the top. MIDDLE RIGHT: a brick red fire station with big round dark open garage doors, pale blue windows, small lookout tower, bright gold firefighter helmet emblem and a short ladder leaning against the tower.
+BOTTOM LEFT: a tiny bright aqua and pink ice cream kiosk, giant pink and cream soft serve ice cream in a waffle cone on top. BOTTOM MIDDLE: one little playground climbing frame, yellow slide, purple peaked roof on the play tower and one red swing. BOTTOM RIGHT: a lovely compact cluster of three round leafy apple trees, little red apples, tiny tufts of grass and wildflowers by their trunks.
+Generous gutters of FULL TRANSPARENCY, no neighbouring objects touching.
+```
+
+</details>
+
+### Town drivers and walkers
+
+`town-bunny-right.webp`, `town-bunny-down.webp`, `town-bunny-up.webp`, `town-bunny-walk.webp`, `town-koala-right.webp`, `town-koala-down.webp`, `town-koala-up.webp`, `town-koala-walk.webp`, `town-fox-right.webp`, `town-fox-down.webp`, `town-fox-up.webp`, `town-fox-walk.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Make ONE transparent rectangular sprite atlas, aspect ratio 4:3 landscape, for a beautiful children's picture book town game. Three different animal drivers, exactly four sprites each. Arrange this as an extremely precise even 4 COLUMN and 3 ROW GRID. Strict grid, each isolated sprite centred within its own square, 15 percent FULLY CLEAR EMPTY margin on every side of each sprite. Twelve distinct individual sprites in total. Transparent alpha background, no borders, no text, no numbers, no grid lines, no grass or ground, no motion lines or decorative elements. All four views per row should look like the SAME adorable character. Bright softly textured hand-painted gouache with coloured pencil details, rounded chunky toy silhouettes, rosy cheeks, large shiny dark eyes, playful and happy. Make all faces LARGE and readable. Picture book art, softly dimensional. All completely original characters.
+In EVERY row, FROM LEFT TO RIGHT: FIRST cell is the vehicle in side view facing RIGHT, with the driver visible in the car. SECOND cell is the exact same vehicle facing TOWARDS camera, with the animal driver's smiling face very clear. THIRD cell is the same vehicle in REAR view from behind, facing away, back of the animal's head. FOURTH cell is the full body of that animal OUT OF ITS CAR standing up on two feet, wearing a tiny outfit, facing viewer with a happy smile, nothing else.
+ROW ONE contains a white bunny with pink ears and big kind eyes, in a shiny cherry-red little open top convertible car with gold headlights. The standing white bunny wears a strawberry red dress.
+ROW TWO contains a grey koala with fluffy ears and big round black nose in a sky blue tiny open top pickup truck with a wooden cargo bed and two headlights. The standing grey koala wears blue overalls.
+ROW THREE contains an adorable orange fox cub with white cheeks and pointy ears driving a yellow little open top toy car. The standing fox wears a yellow jumper.
+Bottom row fully visible. Maintain ample clear space between all vehicles, no overlapping and no cropped items. Transparent background.
+```
+
+</details>
+
+### Parked cars
+
+`town-parked-bunny-right.webp`, `town-parked-bunny-down.webp`, `town-parked-bunny-up.webp`, `town-parked-koala-right.webp`, `town-parked-koala-down.webp`, `town-parked-koala-up.webp`, `town-parked-fox-right.webp`, `town-parked-fox-down.webp`, `town-parked-fox-up.webp`
+
+Uses the drivers as a reference.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Make an alternate sprite sheet from the provided picture book vehicle reference. The reference shows three rows of vehicles with drivers. I need the PARKED versions of those exact vehicles, completely EMPTY, WITHOUT any drivers or animals. Preserve the same red convertible car, blue pickup truck with wooden cargo bed, and yellow open top car, the same perspective, colour, tyres, and appealing hand-painted soft gouache illustration. Empty seats, steering wheels, clearly visible wheels.
+One SQUARE sprite atlas with a strict 3 x 3 grid on fully transparent background, 9 objects total, no additional column. Generous clear margins between all of the vehicles. No text, no borders, no ground shadows. Each isolated vehicle is centered in its own grid cell and all its edges fit fully within the cell, at most 80 percent of a cell width.
+Row one: empty cherry-red convertible in SIDE view facing RIGHT, then FRONT view looking toward us, then REAR view looking away.
+Row two: empty sky-blue pickup truck with wooden cargo bed in SIDE view facing RIGHT, then FRONT view looking toward us, then REAR view looking away.
+Row three: empty yellow open top car in SIDE view facing RIGHT, then FRONT view looking toward us, then REAR view looking away.
+Every vehicle empty, absolutely no characters, faces, passengers or animals. All open-top cars. Exactly three columns in each row. Real alpha transparency.
+```
+
+</details>
+
+### Tiny Town menu illustration
+
+`town.webp`
+
+Uses the buildings and drivers as references.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one new, full-bleed horizontal 3:2 menu card painting for Tiny Town in Olivia's Play Garden, an original preschool game. First reference is the game atlas of animal drivers, second reference is the miniature buildings. Use them as character and art direction references only, make ONE scenic illustration. NO collage, NO sprite grid or graphics. The image will only be 160px wide in the menu, so design a simple cheerful close-up that is readable at a glance.
+On the right, very large and close to viewer, the happy fluffy grey koala from the truck, cute round ears and big black nose, smiling and waving from his shiny SKY BLUE tiny open top pickup truck on a gently curving warm tan village road, driving towards us slightly to the LEFT. His whole face is in the upper right-middle of the painting. On the left, one beautiful buttery yellow little cottage with a bright tomato red roof, chimney and teal door, framed by a beautiful leafy apple tree. Behind, hints of a miniature town with hills in the distance, small striped green shop awning and hedges. Bright cyan sunny sky with two puffy clouds in the top third. Flowers beside the road and warm sunshine. Keep the focal points in the middle 80 percent, avoiding the extreme edges or bottom. An exceptionally charming, luminous, hand painted children's book illustration with soft gouache colours, chunky round shapes, delicate coloured pencil highlights, rich and vibrant. Full-bleed edge to edge. No text, no UI, no logos, no frame or borders, no signs with letters.
+```
+
+</details>
+
+### Town meadow
+
+`town-meadow.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Create a beautiful square full bleed illustration of an empty sunlit apple-green meadow as the ground for a little picture-book toy village game, viewed from above like a map. Entire image is grass. NO horizon, NO sky. Most of the frame is a single generous continuous clearing of soft, lightly textured warm light spring-green grass with delicate lighter lime and honey tints, occasional tiny clumps of painted grass blades, little flecks of daisies, buttercups, clover and dappled light here and there. Soft variations, large calm centre. Delicately detailed hand-painted gouache with coloured pencil texture like an exquisite modern children's story book. A few small rounded leafy spring-green apple tree crowns, fern clumps and tiny colourful wildflower clusters form a broken, uneven leafy shelter around the VERY OUTERMOST narrow perimeter of the picture, mostly just in the corners. Some smooth little pebbles, a little sky blue duck pond with lily pads peeking in from the far lower LEFT edge and a tiny sliver of sparkling blue stream with stones peeking in at the far UPPER RIGHT edge. Keep all trees and water confined to the extreme outermost 8 percent of the frame. Central 84% by 84% must be open bright pale spring green, quite level, homogeneous and quiet grass. The picture should be beautiful and luminous, delicate brush strokes and hand-painted texture. NO roads or paths or tracks, NO lines, NO grid, NO text, NO characters or animals, NO structures, NO shadows across centre, NO 3D, NO frame or border or white margins.
+```
+
+</details>
+
+### X & O menu illustration
+
+`xo.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. A single 3:2 landscape, full-bleed menu cover illustration for a two-player game of noughts and crosses in a high quality preschool game. Close up of exactly TWO very large happy plump game pieces, a BRIGHT CORAL PINK capital X on the LEFT and a bright turquoise BLUE circular O with an open centre on the RIGHT, side by side and tilting playfully towards each other like best friends. Both have tiny, adorable smiling faces, rosy cheeks, black dot eyes with white highlights. They have the slightly rounded and glossy edges of real painted wooden game pieces, cute and tactile. The shapes must be very easy for a toddler to recognise. They are sitting on an oversized pale cream toy noughts and crosses board in perspective with two vertical and two horizontal thin honey coloured grooves behind them. White daisies, a few little meadow leaves, hints of golden sunlight and a mint green garden in soft focus at the sides. Keep both pieces the same height, centred vertically, dominating the centre area of the frame with comfortable margins. Cheerful, luminous, hand painted children's book art, gouache and coloured pencil details on soft velvety textures. Rounded chunky silhouettes, vibrant colours, dimensional highlights and soft lavender shadows. No extra Xs or Os. NO text besides the two symbols themselves, NO writing, labels, frame, border or interface elements. No people.
+```
+
+</details>
+
+### X & O pieces
+
+`xo-x.webp`, `xo-o.webp`
+
+Uses the X & O menu illustration as a reference.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Create a new transparent game sprite sheet of JUST the two lovely chunky wooden noughts and crosses pieces from the reference image, separated from each other and with no background at all. Wide horizontal orientation 2:1. On the LEFT the bright coral pink chunky uppercase letter X with small friendly smiling face in the middle, on the RIGHT the bright turquoise blue O with its adorable little smiling face on the upper curve. Face forward, perfectly upright, not tilted. Make the two shapes the same height. Preserve the design, rounded bevelled edges and beautiful hand-painted gouache textures and highlights of the reference characters. Large hole with real transparency in the middle of the O. Make sure both have clean easy to read silhouettes. Fully isolated from each other with a healthy transparent gap between them and margins on all sides. No cast shadows, no border, no ground, NO other decorations, no game board, no background. Just the two individual game pieces floating on transparent alpha.
+```
+
+</details>
+
+### Picnic blanket
+
+`picnic.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. A single square full-bleed picture book game background painting. Directly overhead flat lay, the sunny surface of a light mint aqua and warm ivory gingham picnic cloth, surrounded just at the edges by a joyful spring garden. Airy, cheerful, light and soft children's gouache, dry brushed highlights, fine coloured pencil and fabric texture. Most of the image (central 82 percent in both dimensions) should be JUST a regular pattern of pale turquoise gingham squares, subtly varying in intensity like hand painted cloth, about 20 squares across the width. Low contrast, gentle and light. No objects in this central space. At the very edges show the blanket's cream scallop trim with delightful little stitched thread and peeking leafy branches, tiny white daisies with golden centres, tiny buttercups and a few juicy wild strawberries nestled into spring green grass at the corners. Gentle dappled sunlight and slight soft shadows of the leaves just on the very edges. Almost all the canvas is the soft airy mint gingham cloth. Landscape entirely from above. No horizon, NO sky. No picnic food or plates. No game pieces, NO text, no symbols, no numbers, no logos or interface. No characters, no people, no hands, no animals.
+```
+
+</details>

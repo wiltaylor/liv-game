@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Locator } from '@playwright/test'
 
-const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot']
+const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot', 'Tiny Town', 'X & O']
 const byName = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function press(button: Locator) {
@@ -102,9 +102,17 @@ test('garden saves each planting stage and can grow again', async ({ page }) => 
     }
   }
   await expect(page.locator('.visitor')).toHaveCount(3)
-  await press(byName(page, 'Grow a new garden'))
+  const again = byName(page, 'Again')
+  await expect(again).toBeEnabled()
+  const box = (await again.boundingBox())!
+  const viewport = page.viewportSize()!
+  expect(box.width).toBeGreaterThanOrEqual(150)
+  expect(box.height).toBeGreaterThanOrEqual(60)
+  expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThan(2)
+  expect(Math.abs(box.y + box.height / 2 - viewport.height / 2)).toBeLessThan(viewport.height * .1)
+  await press(again)
   await expect(page.getByRole('button', { name: /^Plant a seed/ })).toHaveCount(3)
-  await expect(byName(page, 'Grow a new garden')).toBeHidden()
+  await expect(again).toBeHidden()
 })
 
 async function painted(page: Page) {

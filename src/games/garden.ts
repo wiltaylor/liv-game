@@ -1,6 +1,6 @@
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { animate, burst, button, el, icon, image, pictureButton, shuffle } from '../shared/ui'
+import { animate, burst, el, icon, image, pictureButton, shuffle } from '../shared/ui'
 import { read, save } from '../shared/storage'
 
 const flowers = ['sunflower', 'tulip', 'daisy', 'violet']
@@ -13,15 +13,30 @@ export function plantGarden(scene: Scene) {
     colours = saved.slice(3)
   }
   const bed = el('div', 'bed')
-  const again = button('Grow a new garden', 'round replant')
-  again.innerHTML = icon('again')
+  const again = pictureButton('Again', 'replant', () => {
+    if (!allGrown()) return
+    stages.fill(0)
+    colours = shuffle(flowers).slice(0, 3)
+    pots.forEach((_, i) => draw(i))
+    sound.effect('bloop')
+    update()
+    scene.explain()
+  })
+  again.setAttribute('aria-description', 'Grow a new garden')
+  again.innerHTML = icon('again') + '<span>Again</span>'
   const pots = stages.map(() => pictureButton('', 'plant'))
   bed.append(...pots)
   scene.stage.append(bed, again)
   const allGrown = () => stages.every(stage => stage === 4)
 
-  function update() {
+  function update(justWatered = false) {
     again.hidden = !allGrown()
+    bed.classList.toggle('blooming', allGrown())
+    if (justWatered && allGrown()) {
+      // Let the last flower open before accepting another tap in the middle.
+      again.disabled = true
+      scene.later(520, () => { again.disabled = false })
+    }
     scene.guide(() => allGrown() ? again : pots[stages.indexOf(Math.min(...stages))], 6200)
     save('plants', [...stages, ...colours].join(','))
   }
@@ -75,16 +90,9 @@ export function plantGarden(scene: Scene) {
         burst(pot.querySelector('.growth')!)
         sound.effect('ding')
       }
-      update()
+      update(true)
     })
   })
 
-  again.addEventListener('click', () => {
-    stages.fill(0)
-    colours = shuffle(flowers).slice(0, 3)
-    pots.forEach((_, i) => draw(i))
-    update()
-    scene.explain()
-  })
   update()
 }

@@ -1,3 +1,5 @@
+import { appDialog } from './app-dialog'
+import { updateButton } from './update'
 import { button, el, icon } from './ui'
 
 // Chromium supplies a single-use prompt. Safari offers installation through Share.
@@ -33,28 +35,7 @@ export const fullscreenButton = button('', 'round fullscreen', async () => {
   }
 })
 
-const dialog = el('dialog', 'install-dialog')
-dialog.setAttribute('aria-labelledby', 'install-title')
-const card = el('div', 'install-card')
-const close = button('Close', 'install-close', () => dialog.close())
-close.innerHTML = icon('close')
-const koala = el('img', 'install-icon')
-koala.src = './icon-192.png'
-koala.alt = ''
-const title = el('h2', '', 'Install Play Garden')
-title.id = 'install-title'
-const instructions = el('div', 'install-instructions')
-card.append(close, koala, title, instructions)
-dialog.append(card)
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close()
-})
-dialog.addEventListener('close', () => {
-  if (!dialog.open) dialog.remove()
-})
-window.addEventListener('popstate', () => {
-  if (dialog.open) dialog.close()
-})
+const { dialog, instructions } = appDialog('Install Play Garden')
 
 function showInstructions() {
   const note = el('p', 'install-note', 'Open the app once while online to save the games for offline play.')
@@ -94,6 +75,7 @@ async function requestInstall() {
 function refresh() {
   const inApp = appleApp || standalone.matches
   const expanded = Boolean(document.fullscreenElement)
+  updateButton.hidden = !import.meta.env.PROD || !navigator.serviceWorker || !(inApp || fullscreen.matches || expanded)
   fullscreenButton.hidden = !document.fullscreenEnabled || (!expanded && (!inApp || fullscreen.matches))
   fullscreenButton.innerHTML = icon(expanded ? 'shrink' : 'expand')
   fullscreenButton.setAttribute('aria-label', expanded ? 'Exit full screen' : 'Enter full screen')

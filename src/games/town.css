@@ -1,0 +1,204 @@
+#app[data-page="town"] {
+  --title: #2787ab;
+  background: #c6ed59 url('/art/town-meadow.webp') center / 100% 100% no-repeat;
+}
+.town {
+  --piece: clamp(37px, min(8.4cqw, 16cqh), 128px);
+  --gutter: clamp(3px, 1.2cqmin, 13px);
+  width: min(100%, 228cqh);
+  height: 99%;
+  display: grid;
+  gap: var(--gutter);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.town-board { position: relative; }
+.roads { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot {
+  position: absolute;
+  width: var(--plot-w);
+  height: var(--plot-h);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  isolation: isolate;
+}
+.plot::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  width: 99%;
+  height: 23%;
+  bottom: -2%;
+  background: radial-gradient(ellipse, #46732990, #61973200 72%);
+}
+.building {
+  position: absolute;
+  width: 100%;
+  height: 87%;
+  bottom: 6%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 .02em .025em #6f431845);
+  font-size: var(--unit);
+  transform-origin: center bottom;
+}
+.plot[data-place="trees"]::before {
+  bottom: 9%;
+  height: 78%;
+  width: 90%;
+  border: max(2px, .022 * var(--unit)) dashed #fffdd6;
+  background: #97ca4a70;
+}
+.plot[data-place="trees"] .building {
+  width: 70%;
+  height: 70%;
+  left: 4%;
+  bottom: 18%;
+}
+.build-here {
+  position: absolute;
+  width: clamp(24px, .32 * var(--unit), 88px);
+  aspect-ratio: 1;
+  right: 8%;
+  bottom: 12%;
+  border-radius: 50%;
+  background: linear-gradient(#fffef3, #ffefbf);
+  box-shadow: 0 .02em #ddb663, 0 .03em .04em #59722880;
+  font-size: var(--unit);
+}
+.build-here::before, .build-here::after {
+  content: '';
+  position: absolute;
+  width: 58%;
+  height: 16%;
+  left: 21%;
+  top: 42%;
+  border-radius: 1em;
+  background: #208b7f;
+}
+.build-here::after { rotate: 90deg; }
+.plot.drop-here { outline: max(3px, .035 * var(--unit)) solid white; background: #ffed7caa; }
+.plot:active .building { scale: .94; }
+.settle-in { animation: move-in .46s cubic-bezier(.35,.82,.46,1); }
+@keyframes move-in {
+  from { scale: .6; opacity: .55; }
+  55% { scale: 1.06; rotate: -4deg; }
+  80% { scale: .96; rotate: 2deg; }
+}
+.drag-building {
+  position: fixed;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  width: clamp(68px, 19vmin, 160px);
+  translate: -50% -84%;
+  opacity: .85;
+  filter: drop-shadow(0 8px 4px #443c3259);
+}
+.drag-building[hidden], .parcel[hidden] { display: none; }
+.buildings {
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(10, var(--piece));
+  gap: var(--gutter);
+  padding: var(--gutter);
+  background: #fff7dd;
+  border-radius: calc(var(--piece) * .32);
+  box-shadow: 0 .55cqmin #daad77, 0 1cqmin 1.4cqmin #52432755;
+}
+.buildings button {
+  height: var(--piece);
+  display: grid;
+  place-items: center;
+  border-radius: 25%;
+  box-shadow: inset 0 1px 2px #8d644438;
+  background: #f9e6c3;
+  transition: background-color .18s, transform .18s;
+}
+.town-piece img {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  transition: scale .2s;
+}
+.town-piece[aria-pressed="true"] {
+  background: #fff18d;
+  outline: max(2px, .55cqmin) solid #149988;
+  transform: translateY(-5%);
+}
+.town-piece[aria-pressed="true"] img { scale: 1.02; }
+.town-piece[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  right: -3%;
+  bottom: -4%;
+  border: 2px solid white;
+  background: #149988;
+}
+.town-piece:active img { scale: .92; }
+.undo-building svg { width: 58%; height: 58%; }
+.undo-building:disabled svg { opacity: .37; }
+@media (hover: hover) {
+  .town-piece:hover img, .plot:hover .building { scale: 1.06; }
+}
+@container (aspect-ratio < 1.15) or (width < 465px) {
+  .town { --piece: clamp(42px, min(17cqw, 11.2cqh), 120px); }
+  .buildings { grid-template-columns: repeat(5, var(--piece)); }
+}
+@container (height < 400px) and (aspect-ratio > 1.35) {
+  .town {
+    --piece: clamp(36px, min(16.4cqh, 9.6cqw), 75px);
+    width: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+  .buildings { grid-template-columns: repeat(2, var(--piece)); }
+}
+
+/* The vehicle origin is the centre of the road, beneath the driver's seat. */
+.driver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+  font-size: var(--unit);
+  filter: drop-shadow(0 .022em .015em #543d2866);
+}
+.car, .walker, .parcel { position: absolute; top: 0; left: 0; }
+.car {
+  translate: -50% -68%;
+  width: .59em;
+  height: .57em;
+}
+.car:is([data-direction="up"], [data-direction="down"]) { width: .39em; }
+.car[data-direction="left"] { scale: -1 1; }
+.car img { display: none; position: absolute; bottom: 0; width: 100%; }
+.car:is([data-direction="left"], [data-direction="right"]) .right,
+.car[data-direction="down"] .down, .car[data-direction="up"] .up { display: block; }
+.driver:not([data-visit]) :is(.car .parked, .walker),
+.driver[data-visit] .car img:not(.parked) { display: none; }
+.walker {
+  width: .43em;
+  height: .48em;
+  object-fit: contain;
+  translate: -50% -66%;
+}
+.parcel {
+  display: grid;
+  place-items: center;
+  width: .245em;
+  height: .245em;
+  background: #fffef5;
+  border-radius: 45%;
+  translate: -50% -50%;
+}
+.driver[data-visit] .parcel { width: .34em; height: .34em; }
+.parcel img { width: 84%; height: 84%; position: absolute; object-fit: contain; }

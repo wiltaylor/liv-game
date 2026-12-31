@@ -2,19 +2,36 @@
 
 [Play in your browser](https://wiltaylor.github.io/liv-game/)
 
-Seven illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices, time limits, scores or losing screens.
+Nine illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices or time limits.
 
-[![The garden menu with a koala and seven illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
+[![The garden menu with a koala and nine illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
 
 | Game | How to play |
 | --- | --- |
 | Bubble Pop | Touch a floating bubble. Every fourth pop reveals a visitor. |
 | Feed Bunny | Find the food in the thought bubble. Tap Bunny for a hint. |
-| Little Artist | Choose a colour and draw with fingers or a mouse. Tap a stamp, then the paper. Undo also brings back a cleared picture. |
+| [Little Artist](https://wiltaylor.github.io/liv-game/#artist) | Draw, stamp and erase in a picture book. Tap the star to keep a favourite. |
 | Animal Farm | Tap the cow, pig, sheep, horse, duck or hen to hear its call. |
-| My Garden | Tap each pot to plant a seed and water it. Once all three flowers bloom, the arrow starts a fresh garden. |
+| [My Garden](https://wiltaylor.github.io/liv-game/#garden) | Tap each pot to plant a seed and water it. Once all three flowers bloom, tap the big pink **Again** button in the middle to grow a fresh garden. |
 | Shape Match | Tap the shape that fits the silhouette. Tap the silhouette for a hint. |
 | [Cheeky Parrot](https://wiltaylor.github.io/liv-game/#parrot) | Find the parrot and touch it to send it flying to the next picture. Look for new hiding places each time you revisit the six scenes. |
+| [Tiny Town](https://wiltaylor.github.io/liv-game/#town) | Tap a building, then tap a plot or drag the building into town. Use trees to clear a plot. Watch the bunny, koala and fox park and deliver things between buildings. |
+| [X & O](https://wiltaylor.github.io/liv-game/#xo) | Two people share one screen. Take turns putting a piece in an empty square. Make a line of three across, down or diagonally. Tap **Play again** to swap who goes first. |
+
+<p>
+  <a href="https://wiltaylor.github.io/liv-game/#garden"><img src="docs/again.webp" width="24%" alt="The big pink Again button among three flowers"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#artist"><img src="docs/artist.webp" width="24%" alt="A starred drawing with a rainbow, Cheeky Parrot and a bunny"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#town"><img src="docs/town.webp" width="24%" alt="The koala picking up apples from a farm in Tiny Town"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#xo"><img src="docs/xo.webp" width="24%" alt="Three X pieces in a winning diagonal"></a>
+</p>
+
+## Olivia’s picture book
+
+- Pick a colour and draw with a finger or mouse. Choose a stamp, then tap the paper. The bar remembers the last five choices. **More** opens all 72 stamps, including Cheeky Parrot.
+- The pink eraser rubs out part of a drawing or stamp. **Undo** can bring back an erased mark or a cleared page.
+- Tap the page with a **+** for a new sheet. Use the arrows to turn pages or tap the page number to see all the pictures.
+- The book keeps the last 20 pictures you worked on, plus every starred picture. A blank sheet uses no picture slot. If you draw on a starred page, the game makes an editable copy and keeps the original safe. Tap the gold star again to remove that protection.
+- For a copy you can keep outside the app, open a starred page, tap its page number and use the download arrow at the top left of **My pictures**. This saves a PNG on your device.
 
 ## On a phone or tablet
 
@@ -27,15 +44,19 @@ Tap **Install** in the top left of the game menu. In a short landscape window, l
 - **Android** — In Chrome, tap **Install app** and confirm. If Chrome hasn’t offered the prompt, use its **⋮** menu, choose **Install and create shortcut** or **Add to Home screen**, then **Install**.
 - **iPhone and iPad** — In Safari, tap **Share**, then **Add to Home Screen**. Look under **View More** if needed. Turn on **Open as Web App** if shown and tap **Add**.
 
-Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All seven games can then open without a connection. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All nine games can then open without a connection.
 
 The installed game asks to open in full screen. On devices that open it in a window and support [full screen after a tap](https://web.dev/learn/pwa/app-design), use the four corners button at the top left of the menu. Some phones keep the status bar visible.
 
 Game pictures respond when a finger touches them, even if it slides before lifting. Taps just outside a picture count too. Home, sound and clearing the drawing still require a complete tap.
 
-If you visited before the Install button was added, leave the game online for a few seconds and refresh. An older installation may need to be added again because Play Garden now has its own app ID. Check the new icon works before removing an old one and keep site data if prompted.
+### Updating an installed game
 
-The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. It saves the drawing and garden in this browser only. All artwork, audio and fonts are served with the game.
+Tap **Update** on the main menu. On smaller screens, look for the two circular arrows. The game checks for a new version, downloads it and reopens when ready. If you see a coloured dot, the new version is ready to open. Updates never interrupt a game in progress. If a download fails, you can still use the last complete version.
+
+If your installed game predates the Update button, open it while online, give it time to download, then fully close and reopen it.
+
+The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. The picture book, town, garden and sound preference stay in the current browser or installed app on this device. They survive normal updates. Clearing app or site data removes them, including starred pictures. All artwork, audio and fonts are served with the game.
 
 ## Run locally
 
@@ -63,7 +84,7 @@ For local offline testing, open the preview on `localhost`. Service workers requ
 - `src/shared/` handles installation, sounds, the koala, idle hints, effects and local saves.
 - `public/manifest.webmanifest` uses `/liv-game/` as its stable app ID. A relative ID resolves from the origin, so `./` would collide with other games on the same GitHub Pages domain.
 - [Artwork notes](docs/artwork.md) describe the illustration sheets and assets. The locally served Fredoka and DynaPuff fonts are covered by the licences in `public/`.
-- `scripts/build-worker.mjs` lists the final build files and gives each release its own offline cache. Close open game tabs and reopen the game online to pick up a new installed version.
+- `scripts/build-worker.mjs` lists the final build files and gives each release its own offline cache. The service worker activates only after the new files have downloaded. Saved games and pictures live separately from this cache.
 
 ## Publishing
 

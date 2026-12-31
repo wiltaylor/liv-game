@@ -16,7 +16,9 @@ export function save(key: string, value: string) {
   memory.set(key, value)
   try {
     localStorage.setItem(prefix + key, value)
+    return true
   } catch {
     // Keep the session copy.
+    return false
   }
 }
