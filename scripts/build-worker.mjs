@@ -8,7 +8,7 @@ const paths = entries.filter(file => file.isFile() && file.name !== 'sw.js')
   .map(file => [...file.parentPath.split(sep).slice(1), file.name].join('/'))
   .sort()
 
-// A new worker is needed even if only an unbundled picture or voice changes.
+// A new worker is needed even if only an unbundled picture or sound changes.
 const digest = createHash('sha256').update(template)
 for (const path of paths) digest.update(path).update(await readFile('dist/' + path))
 const code = template

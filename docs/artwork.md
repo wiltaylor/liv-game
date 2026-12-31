@@ -2,7 +2,7 @@
 
 The built-in OpenAI image generation tool created the following illustrations for Olivia’s Play Garden. Individual panels and transparent sprites were cropped and encoded as WebP for the [game assets](../public/art/). The filenames follow reading order within each sheet unless otherwise indicated. The titles and button labels are rendered in the browser so they stay legible when resized.
 
-The [sound assets](../public/audio/) are AI-generated speech and effects from OpenAI Sound. The game uses edited MP3 clips with a consistent Australian narrator. The original voice samples and intermediate renders are excluded from the site.
+The [sound assets](../public/audio/) are nonverbal effects and animal calls created with OpenAI Sound and encoded as MP3. The parrot’s chirp and the flutter of its wings were generated separately and mixed to match the takeoff.
 
 ## Illustration prompts
 
@@ -206,6 +206,123 @@ TOP row left to right: bright sunshine yellow five-pointed star, bright strawber
 MIDDLE row left to right: a mint green perfect circle, a vivid pink heart, a deep orange diamond standing on its point.
 BOTTOM row left to right: three big round perfectly circular iridescent soap bubbles, with a pearly rainbow sheen, very light translucent lilac and pink and pale cyan glass, curved white glossy highlights on the edges. Left one has a sweet smiling face like the shapes. Middle bubble has no face whatsoever and no details inside. Right bubble has a giggling face with eyes closed and pink cheeks.
 All objects completely separate, fully visible, isolated on fully transparent alpha. No background, NO glow or shadows outside the silhouettes, no outlines, no frames, no additional decoration, no letters or text.
+```
+
+</details>
+
+## Cheeky Parrot
+
+The menu picture uses the character sheet as a reference. The rainforest sets the style for the other five backgrounds. Each painting has four places for the bird to hide. The three flight poses share a single strip, and the game animates them while the parrot flies across the screen.
+
+### Character poses
+
+`parrot-perch.webp`, `parrot-laugh.webp`, `parrot-peek.webp` and `parrot-flight.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. A production game sprite atlas on a fully transparent background, landscape 3:2, exactly SIX well separated individual illustrations of the SAME original little scarlet macaw parrot in a precise grid with THREE equal columns and TWO equal rows. Each pose centred in one invisible square with at least 8% clear space all around it. No grid lines or boxes, no letters, no background objects, no cast shadows.
+Character design: an adorable plump baby parrot, a little mischievous. Bright warm red feathers, a little top curl of three feathers, cream-white cheeks with rosy blush, sparkling friendly round dark hazel eyes with two highlights, a large curved golden yellow upper beak and a dark lower beak open in a happy smile, red wings with a single sunny yellow band then turquoise blue primary feathers, two small orange feet, a short blue and red tail. Charming premium toddler picture book art, velvety hand-painted gouache and coloured pencil, distinct clean silhouettes, soft dry brush details, warm bright light, substantial dimensional form, no heavy dark outlines. Polished, instantly readable at small size.
+Top row from left to right: (1) whole parrot standing still facing us in a slight three-quarter turn to the right, little feet together, wings folded, head tilted inquisitively. (2) the same portrait, giggling with closed smiling eyes, lifting the wings a little. (3) the parrot peeking cheekily at us, just the head and the upper chest and two little red wingtips resting either side as though peering over an invisible ledge, both eyes open. No actual ledge.
+Bottom row: three consecutive animation cels of this same parrot flying horizontally towards the RIGHT, seen in slight three quarter side view, happy open eyes, tail trailing to the LEFT, feet tucked in, face and body held at the same height in each cell. Lower left: both wings raised HIGH in a beautiful V, showing yellow and blue feathers. Lower middle: both wings stretched out sideways at shoulder level, halfway through a wingbeat. Lower right: wings swept DOWN below the body in a downstroke, blue feather tips fanned downward. All six birds completely inside their own cell, no touching, no crops. No other elements, transparent canvas.
+```
+
+</details>
+
+### Menu picture
+
+`parrot.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Generate a SINGLE horizontal 3:2 menu cover painting. Show just ONE character, the SAME adorable baby scarlet macaw parrot from the first pose in the reference. Match its bright rich red head with little curly crest, big smiling face, dark brown sparkling eyes with highlights, cream cheeks and blush, golden yellow hooked beak, wings striped red yellow and turquoise, warm hand painted gouache and pastel pencil texture. It is peeking out between a few large tropical leaves, looking right at us, wings a little out, almost giggling. Medium close up. Feature the face prominently in the middle third of the frame so it reads as a very small thumbnail and the entire smiling face stays within the central two-thirds vertically. Background a gorgeous sunny turquoise blue sky and fluffy white clouds, corner sprays of tropical green leaves with one pink hibiscus and vivid golden flowers. Bright clean fresh playful palette. A beautiful framed moment of hide and seek, a soft sunlit storybook gouache painting for a three-year-old, tactile and full of joy. One full bleed illustration, one parrot ONLY, no montage. No text, no letters or numbers, no signage, no interface, no borders, no shadows or watermarks.
+```
+
+</details>
+
+### Rainforest
+
+`parrot-rainforest.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A magical tropical rainforest hideaway. A sparkling waterfall pours down from blue-green cliffs in the middle distance into a luminous turquoise lagoon with lily pads and big pink water lilies. Terraces of colourful lush tropical plant life frame the view. On the LEFT a huge warm cinnamon tree trunk draped with looping vines and green leaves, with a thick horizontal tree branch reaching toward the centre about halfway down, a tiny bright-eyed smiling baby monkey hugging the trunk, yellow bananas among the leaves. On the RIGHT a handmade wooden treehouse nestles among the trees with a yellow thatch roof, an open arched window and wooden railings, a ladder and a little suspension footbridge stretching over water. Foreground at bottom has warm pale boulders, soft mossy horizontal fallen log, cheerful friendly little green frog, and bold giant split leaves mixed with a few coral and golden flowers. Sunny greens, emerald and turquoise with accents of orange. Think playful seek-and-find storybook, not a photo or a 3D render.
+```
+
+</details>
+
+### Beach
+
+`parrot-beach.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A dreamy seashell beach at a turquoise bay, with sunlit golden sands, an azure sky filled with white holiday clouds and distant little islands, and sparkling gentle waves. In the middle left a big sandcastle with three round towers with battlements, arched doors, a small fluttering orange pennant, little scallop shells, tiny sea stars and hand patted sand. A little friendly orange crab on the wet sand. In the distance a white sailboat with a coral striped sail. To the right a big lemon yellow and cream striped sun umbrella tilted over a wooden sun lounger with a beach towel. Just behind it a palm bending in from the right edge. In the foreground two little bright buckets and a spade, a striped multicoloured beach ball on the sand, seashells, a pink starfish and some tropical leaves in the bottom corners. Natural summer holiday fun, tactile and whimsical, a clear, readably spaced scene. No birds or seagulls. Use the provided picture only as the painting style reference. A completely different beach location.
+```
+
+</details>
+
+### Train station
+
+`parrot-train.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A delightful old fashioned toy steam train on a scenic mountain railway at the brightest time of day. Soft distant blue mountains and rolling alpine meadows with a few fir trees and a lake below, a cream stone railway viaduct with arches in the distance. A big adorable blue and royal teal steam engine with a tall golden rimmed chimney, red wheels with chunky yellow centres and a sunny brass bell on its boiler, turned to the left in three quarter view, connected to a butter yellow and orange passenger carriage with empty open rectangular windows to its right. Plumes of white cloudy steam. The little train fills the middle band of the scene from left to right with the wheels visible. The sunlit platform in foreground has two stacked travel suitcases with no labels to the left, an old green slatted bench on the right, a round wooden tub of pink and yellow daisies, a single small tan puppy sitting beside the bench. No signs, no lettering, no people or drivers, no bird, no faces on train. Use the provided picture for painting style only. This is a completely new scene.
+```
+
+</details>
+
+### Apple orchard
+
+`parrot-orchard.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A cosy country apple orchard at the height of spring with a lovely farmer’s fruit stand. Lush green and yellow leaves, soft rolling yellow-green hills with a small red barn and a windmill far away in rolling farmland. Left side a rustic LITTLE WOODEN MARKET STALL with a scallop-edged mint and cream striped awning, wooden counter, bushels of peaches and purple plums, brown baskets of strawberries and little honey jars. On the right a lovely old apple tree laden with round apples, with one long horizontal branch and a wooden tree swing hanging beneath. A soft grey and white kitten snoozes next to a wooden crate of pears. In the middle distance a sunlit honey path curving toward the hills through a low cream picket fence with gate. Foreground little clumps of big pink cosmos and daisies, lush leaves and a couple of apples fallen in the long grass. Beautiful warm joyful light, cheery pink blossom petals. Open cheeky spaces between things, no crowding. Use the supplied image as a painting style reference only, this location is a completely new orchard.
+```
+
+</details>
+
+### Snowy village
+
+`parrot-snow.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A magical bright winter wonderland in the far north. Cheerful bright blue sky, sunlit distant purple snow-capped mountains, rounded snowdrifts and snow-covered fir trees. On the left a friendly snowman with a smiling carrot nose, a knitted orange scarf, green woolly hat and outstretched twig arms. A baby arctic fox with fluffy white fur playfully poking out of a drift nearby. In the middle distance a snow-covered wooden footbridge curving over an icy blue stream and a small chalet in the distance. To the right a cosy caramel wooden chalet with a thick snowy roof, warm glowing golden windows, a prominent snow-covered sill and a low rustic porch, green wreath on door. A tiny wooden sled with teal painted runners on a snowbank in the foreground, pinecones, a few holly bushes with bright little red berries peeking out of the snow at the bottom. Crisp winter morning contrasts of warm honey wood with cool lavender snow. A very different scene from the supplied illustration, use it only to match the picture book painting style. No birds or people.
+```
+
+</details>
+
+### Firefly forest
+
+`parrot-forest.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Create one gorgeous full-bleed landscape 3:2 hidden-object scene for a toddler game, filling the entire canvas. The art is an inviting premium children's book double page, a hand painted watercolour and gouache illustration with coloured pencil texture, soft edges, strong clear rounded silhouettes, rich varied colours, beautifully lit depth in layers, dappled warm sunlight, lots of delightful details large enough for a toddler to understand. Carefully composed, neither flat nor crowded. Top middle 15 percent open for a game heading, just luminous sky and pale drifting clouds there. Entire lower two thirds filled with interesting places and objects, including horizontal ledges where a little parrot sprite can later perch. Do not paint that parrot. No birds whatsoever anywhere, no people, no lettering, no signs, no text, no UI, no borders, no watermark.
+A magical twilight woodland with tiny cosy mushroom houses. This one scene is at twilight, with a luminous violet blue sky, soft faraway clouds and bright stars appearing, a very slim crescent moon high on the right, amber lantern light, fireflies glowing softly over pretty blue flowers. A massive, mossy curving old tree with spreading branches on the right, a small round door with a step and curved window sills set into its trunk, lit from within. A little knotted rope ladder leads up to a thick branch above. Several charming rosy and peach toadstool cottages with cream dots on the left with warm golden windows, winding path, a little rounded wooden fence. At bottom right, a big horizontal moss-covered fallen log, a little hedgehog ambling in front of it. At bottom left a few plump lavender and yellow mushrooms and tiny blue bell-shaped flowers. Rich teals in the foliage, sparkling golden glow, dreamy, cosy and always friendly, never scary or dark. Use the image as a reference for the illustration style only. This is entirely new scenery. No birds.
 ```
 
 </details>

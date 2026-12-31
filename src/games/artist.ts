@@ -1,6 +1,6 @@
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { button, el, icon, image } from '../shared/ui'
+import { button, el, icon, image, pictureButton } from '../shared/ui'
 import { read, save } from '../shared/storage'
 
 const paints = {
@@ -49,7 +49,6 @@ export function paint(scene: Scene) {
   let height = 0
   let savedTimer = 0
   let dirty = false
-  let touches = 0
 
   function savePainting() {
     if (!dirty) return
@@ -93,7 +92,7 @@ export function paint(scene: Scene) {
   }
 
   for (const [name, colour] of Object.entries(paints)) {
-    const swatch = button(name, 'swatch', () => {
+    const swatch = pictureButton(name, 'swatch', () => {
       select(name)
       sound.effect('bloop')
     })
@@ -103,7 +102,7 @@ export function paint(scene: Scene) {
     tools.append(swatch)
   }
   for (const name of stamps) {
-    const swatch = button(name + ' stamp', 'stamp', () => {
+    const swatch = pictureButton(name + ' stamp', 'stamp', () => {
       select(name)
       sound.effect('pop')
     })
@@ -185,7 +184,6 @@ export function paint(scene: Scene) {
     dirty = true
     draw(stroke)
     sound.effect(stickers.has(selected) ? 'pop' : 'tap')
-    if (++touches % 14 === 0) sound.say('picture')
   })
   canvas.addEventListener('pointermove', event => {
     const stroke = active.get(event.pointerId)
@@ -205,7 +203,7 @@ export function paint(scene: Scene) {
   observer.observe(canvas)
   resize()
   update()
-  if (!actions.length) scene.guide(() => touches === 0 ? paper : undefined)
+  scene.guide(() => active.size === 0 ? paper : undefined)
   window.addEventListener('pagehide', savePainting, { signal: scene.abort.signal })
   scene.abort.signal.addEventListener('abort', () => {
     observer.disconnect()

@@ -1,6 +1,6 @@
 import { sound, type Animal } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { animate, burst, button, el, image } from '../shared/ui'
+import { animate, burst, el, image, pictureButton } from '../shared/ui'
 
 const animals: Record<Animal, string> = {
   cow: 'Moo!', pig: 'Oink!', sheep: 'Baa!', horse: 'Neigh!', duck: 'Quack!', hen: 'Cluck!',
@@ -14,7 +14,7 @@ export function visitFarm(scene: Scene) {
 
   for (const name of Object.keys(animals) as Animal[]) {
     const call = el('span', 'call', animals[name])
-    const animal = button(name, 'animal')
+    const animal = pictureButton(name, 'animal')
     const friend = image(name)
     animal.append(friend, call)
     animal.addEventListener('click', () => {

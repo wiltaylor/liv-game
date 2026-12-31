@@ -1,4 +1,6 @@
 const icons = {
+  expand: '<path d="M12 5H5v7M20 5h7v7M5 20v7h7m8 0h7v-7"/>',
+  shrink: '<path d="M5 12h7V5m15 7h-7V5M5 20h7v7m15-7h-7v7"/>',
   install: '<path d="M16 3v17m-7-7 7 7 7-7M5 20v5q0 3 3 3h16q3 0 3-3v-5"/>',
   share: '<path stroke-width="2.5" d="M16 19V3m-6 6 6-6 6 6m-1 5h4q2 0 2 2v11q0 2-2 2H7q-2 0-2-2V16q0-2 2-2h4"/>',
   close: '<path stroke-width="4" d="m8 8 16 16M24 8 8 24"/>',
@@ -30,6 +32,44 @@ export function button(label: string, className: string, action?: () => void) {
   node.setAttribute('aria-label', label)
   if (action) node.addEventListener('click', action)
   return node
+}
+
+// Navigation, settings and destructive actions still require a full tap.
+export function pictureButton(label: string, className: string, action?: () => void) {
+  const node = button(label, className, action)
+  node.dataset.picture = ''
+  return node
+}
+
+function nearbyPicture(root: HTMLElement, touch: Touch) {
+  let nearest: HTMLButtonElement | undefined
+  let distance = 12
+  for (const picture of root.querySelectorAll<HTMLButtonElement>('button[data-picture]')) {
+    const box = picture.getBoundingClientRect()
+    if (!box.width || !box.height) continue
+    const dx = Math.max(0, box.left - touch.clientX, touch.clientX - box.right)
+    const dy = Math.max(0, box.top - touch.clientY, touch.clientY - box.bottom)
+    const gap = Math.hypot(dx, dy)
+    if (gap < distance && getComputedStyle(picture).pointerEvents !== 'none') {
+      nearest = picture
+      distance = gap
+    }
+  }
+  return nearest
+}
+
+export function enablePictureTouches(root: HTMLElement) {
+  root.addEventListener('touchstart', event => {
+    if (!event.cancelable || !(event.target instanceof Element)) return
+    const direct = event.target.closest<HTMLElement>('button, canvas')
+    if (direct && !direct.hasAttribute('data-picture')) return
+    const picture = direct ?? nearbyPicture(root, event.changedTouches[0])
+    if (!picture) return
+    // Sliding or resting a second finger on screen can cancel a browser click.
+    // Act on contact and suppress the later click so each touch plays once.
+    event.preventDefault()
+    picture.click()
+  }, { passive: false })
 }
 
 export function image(name: string, className = '', alt = '') {

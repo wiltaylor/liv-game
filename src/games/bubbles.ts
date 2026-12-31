@@ -1,6 +1,6 @@
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { animate, burst, button, el, image } from '../shared/ui'
+import { animate, burst, el, image, pictureButton } from '../shared/ui'
 
 export function playBubbles(scene: Scene) {
   const sky = el('div', 'bubble-sky')
@@ -10,7 +10,7 @@ export function playBubbles(scene: Scene) {
 
   function makeBubble(index: number) {
     const slot = el('div', 'bubble-slot')
-    const bubble = button('Pop bubble', 'soap')
+    const bubble = pictureButton('Pop bubble', 'soap')
     const face = image('bubble')
     bubble.style.setProperty('--start', -Math.random() * 8 + 's')
     bubble.style.setProperty('--speed', 4.5 + Math.random() * 4 + 's')
@@ -42,7 +42,6 @@ export function playBubbles(scene: Scene) {
         slot.append(friend)
         scene.later(1050, () => friend.remove())
       }
-      if (total % 12 === 0) sound.say(total % 24 ? 'great' : 'did-it')
       scene.later(total % 4 === 0 ? 970 : 480, () => reset())
       scene.hint()
     }

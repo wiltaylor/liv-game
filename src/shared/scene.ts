@@ -1,16 +1,16 @@
-import { sound, quiet, type Instruction } from './audio'
-import { animate, button, el, icon, image } from './ui'
+import { quiet } from './audio'
+import { animate, el, icon, image, pictureButton } from './ui'
 
 export class Scene {
   readonly stage = el('section', 'stage')
-  readonly helper = button('Hear how to play', 'helper')
+  readonly helper = pictureButton('Show me where to tap', 'helper')
   readonly abort = new AbortController()
   private timers = new Set<number>()
   private hintTimer = 0
   private hand = el('span', 'hand')
   private target?: () => HTMLElement | undefined
 
-  constructor(public prompt: Instruction) {
+  constructor() {
     this.hand.innerHTML = icon('hand')
     this.hand.setAttribute('aria-hidden', 'true')
     this.helper.append(image('koala'))
@@ -18,8 +18,7 @@ export class Scene {
     this.stage.addEventListener('pointerdown', () => this.hint(), { passive: true })
   }
 
-  explain(prompt = this.prompt) {
-    if (sound.on) sound.say(prompt)
+  explain() {
     animate(this.helper, 'wave')
     this.hint(350)
   }

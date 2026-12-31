@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Locator } from '@playwright/test'
 
-const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match']
+const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot']
 const byName = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function press(button: Locator) {
@@ -14,13 +14,13 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('heading')).toHaveAccessibleName('Olivia’s Play Garden')
 })
 
-test('every illustration opens a game with Home, a voice helper and a way back', async ({ page }) => {
+test('every illustration opens a game with Home, a visual hint and a way back', async ({ page }) => {
   for (const name of games) {
     const card = byName(page, name)
     await expect(card).toBeInViewport({ ratio: .98 })
     await press(card)
     await expect(page.getByRole('heading')).toHaveText(name)
-    await expect(byName(page, 'Hear how to play')).toBeVisible()
+    await expect(byName(page, 'Show me where to tap')).toBeVisible()
     await expect(byName(page, 'Mute sound')).toBeVisible()
     await press(byName(page, 'Home'))
     await expect(card).toBeVisible()
@@ -30,14 +30,14 @@ test('every illustration opens a game with Home, a voice helper and a way back',
   await expect(byName(page, 'Animal Farm')).toBeVisible()
 })
 
-test('mute persists and playing sounds never require a login or external service', async ({ page }) => {
+test('mute persists and turning effects on plays a soft bloop', async ({ page }) => {
   await press(byName(page, 'Mute sound'))
   await page.reload()
   await expect(byName(page, 'Turn sound on')).toBeVisible()
   await press(byName(page, 'Feed Bunny'))
-  const instruction = page.waitForResponse(response => response.url().endsWith('/audio/bunny.mp3'))
+  const effect = page.waitForResponse(response => response.url().endsWith('/audio/bloop.mp3'))
   await press(byName(page, 'Turn sound on'))
-  expect((await instruction).ok()).toBe(true)
+  expect((await effect).ok()).toBe(true)
   await expect(byName(page, 'Mute sound')).toBeVisible()
 })
 
@@ -62,9 +62,7 @@ for (const [game, first] of [['Feed Bunny', 'carrot'], ['Shape Match', 'star']])
     await expect(target).toHaveAccessibleName(new RegExp(first))
     await expect(answers).toHaveCount(3)
     expect(new Set(await answers.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')))).size).toBe(3)
-    const clue = page.waitForResponse(response => response.url().endsWith('/audio/' + first + '.mp3'))
     await press(page.locator('.answer:not([aria-label="' + first + '"])').first())
-    expect((await clue).ok()).toBe(true)
     await expect(byName(page, first).locator('.hand')).toBeVisible()
     await press(byName(page, first))
     await expect(target).toHaveClass(/happy/)
@@ -161,6 +159,15 @@ test('production game and its art and audio work offline from a project subdirec
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('navigation')).toBeVisible()
+  const clips = await page.evaluate(async () => {
+    const { scope } = await navigator.serviceWorker.ready
+    const name = (await caches.keys()).find(key => key.startsWith('play-garden:' + scope + ':'))!
+    const files = await (await caches.open(name)).keys()
+    return files.filter(file => file.url.startsWith(scope + 'audio/'))
+      .map(file => file.url.split('/').pop()).sort()
+  })
+  expect(clips).toEqual(['bloop', 'chirp', 'cow', 'crunch', 'ding', 'duck', 'hen', 'horse',
+    'pig', 'pop', 'sheep', 'tap', 'water'].map(clip => clip + '.mp3'))
   for (const game of games) {
     await press(byName(page, game))
     await expect(page.getByRole('heading')).toHaveText(game)
@@ -169,7 +176,7 @@ test('production game and its art and audio work offline from a project subdirec
   }
   const audioDuration = await page.evaluate(async () => {
     const audio = new AudioContext()
-    const raw = await (await fetch('./audio/great.mp3')).arrayBuffer()
+    const raw = await (await fetch('./audio/chirp.mp3')).arrayBuffer()
     const data = await audio.decodeAudioData(raw)
     await audio.close()
     return data.duration

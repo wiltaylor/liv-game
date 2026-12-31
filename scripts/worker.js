@@ -14,13 +14,15 @@ self.addEventListener('install', event => {
     const cache = await caches.open(version)
     await cache.addAll(files.map(path => new Request(new URL(path, root), { cache: 'reload' })))
 
-    // Retire the origin-wide app ID on the next refresh, even with other tabs open.
-    // Ordinary updates still wait for the previous session to finish.
+    // Apply changes to the app identity or launch mode on the next refresh,
+    // even with other tabs open. Ordinary updates wait for the session to end.
+    const manifestURL = new URL('manifest.webmanifest', root)
+    const current = await (await cache.match(manifestURL)).json()
     for (const key of await previousCaches()) {
       const old = await caches.open(key)
-      const manifest = await old.match(new URL('manifest.webmanifest', root))
+      const manifest = await old.match(manifestURL)
       const data = await manifest?.json().catch(() => null)
-      if (data?.id !== './') continue
+      if (!data || (data.id === current.id && data.display === current.display)) continue
 
       // A refresh during activation may still have HTML referencing the old bundles.
       for (const request of await old.keys()) {

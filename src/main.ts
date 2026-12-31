@@ -1,14 +1,15 @@
 import './style.css'
 import './games/games.css'
 import { sound } from './shared/audio'
-import { installButton } from './shared/install'
+import { fullscreenButton, installButton } from './shared/install'
 import { Scene } from './shared/scene'
-import { animate, button, el, icon, image } from './shared/ui'
+import { animate, button, el, enablePictureTouches, icon, image, pictureButton } from './shared/ui'
 import { playBubbles } from './games/bubbles'
 import { feedBunny, matchShapes } from './games/matching'
 import { paint } from './games/artist'
 import { visitFarm } from './games/farm'
 import { plantGarden } from './games/garden'
+import { cheekyParrot } from './games/parrot'
 
 const games = {
   bubbles: { title: 'Bubble Pop', play: playBubbles },
@@ -17,6 +18,7 @@ const games = {
   farm: { title: 'Animal Farm', play: visitFarm },
   garden: { title: 'My Garden', play: plantGarden },
   shapes: { title: 'Shape Match', play: matchShapes },
+  parrot: { title: 'Cheeky Parrot', play: cheekyParrot },
 }
 type GameId = keyof typeof games
 const ids = Object.keys(games) as GameId[]
@@ -28,7 +30,6 @@ let previous: GameId | undefined
 function openGame(id: GameId) {
   history.pushState({ fromGarden: true }, '', '#' + id)
   render()
-  if (sound.on) sound.say(scene.prompt)
 }
 
 function home() {
@@ -44,7 +45,7 @@ function muteButton() {
   const toggle = button('', 'round sound', () => {
     sound.toggle()
     update()
-    if (sound.on) scene.explain()
+    if (sound.on) sound.effect('bloop')
   })
   function update() {
     toggle.innerHTML = icon(sound.on ? 'sound' : 'muted')
@@ -68,7 +69,7 @@ function menu() {
 
   const koala = scene.helper
   koala.classList.add('peeking')
-  koala.setAttribute('aria-label', 'Say hello to the koala')
+  koala.setAttribute('aria-label', 'Show me a game')
   koala.replaceChildren(image('peek'))
   const bee = el('span', 'bee')
   bee.innerHTML = '<svg aria-hidden="true" viewBox="0 0 125 66"><path d="M3 51C31 80 78 44 56 32C35 19 35 67 99 23" fill="none" stroke="#734624" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"/></svg>'
@@ -79,7 +80,7 @@ function menu() {
   choices.setAttribute('aria-label', 'Choose a game')
   for (const id of ids) {
     const { title } = games[id]
-    const card = button(title, 'choice', () => openGame(id))
+    const card = pictureButton(title, 'choice', () => openGame(id))
     card.id = 'play-' + id
     const illustration = image(id, 'cover')
     const label = el('span', 'label', title)
@@ -88,7 +89,7 @@ function menu() {
   }
   group.append(masthead, choices)
   const butterfly = image('butterfly', 'butterfly')
-  root.append(group, butterfly, installButton)
+  root.append(group, butterfly, installButton, fullscreenButton)
   scene.guide(() => choices.querySelector('button')!, 10500)
   if (previous) document.getElementById('play-' + previous)?.focus({ preventScroll: true })
   previous = undefined
@@ -115,7 +116,7 @@ function render() {
   const id = ids.includes(key) ? key : undefined
   document.title = id ? games[id].title + ' · ' + title : title
   root.dataset.page = id ?? 'menu'
-  scene = new Scene(id ?? 'welcome')
+  scene = new Scene()
   const effects = el('div', 'effects')
   effects.id = 'effects'
   effects.setAttribute('aria-hidden', 'true')
@@ -130,6 +131,7 @@ window.addEventListener('keydown', event => {
   if (event.key === 'Escape' && previous) home()
 })
 root.addEventListener('contextmenu', event => event.preventDefault())
+enablePictureTouches(root)
 render()
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

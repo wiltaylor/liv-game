@@ -1,6 +1,6 @@
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { animate, burst, button, el, image, shuffle } from '../shared/ui'
+import { animate, burst, el, image, pictureButton, shuffle } from '../shared/ui'
 
 const foods = ['carrot', 'apple', 'lettuce', 'pear', 'strawberry', 'grapes'] as const
 const shapes = ['star', 'triangle', 'square', 'circle', 'heart', 'diamond'] as const
@@ -17,20 +17,19 @@ export function matchShapes(scene: Scene) {
 function match(scene: Scene, kind: 'food' | 'shape') {
   const feeding = kind === 'food'
   const items: readonly Item[] = feeding ? foods : shapes
-  const target = button('', 'target')
+  const target = pictureButton('', 'target')
   const bunny = image('ask', 'rabbit')
   const request = el('span', 'request')
   const answers = el('div', 'answers')
   if (feeding) target.append(bunny)
   target.append(request)
   scene.stage.append(target, answers)
-  const options = Array.from({ length: 3 }, () => button('', 'answer'))
+  const options = Array.from({ length: 3 }, () => pictureButton('', 'answer'))
   answers.append(...options)
 
   let remaining = [items[0], ...shuffle(items.slice(1))]
   let wanted: Item
   let busy = false
-  let wins = 0
   function round() {
     if (!remaining.length) {
       remaining = shuffle(items)
@@ -57,7 +56,7 @@ function match(scene: Scene, kind: 'food' | 'shape') {
 
   function help() {
     if (busy) return
-    scene.explain(wanted)
+    scene.explain()
     animate(request, 'nudge')
   }
   target.addEventListener('click', help)
@@ -72,7 +71,6 @@ function match(scene: Scene, kind: 'food' | 'shape') {
     }
     busy = true
     scene.clearHint()
-    wins++
     const from = option.getBoundingClientRect()
     const box = (feeding ? bunny : request).getBoundingClientRect()
     const floating = image(wanted, 'flying')
@@ -99,13 +97,11 @@ function match(scene: Scene, kind: 'food' | 'shape') {
           bunny.src = './art/yay.webp'
           burst(bunny, 'hearts')
           animate(bunny, 'hop')
-          if (wins % 2 === 1) sound.say(wins % 4 === 1 ? 'yum' : 'great')
         })
       } else {
         burst(request)
         sound.effect('ding')
         animate(request, 'hop')
-        if (wins % 2 === 1) sound.say(wins % 4 === 1 ? 'found' : 'great')
       }
       scene.later(feeding ? 2020 : 1390, round)
     })
@@ -113,10 +109,6 @@ function match(scene: Scene, kind: 'food' | 'shape') {
 
   for (const option of options) {
     option.addEventListener('click', () => choose(option))
-    // A toddler may slide a finger towards the picture instead of lifting it.
-    option.addEventListener('pointerdown', event => {
-      if (event.isPrimary && event.button === 0) option.setPointerCapture(event.pointerId)
-    })
   }
   round()
 }

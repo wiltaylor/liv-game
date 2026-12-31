@@ -24,26 +24,31 @@ test('the installed app has its own identity, launch path and working home scree
     }
   })
   const url = page.url()
-  expect(app).toMatchObject({ id: url, start: url, scope: url, display: 'standalone' })
+  expect(app).toMatchObject({ id: url, start: url, scope: url, display: 'fullscreen' })
   expect(app.sizes).toEqual(expect.arrayContaining([[180, 180], [192, 192], [512, 512]]))
   if (browserName === 'chromium') {
     const chrome = await page.context().newCDPSession(page)
     const { manifest, errors } = await chrome.send('Page.getAppManifest')
     expect(errors).toEqual([])
-    expect(manifest).toMatchObject({ id: url, startUrl: url, scope: url })
+    expect(manifest).toMatchObject({ id: url, startUrl: url, scope: url, display: 'kFullscreen' })
   }
 })
 
-test('an upgrade keeps old bundles available during refresh and leaves other apps alone', async ({ page, context }) => {
+test('a launch mode upgrade keeps old bundles during refresh and leaves other apps alone', async ({ page, context }) => {
   // Simulate an older tab that's still open when a new tab loads the update.
   const oldTab = await context.newPage()
   await oldTab.route('**/old-session', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
   await oldTab.goto('./old-session')
   const previous = await oldTab.evaluate(async () => {
-    const key = 'play-garden:' + new URL('./', location.href).href + ':old'
+    const scope = 'play-garden:' + new URL('./', location.href).href
+    const first = await caches.open(scope + ':first')
+    await first.put('./manifest.webmanifest', Response.json({ id: './', display: 'fullscreen' }))
+    await first.put('./assets/first.js', new Response('first bundle'))
+    const key = scope + ':old'
     const old = await caches.open(key)
-    await old.put('./manifest.webmanifest', new Response('{"id":"./"}'))
+    await old.put('./manifest.webmanifest', Response.json({ id: '/liv-game/', display: 'standalone' }))
     await old.put('./assets/old.js', new Response('old bundle'))
+    await old.put('./audio/welcome.mp3', new Response('old narration'))
     await caches.open('play-garden:' + location.origin + '/another-game/:old')
     return key
   })
@@ -51,11 +56,46 @@ test('an upgrade keeps old bundles available during refresh and leaves other app
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
   const result = await page.evaluate(async () => ({
     keys: await caches.keys(),
+    first: await (await caches.match('./assets/first.js'))?.text(),
     bundle: await (await caches.match('./assets/old.js'))?.text(),
+    oldAudio: Boolean(await caches.match('./audio/welcome.mp3')),
   }))
   expect(result.keys).not.toContain(previous)
   expect(result.keys).toContain('play-garden:' + new URL(page.url()).origin + '/another-game/:old')
+  expect(result.first).toBe('first bundle')
   expect(result.bundle).toBe('old bundle')
+  expect(result.oldAudio).toBe(false)
+})
+
+test('only a windowed app offers a full screen button and games stay in full screen', async ({ page }) => {
+  const enter = page.getByRole('button', { name: 'Enter full screen' })
+  await page.goto('./')
+  await expect(enter).toBeHidden()
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.reload()
+  await expect(install(page)).toBeHidden()
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await enter.click()
+    const exit = page.getByRole('button', { name: 'Exit full screen' })
+    await expect(exit).toBeVisible()
+    await page.getByRole('button', { name: 'Cheeky Parrot' }).click()
+    await expect(page.getByRole('heading')).toHaveText('Cheeky Parrot')
+    expect(await page.evaluate(() => document.fullscreenElement === document.documentElement)).toBe(true)
+    await page.getByRole('button', { name: 'Home' }).click()
+    await exit.click()
+    await expect(enter).toBeVisible()
+  } else {
+    await expect(enter).toBeHidden()
+  }
+
+  await page.addInitScript(() => {
+    const match = window.matchMedia.bind(window)
+    window.matchMedia = query => match(query === '(display-mode: fullscreen)' ? 'all' : query)
+  })
+  await page.reload()
+  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(enter).toBeHidden()
+  await expect(install(page)).toBeHidden()
 })
 
 test.describe('Android', () => {

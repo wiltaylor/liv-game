@@ -10,7 +10,9 @@ const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const android = /Android/.test(navigator.userAgent)
 const standalone = matchMedia('(display-mode: standalone), (display-mode: minimal-ui)')
-let installed = Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
+const fullscreen = matchMedia('(display-mode: fullscreen)')
+const appleApp = Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
+let installed = false
 let pending: InstallPrompt | undefined
 
 export const installButton = button('Install Play Garden', 'round install', () => {
@@ -20,6 +22,16 @@ export const installButton = button('Install Play Garden', 'round install', () =
 })
 installButton.innerHTML = icon('install') + '<span>Install</span>'
 installButton.setAttribute('aria-haspopup', 'dialog')
+
+// Some platforms launch installed games in a window and require a tap for full screen.
+export const fullscreenButton = button('', 'round fullscreen', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+  } catch {
+    // Keep the current window playable if the OS declines full screen.
+  }
+})
 
 const dialog = el('dialog', 'install-dialog')
 dialog.setAttribute('aria-labelledby', 'install-title')
@@ -45,7 +57,7 @@ window.addEventListener('popstate', () => {
 })
 
 function showInstructions() {
-  const note = el('p', 'install-note', 'Open the app once while online to save all six games for offline play.')
+  const note = el('p', 'install-note', 'Open the app once while online to save the games for offline play.')
   if (pending) {
     const confirm = button('Install app', 'install-confirm', requestInstall)
     confirm.textContent = 'Install app'
@@ -80,7 +92,12 @@ async function requestInstall() {
 }
 
 function refresh() {
-  installButton.hidden = installed || standalone.matches || !window.isSecureContext || !dialog.showModal
+  const inApp = appleApp || standalone.matches
+  const expanded = Boolean(document.fullscreenElement)
+  fullscreenButton.hidden = !document.fullscreenEnabled || (!expanded && (!inApp || fullscreen.matches))
+  fullscreenButton.innerHTML = icon(expanded ? 'shrink' : 'expand')
+  fullscreenButton.setAttribute('aria-label', expanded ? 'Exit full screen' : 'Enter full screen')
+  installButton.hidden = installed || inApp || fullscreen.matches || expanded || !window.isSecureContext || !dialog.showModal
     || (!pending && !appleMobile && !android)
   if (!dialog.open) return
   if (installButton.hidden) dialog.close()
@@ -99,4 +116,6 @@ window.addEventListener('appinstalled', () => {
   refresh()
 })
 standalone.addEventListener('change', refresh)
+fullscreen.addEventListener('change', refresh)
+document.addEventListener('fullscreenchange', refresh)
 refresh()

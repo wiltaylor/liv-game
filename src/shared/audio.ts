@@ -1,18 +1,14 @@
 import { read, save } from './storage'
 
-export type Instruction = 'welcome' | 'bubbles' | 'bunny' | 'artist' | 'farm' | 'garden' | 'water-now' | 'regrow' | 'shapes'
-  | 'carrot' | 'apple' | 'lettuce' | 'pear' | 'strawberry' | 'grapes'
-  | 'star' | 'triangle' | 'square' | 'circle' | 'heart' | 'diamond'
-type Speech = Instruction | 'flowers' | 'great' | 'found' | 'picture' | 'yum' | 'did-it'
-type Effect = 'pop' | 'bloop' | 'crunch' | 'ding' | 'water' | 'tap'
+type Effect = 'pop' | 'bloop' | 'crunch' | 'ding' | 'water' | 'tap' | 'chirp'
 export type Animal = 'cow' | 'pig' | 'sheep' | 'horse' | 'duck' | 'hen'
-type Clip = Speech | Effect | Animal
+type Clip = Effect | Animal
 
 let enabled = read('sound') !== 'off'
 let context: AudioContext | undefined
 let scene = 0
-let lastVoice = 0
-let speaking: AudioBufferSourceNode | undefined
+let lastCall = 0
+let animalCall: AudioBufferSourceNode | undefined
 const playing = new Set<AudioBufferSourceNode>()
 const sounds = new Map<Clip, Promise<AudioBuffer>>()
 
@@ -29,6 +25,7 @@ function unlock() {
 
 // Resume inside a user gesture, including the first touch on mobile Safari.
 window.addEventListener('pointerdown', unlock, { passive: true })
+window.addEventListener('pointerup', unlock, { passive: true })
 window.addEventListener('keydown', unlock)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) quiet()
@@ -49,16 +46,16 @@ function load(clip: Clip, audio: AudioContext) {
   return buffer
 }
 
-async function play(clip: Clip, voice: boolean, volume: number, speed = 1) {
+async function play(clip: Clip, animal: boolean, volume: number, speed = 1) {
   const audio = unlock()
   if (!audio || document.hidden) return
   const current = scene
-  const order = voice ? ++lastVoice : 0
-  if (voice) speaking?.stop()
+  const order = animal ? ++lastCall : 0
+  if (animal) animalCall?.stop()
   try {
     const data = await load(clip, audio)
-    if (current !== scene || (voice && order !== lastVoice) || document.hidden) return
-    if (!voice && playing.size >= 5) return
+    if (current !== scene || (animal && order !== lastCall) || document.hidden) return
+    if (!animal && playing.size >= 5) return
 
     const source = audio.createBufferSource()
     const gain = audio.createGain()
@@ -66,11 +63,11 @@ async function play(clip: Clip, voice: boolean, volume: number, speed = 1) {
     source.buffer = data
     source.playbackRate.value = speed
     source.connect(gain).connect(audio.destination)
-    if (voice) speaking = source
+    if (animal) animalCall = source
     playing.add(source)
     source.onended = () => {
       playing.delete(source)
-      if (source === speaking) speaking = undefined
+      if (source === animalCall) animalCall = undefined
     }
     source.start()
   } catch {
@@ -82,7 +79,7 @@ export function quiet() {
   scene++
   for (const source of playing) source.stop()
   playing.clear()
-  speaking = undefined
+  animalCall = undefined
 }
 
 export const sound = {
@@ -93,7 +90,6 @@ export const sound = {
     if (!enabled) quiet()
     else unlock()
   },
-  say(clip: Speech) { void play(clip, true, 0.86) },
   animal(clip: Animal) { void play(clip, true, 0.68) },
   effect(clip: Effect, speed = 1) { void play(clip, false, 0.53, speed) },
 }

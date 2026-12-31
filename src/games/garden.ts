@@ -1,6 +1,6 @@
 import { sound } from '../shared/audio'
 import type { Scene } from '../shared/scene'
-import { animate, burst, button, el, icon, image, shuffle } from '../shared/ui'
+import { animate, burst, button, el, icon, image, pictureButton, shuffle } from '../shared/ui'
 import { read, save } from '../shared/storage'
 
 const flowers = ['sunflower', 'tulip', 'daisy', 'violet']
@@ -15,14 +15,13 @@ export function plantGarden(scene: Scene) {
   const bed = el('div', 'bed')
   const again = button('Grow a new garden', 'round replant')
   again.innerHTML = icon('again')
-  const pots = stages.map(() => button('', 'plant'))
+  const pots = stages.map(() => pictureButton('', 'plant'))
   bed.append(...pots)
   scene.stage.append(bed, again)
   const allGrown = () => stages.every(stage => stage === 4)
 
   function update() {
     again.hidden = !allGrown()
-    scene.prompt = allGrown() ? 'regrow' : stages.includes(0) ? 'garden' : 'water-now'
     scene.guide(() => allGrown() ? again : pots[stages.indexOf(Math.min(...stages))], 6200)
     save('plants', [...stages, ...colours].join(','))
   }
@@ -59,12 +58,7 @@ export function plantGarden(scene: Scene) {
         return
       }
 
-      if (stages[index] === 0) {
-        sound.effect('tap')
-        if (stages.every(stage => stage === 0)) sound.say('water-now')
-      } else {
-        sound.effect('water')
-      }
+      sound.effect(stages[index] === 0 ? 'tap' : 'water')
       const stage = ++stages[index]
       draw(index)
       if (stage > 1) {
@@ -80,7 +74,6 @@ export function plantGarden(scene: Scene) {
       if (stage === 4) {
         burst(pot.querySelector('.growth')!)
         sound.effect('ding')
-        if (allGrown()) sound.say('flowers')
       }
       update()
     })

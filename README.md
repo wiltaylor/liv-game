@@ -2,18 +2,19 @@
 
 [Play in your browser](https://wiltaylor.github.io/liv-game/)
 
-Six illustrated games for little hands. Tap a picture to begin, tap the koala for help, and use the house to come back. The speaker turns all sound on or off. Nothing is timed and there are no scores or losing screens.
+Seven illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices, time limits, scores or losing screens.
 
-[![The garden menu with a koala and six illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
+[![The garden menu with a koala and seven illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
 
 | Game | How to play |
 | --- | --- |
 | Bubble Pop | Touch a floating bubble. Every fourth pop reveals a visitor. |
-| Feed Bunny | Find the food in the thought bubble. Tap Bunny to hear a clue. |
+| Feed Bunny | Find the food in the thought bubble. Tap Bunny for a hint. |
 | Little Artist | Choose a colour and draw with fingers or a mouse. Tap a stamp, then the paper. Undo also brings back a cleared picture. |
 | Animal Farm | Tap the cow, pig, sheep, horse, duck or hen to hear its call. |
 | My Garden | Tap each pot to plant a seed and water it. Once all three flowers bloom, the arrow starts a fresh garden. |
-| Shape Match | Tap the shape that fits the silhouette. Tap the silhouette for a spoken clue. |
+| Shape Match | Tap the shape that fits the silhouette. Tap the silhouette for a hint. |
+| [Cheeky Parrot](https://wiltaylor.github.io/liv-game/#parrot) | Find the parrot and touch it to send it flying to the next picture. Look for new hiding places each time you revisit the six scenes. |
 
 ## On a phone or tablet
 
@@ -26,7 +27,11 @@ Tap **Install** in the top left of the game menu. In a short landscape window, l
 - **Android** — In Chrome, tap **Install app** and confirm. If Chrome hasn’t offered the prompt, use its **⋮** menu, choose **Install and create shortcut** or **Add to Home screen**, then **Install**.
 - **iPhone and iPad** — In Safari, tap **Share**, then **Add to Home Screen**. Look under **View More** if needed. Turn on **Open as Web App** if shown and tap **Add**.
 
-Open the new **Play Garden** koala icon once while online. Let the pictures, voices and sounds download before going offline. Later, all six games can open without a connection. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All seven games can then open without a connection. Clearing site data also removes offline files, the last picture, the garden and the sound preference.
+
+The installed game asks to open in full screen. On devices that open it in a window and support [full screen after a tap](https://web.dev/learn/pwa/app-design), use the four corners button at the top left of the menu. Some phones keep the status bar visible.
+
+Game pictures respond when a finger touches them, even if it slides before lifting. Taps just outside a picture count too. Home, sound and clearing the drawing still require a complete tap.
 
 If you visited before the Install button was added, leave the game online for a few seconds and refresh. An older installation may need to be added again because Play Garden now has its own app ID. Check the new icon works before removing an old one and keep site data if prompted.
 

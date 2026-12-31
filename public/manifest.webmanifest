@@ -1,12 +1,12 @@
 {
   "name": "Olivia’s Play Garden",
   "short_name": "Play Garden",
-  "description": "Six little games to explore at your own pace.",
+  "description": "Seven little games to explore at your own pace.",
   "lang": "en-AU",
   "id": "/liv-game/",
   "scope": "./",
   "start_url": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "theme_color": "#99e4f8",
   "background_color": "#99e4f8",
   "icons": [

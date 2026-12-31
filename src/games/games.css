@@ -4,6 +4,7 @@
 [data-page="farm"] { --title: #ca4c3a; }
 [data-page="garden"] { --title: #218656; }
 [data-page="shapes"] { --title: #7850bf; }
+[data-page="parrot"] { --title: #cf3941; }
 #app[data-page="bubbles"] { background-image: url('/art/sky.webp'); }
 #app[data-page="farm"] { background-image: url('/art/field.webp'); }
 #app[data-page="garden"] { background-image: url('/art/sunset.webp'); }
@@ -404,6 +405,80 @@
   .rain { bottom: min(27cqw, 13cqh); }
   .replant { top: auto; bottom: 0; }
 }
+
+/* Cheeky Parrot */
+[data-page="parrot"] .stage {
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.scenery { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scenery.departing { z-index: 1; animation: leave-scene .25s ease-in both; }
+@keyframes leave-scene { to { opacity: 0; } }
+.parrot {
+  --direction: 1;
+  --dx: calc(124cqw - var(--perch-x));
+  --dy: calc(36cqh - var(--perch-y));
+  position: absolute;
+  top: var(--perch-y);
+  left: var(--perch-x);
+  width: clamp(54px, var(--bird-width) * max(100cqw, 150cqh), min(22cqw, 19cqh, 260px));
+  aspect-ratio: 288 / 355;
+  translate: -50% -98%;
+  border-radius: 50%;
+}
+.parrot.faces-left { --direction: -1; --dx: calc(-24cqw - var(--perch-x)); }
+.parrot.peek { aspect-ratio: 1; translate: -50% -92%; }
+/* Keep high perches clear of the top controls on short landscape screens. */
+@container (height < 380px) {
+  .scenery { height: 108%; }
+  .parrot { top: calc(1.08 * var(--perch-y)); }
+}
+.parrot::before { content: ''; position: absolute; inset: -12px; }
+.parrot-body {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--direction));
+  filter: drop-shadow(0 3px 2px #4e200e55);
+  pointer-events: none;
+}
+.parrot-body > img { position: absolute; bottom: 0; width: 100%; }
+.parrot-body > * { display: none; }
+.parrot:not(.peek, [data-flight]) .perched, .parrot.peek:not([data-flight]) .peeking-out,
+.parrot[data-flight="laugh"] .laughing, .parrot[data-flight="away"] .wingbeat { display: block; }
+.parrot[data-flight] { pointer-events: none; cursor: default; }
+.parrot[data-flight="away"] { animation: take-off 1.2s linear forwards; }
+.wingbeat {
+  position: absolute;
+  width: 152%;
+  left: -26%;
+  top: 50%;
+  translate: 0 -50%;
+  overflow: hidden;
+}
+.wingbeat img { width: 300%; animation: flap .26s steps(1, end) infinite; }
+@keyframes flap {
+  25%, 75% { translate: -33.3333% 0; }
+  50% { translate: -66.6667% 0; }
+}
+@keyframes take-off {
+  0% { transform: translate(0, 0) rotate(calc(-15deg * var(--direction))); }
+  18% { transform: translate(calc(var(--dx) * .09), calc(var(--dy) * .35 - 4cqh)) rotate(calc(-10deg * var(--direction))); }
+  42% { transform: translate(calc(var(--dx) * .31), calc(var(--dy) * .75 - 6cqh)); }
+  67% { transform: translate(calc(var(--dx) * .59), calc(var(--dy) * .88 + 3cqh)) rotate(calc(8deg * var(--direction))); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(calc(-8deg * var(--direction))); }
+}
+.search-ring {
+  position: absolute;
+  translate: -50% -50%;
+  width: 42px;
+  aspect-ratio: 1;
+  border: 3px solid #fffdea;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ripple .4s ease-out both;
+}
+@keyframes ripple { from { scale: .5; } to { scale: 1.65; opacity: 0; } }
 
 /* Little Artist */
 [data-page="artist"] .stage {
