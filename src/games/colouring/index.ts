@@ -1,11 +1,12 @@
-import { picturePicker, saveWarning } from '../../shared/picture-picker'
+import { saveWarning } from '../../shared/picture-picker'
 import './colouring.css'
+import { colouringGallery } from './gallery'
 import { sound } from '../../shared/audio'
 import type { Scene } from '../../shared/scene'
 import { read, save } from '../../shared/storage'
 import { animate, burst, button, el, icon, pictureButton } from '../../shared/ui'
 import { crayons, isColour, Page, pictures, type Colour } from './book'
-import { areaAt, areas, display, downloadPicture, hintPoint, illustration } from './sheet'
+import { areaAt, areas, display, hintPoint, illustration } from './sheet'
 
 export function colourIn(scene: Scene) {
   const last = read('colouring-page')
@@ -39,7 +40,14 @@ export function colourIn(scene: Scene) {
   const count = el('span', 'colour-count')
   pageInfo.append(name, count)
   browse.append(pageInfo)
-  navigation.append(previous, browse, next)
+  function otherBlank(item: Page) { return item !== page && item.blank }
+  const random = pictureButton('Random blank picture', 'colour-random', () => {
+    const blank = pages.filter(otherBlank)
+    if (blank.length) turn(blank[Math.floor(Math.random() * blank.length)])
+  })
+  random.title = 'Random blank picture'
+  random.innerHTML = icon('dice')
+  navigation.append(previous, browse, next, random)
 
   const eraser = pictureButton('Eraser', 'colour-eraser', () => choose(undefined))
   eraser.innerHTML = icon('eraser')
@@ -85,6 +93,7 @@ export function colourIn(scene: Scene) {
     undo.disabled = !page.past.length
     redo.disabled = !page.future.length
     clear.disabled = filled === 0
+    random.disabled = !pages.some(otherBlank)
     warning.hidden = !page.unsaved
     const complete = filled === parts.length
     browse.classList.toggle('coloured', complete)
@@ -171,21 +180,7 @@ export function colourIn(scene: Scene) {
     turn(pages[(pages.indexOf(page) + delta + pages.length) % pages.length])
   }
 
-  const { chooser, grid, showPicker } = picturePicker(scene, 'Download this picture', () => downloadPicture(page))
-
-  function openGallery() {
-    grid.replaceChildren()
-    for (const item of pages) {
-      const tile = button(item.picture.name, 'colour-thumbnail', () => {
-        chooser.close()
-        turn(item)
-      })
-      if (item === page) tile.setAttribute('aria-current', 'page')
-      tile.append(illustration(item))
-      grid.append(tile)
-    }
-    showPicker('Pick a picture', 'colouring-list', !clear.disabled)
-  }
+  const { chooser, openGallery } = colouringGallery(scene, pages, () => page, turn)
 
   window.addEventListener('keydown', event => {
     if (chooser.open || event.altKey || event.ctrlKey || event.metaKey) return

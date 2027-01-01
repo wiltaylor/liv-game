@@ -2,9 +2,9 @@ import './picture-picker.css'
 import type { Scene } from './scene'
 import { button, el, icon } from './ui'
 
-// The drawing and colouring books share a scrollable picker. Use clicks for
+// The books and jigsaws share a scrollable picker. Use clicks for
 // the tiles so a finger swiping through the pictures never selects one.
-export function picturePicker(scene: Scene, downloadLabel: string, onDownload: () => void) {
+export function picturePicker(scene: Scene, downloadLabel = '', onDownload?: () => void) {
   const chooser = el('dialog', 'picture-picker')
   const title = el('h2', '')
   title.id = 'picker-title'

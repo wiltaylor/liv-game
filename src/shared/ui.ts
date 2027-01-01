@@ -1,4 +1,5 @@
 const icons = {
+  dice: '<g transform="rotate(-13 16 16)"><rect x="3" y="3" width="26" height="26" rx="6" fill="#9950b4" stroke="#713881" stroke-width="2"/><g stroke="none" fill="white"><circle cx="10" cy="10" r="2.6"/><circle cx="22" cy="10" r="2.6"/><circle cx="16" cy="16" r="2.6"/><circle cx="10" cy="22" r="2.6"/><circle cx="22" cy="22" r="2.6"/></g></g>',
   gallery: '<rect x="3" y="3" width="10" height="10" rx="2"/><rect x="19" y="3" width="10" height="10" rx="2"/><rect x="3" y="19" width="10" height="10" rx="2"/><rect x="19" y="19" width="10" height="10" rx="2"/>',
   previous: '<path d="m20 6-10 10 10 10" stroke-width="5"/>',
   next: '<path d="m12 6 10 10-10 10" stroke-width="5"/>',

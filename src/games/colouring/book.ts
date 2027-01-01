@@ -5,10 +5,25 @@ import { balloon, car, digger, plane, rocket, train } from './travel'
 import { boat, crab, fish, octopus, turtle, whale } from './ocean'
 import { castle, cottage, dinosaur, moon, rainbow, unicorn } from './magic'
 import { balloons, crown, cupcake, iceCream, kite, strawberry } from './party'
+import { wild } from './sets/wild'
+import { pets } from './sets/pets'
+import { nature } from './sets/nature'
+import { sea } from './sets/sea'
+import { growing } from './sets/growing'
+import { fruit } from './sets/fruit'
+import { food } from './sets/food'
+import { vehicles } from './sets/vehicles'
+import { play } from './sets/play'
+import { town } from './sets/town'
+import { outdoors } from './sets/outdoors'
+import { fantasy } from './sets/fantasy'
+import { things } from './sets/things'
+import { parties } from './sets/parties'
+import { adventures } from './sets/adventures'
 
 // A fixed order makes favourite pictures easy to find. Saves use the picture
 // and area names, so adding a page doesn't shuffle anyone's work.
-export const pictures = [
+const firstPictures = [
   butterfly, parrot, unicorn, rainbow, dinosaur, iceCream,
   ladybird, koala, rocket, turtle, castle, cat,
   fish, daisy, train, bee, cupcake, whale,
@@ -16,6 +31,26 @@ export const pictures = [
   octopus, strawberry, boat, plane, caterpillar, digger,
   cottage, kite, crab, crown, bear, balloons,
 ]
+
+export const collections = [
+  { name: 'First book', pictures: firstPictures },
+  { name: 'Wild animals', pictures: wild },
+  { name: 'Farm and pets', pictures: pets },
+  { name: 'Bush friends', pictures: nature },
+  { name: 'Underwater', pictures: sea },
+  { name: 'Garden', pictures: growing },
+  { name: 'Fruit and veg', pictures: fruit },
+  { name: 'Tasty treats', pictures: food },
+  { name: 'On the move', pictures: vehicles },
+  { name: 'Playtime', pictures: play },
+  { name: 'Around town', pictures: town },
+  { name: 'Outdoors', pictures: outdoors },
+  { name: 'Space and magic', pictures: fantasy },
+  { name: 'My things', pictures: things },
+  { name: 'Celebrations', pictures: parties },
+  { name: 'Adventures', pictures: adventures },
+]
+export const pictures = collections.flatMap(collection => collection.pictures)
 
 export const crayons = {
   red: '#fa5355', orange: '#ff922b', yellow: '#ffcf2c', green: '#40bf80', aqua: '#36cfd5', blue: '#3b9cf1',
@@ -51,6 +86,10 @@ export class Page {
 
   constructor(readonly picture: Picture) {
     this.fills = loadFills(picture)
+  }
+
+  get blank() {
+    return Object.keys(this.fills).length === 0
   }
 
   private set(fills: Fills) {

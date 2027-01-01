@@ -64,3 +64,22 @@ export function star(name: string, x: number, y: number, size: number) {
 export function rays(count: number, x: number, y: number, draw: (n: number) => string) {
   return Array.from({ length: count }, (_, i) => turn(i * 360 / count, x, y, draw(i + 1))).join('')
 }
+
+export function flower(name: string, x: number, y: number, size: number) {
+  return motif(name, x, y, size, 'M-8-15C-9-30 9-30 8-15C21-24 30-8 17 0C30 8 21 24 8 15C9 30-9 30-8 15C-21 24-30 8-17 0C-30-8-21-24-8-15')
+    + oval(name + ' centre', x, y, size * .15)
+}
+
+export function leaf(name: string, x: number, y: number, size: number, angle = 0) {
+  return turn(angle, x, y,
+    motif(name, x, y, size, 'M-25 0Q-6-30 25 0Q4 30-25 0'),
+    line('M' + (x - size / 2) + ' ' + y + 'h' + size * .58, 3))
+}
+
+export function cloud(name: string, x: number, y: number, size: number) {
+  return motif(name, x, y, size, 'M-16 12C-30 12-28-5-15-5Q-13-14-6-11C-2-24 17-17 15-5C29-6 29 12 16 12')
+}
+
+export function sun(x: number, y: number, r: number) {
+  return oval('Sun', x, y, r) + rays(8, x, y, () => line('M' + x + ' ' + (y - r - 7) + 'v-10', 5))
+}

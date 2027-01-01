@@ -83,15 +83,17 @@
   border-radius: 50%;
   box-shadow: 0 .6cqmin #e4c28a, 0 1.1cqmin 1.3cqmin #1b614833;
 }
-.colour-tools button:disabled svg { opacity: .36; }
+.colour-nav button:disabled svg, .colour-tools button:disabled svg { opacity: .36; }
 .colour-nav button:active, .colour-tools button:active:not(:disabled) { scale: .93; }
 .colour-nav svg, .colour-tools svg { width: 58%; height: 58%; }
 .colour-tools .colour-clear { color: #cc5053; background: #ffe1cb; }
 .colour-eraser svg { width: 74%; height: 74%; }
 .colour-eraser[aria-pressed="true"] { outline: .7cqmin solid #7f478c; background: #ffdcf5; }
+.colour-nav .colour-random { background: #ffdf79; }
+.colour-nav .colour-random svg { width: 74%; height: 74%; }
 .colour-nav .turn-page { color: #fffef9; background: #169f9b; box-shadow: 0 .6cqmin #117d78, 0 1cqmin 1.5cqmin #1b614833; }
 .colour-nav .browse-colouring {
-  width: min(100% - 2.4 * var(--key), 3.65 * var(--key));
+  width: min(100% - 3.54 * var(--key), 3.65 * var(--key));
   border-radius: var(--key);
   display: flex;
   align-items: center;
@@ -104,8 +106,8 @@
 }
 .browse-colouring svg { width: 1.4em; height: 1.4em; flex: none; }
 .colour-page-info { display: grid; justify-items: center; gap: .12em; }
-.colour-name { font-size: .82em; white-space: nowrap; }
-.colour-count { font-size: .75em; }
+.colour-name { font-size: .82em; line-height: 1.02; text-wrap: balance; }
+.colour-count { font-size: .75em; white-space: nowrap; }
 .browse-colouring.coloured { background: #fff19f; }
 .crayons {
   grid-area: crayons;
@@ -163,8 +165,8 @@
   .colouring { --side: min(94cqh, 49cqw); --crayon: clamp(36px, 15cqh, 66px); --space: 6px; }
   .crayons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .colour-nav, .colour-tools { gap: 5px; }
-  .colour-name { display: none; }
-  .colour-count { font-size: 1em; }
+  .colour-page-info { display: none; }
+  .colour-nav .browse-colouring { width: var(--key); }
 }
 @container (aspect-ratio < 1.18) or (width < 440px) {
   .colouring {
@@ -194,7 +196,7 @@
   .colour-nav, .colour-tools { gap: .45em; }
   .colour-page-info { display: none; }
   .browse-colouring svg { width: 1.65em; height: 1.65em; }
-  .colour-nav .browse-colouring { width: min(2.2 * var(--key), 100% - 2.25 * var(--key)); }
+  .colour-nav .browse-colouring { width: min(2.2 * var(--key), 100% - 3.27 * var(--key)); }
 }
 /* In a small split window put the crayons beside the picture so the
    controls don't use up most of the available drawing space. */
@@ -209,3 +211,50 @@
   }
   .crayons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+@container (aspect-ratio >= .68) and (width < 345px) {
+  .colouring { --key: 36px; column-gap: 2px; }
+  .colour-tools, .colour-nav { gap: max(1px, (100cqw - 294px) / 7); }
+  .colour-nav .browse-colouring { width: var(--key); }
+}
+
+.colour-tabs {
+  display: flex;
+  padding: 0 1.5% 1.6%;
+  justify-content: center;
+  gap: max(4px, 1.5%);
+}
+.colour-tabs button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .32em;
+  height: clamp(37px, 7vmin, 52px);
+  width: 30%;
+  font: 600 clamp(15px, 3.3vmin, 23px)/1 Fredoka, sans-serif;
+  border-radius: 100px;
+  color: #684274;
+  background: #f1e2f6;
+}
+.colour-tabs svg { width: 1.1em; height: 1.1em; }
+.colour-tabs [aria-pressed="true"] { background: #8f4ca3; color: white; }
+.colour-tabs :disabled { opacity: .55; }
+.colouring-list .colour-thumbnail {
+  min-width: 0;
+  width: 100%;
+  contain: layout paint;
+}
+.colour-thumbnail[aria-description]::after {
+  content: '';
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  width: 10%;
+  height: 10%;
+  border-radius: 100%;
+  background: #1baf8c;
+  border: 2px solid white;
+}
+.colour-topic { color: #774686; font-size: clamp(14px, 3vw, 22px); font-weight: 600; padding: 4% 2% 6%; }
+.colour-topic svg { width: 84%; margin: 0 auto; }
+.colour-topic-name { grid-column: 1 / -1; text-align: center; font-size: clamp(19px, 3.5vw, 25px); font-weight: 600; }

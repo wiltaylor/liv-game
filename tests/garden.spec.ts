@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Locator } from '@playwright/test'
 
-const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot', 'Tiny Town', 'X & O', 'Colouring In']
+const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot', 'Tiny Town', 'X & O', 'Colouring In', 'Jigsaw', 'Fireworks']
 const byName = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function press(button: Locator) {
@@ -174,7 +174,7 @@ test('production game and its art and audio work offline from a project subdirec
     return files.filter(file => file.url.startsWith(scope + 'audio/'))
       .map(file => file.url.split('/').pop()).sort()
   })
-  expect(clips).toEqual(['bloop', 'chirp', 'cow', 'crunch', 'ding', 'duck', 'hen', 'horse',
+  expect(clips).toEqual(['bloop', 'chirp', 'cow', 'crackle', 'crunch', 'ding', 'duck', 'hen', 'horse', 'launch',
     'pig', 'pop', 'sheep', 'tap', 'water'].map(clip => clip + '.mp3'))
   for (const game of games) {
     await press(byName(page, game))

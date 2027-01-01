@@ -6,9 +6,10 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
     [768, 1024], [1024, 768], [480, 320], [568, 320], [844, 390], [1366, 768],
   ]
   await page.goto('./')
-  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo', 'colouring']) {
+  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo', 'colouring', 'jigsaw', 'fireworks']) {
     if (game !== 'menu') await page.evaluate(hash => { location.hash = hash }, game)
     await expect(page.locator('#app')).toHaveAttribute('data-page', game)
+    if (game === 'jigsaw') await page.getByRole('button', { name: '16 pieces' }).click()
     await page.evaluate(() => document.fonts.ready)
     for (const [width, height] of viewports) {
       await page.setViewportSize({ width, height })

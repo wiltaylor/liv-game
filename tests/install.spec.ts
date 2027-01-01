@@ -228,10 +228,16 @@ test('an installed game waits for activation before offering to reopen', async (
   await expect(page.getByRole('button', { name: 'Update ready' })).toBeVisible()
 })
 
-test('a new offline version waits for the menu and preserves the saved town', async ({ page }) => {
+test('a new offline version waits for the menu and preserves the town and partly coloured pictures', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
-  await page.goto('./#town')
+  await page.goto('./#colouring')
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+  const face = page.getByRole('button', { name: 'Face', exact: true })
+  await face.press('Enter')
+  await expect(face).toHaveAttribute('aria-description', 'pink')
+  await page.getByRole('button', { name: 'Next picture' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Tiny Town' }).click()
   await page.getByRole('button', { name: 'Open plot 2' }).click()
   await page.evaluate(async () => {
     // A different worker URL triggers a real service worker change in this isolated browser.
@@ -247,4 +253,10 @@ test('a new offline version waits for the menu and preserves the saved town', as
   await Promise.all([page.waitForEvent('load'), ready.click()])
   await page.getByRole('button', { name: 'Tiny Town' }).click()
   await expect(page.getByRole('button', { name: 'Fruit shop 2' })).toBeVisible()
+  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Colouring In' }).click()
+  await expect(page.locator('.colour-paper > svg')).toHaveAccessibleName('Cheeky Parrot')
+  await page.getByRole('button', { name: 'Previous picture' }).click()
+  await expect(face).toHaveAttribute('aria-description', 'pink')
+  await expect(page.locator('.colour-paper [data-area]:not([fill="#ffffff"])')).toHaveCount(1)
 })

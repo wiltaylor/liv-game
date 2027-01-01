@@ -1,3 +1,4 @@
+import { collections, pictures } from '../src/games/colouring/book'
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
@@ -75,43 +76,60 @@ test('colours stay inside a region and can be replaced, erased, undone or reset'
   await expect(button(page, 'Clear picture')).toBeDisabled()
 })
 
-test('all 36 pictures have reachable independent areas and remember their colours offline', async ({ page, context }) => {
-  test.setTimeout(60000)
+test('all pictures have reachable independent areas and remember their colours offline', async ({ page, context }) => {
+  test.setTimeout(100000)
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
   await context.setOffline(true)
   await page.reload()
   const gallery = button(page, 'Choose a picture')
   const thumbs = page.locator('.colour-thumbnail')
   await press(gallery)
-  await expect(thumbs).toHaveCount(36)
+  expect(pictures).toHaveLength(336)
+  await expect(thumbs).toHaveCount(pictures.length)
+  expect(new Set(pictures.map(picture => picture.id)).size).toBe(pictures.length)
+  expect(new Set(pictures.map(picture => picture.art)).size).toBe(pictures.length)
   const names = await thumbs.evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label')!))
-  expect(new Set(names).size).toBe(36)
+  expect(new Set(names).size).toBe(pictures.length)
   expect(names).toContain('Cheeky Parrot')
   await press(button(page, 'Close'))
   await press(button(page, 'green'))
   const art = sheet(page)
-  for (const name of names) {
-    await expect(art).toHaveAccessibleName(name)
-    const parts = art.locator('[data-area]')
-    const labels = await parts.evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label')))
-    expect(labels.length, name).toBeGreaterThanOrEqual(4)
-    expect(new Set(labels).size, name).toBe(labels.length)
-    // Test visible paths, not the bounding boxes that overlap nested regions.
-    for (const part of await parts.all()) {
-      expect(await part.evaluate(targetPoint), name + ' / ' + await part.getAttribute('aria-label')).toBeDefined()
+  // Walk the whole book in the browser so each of the thousands of checks
+  // doesn't require a separate round trip through Playwright.
+  const problems = await page.evaluate(names => {
+    const failures: string[] = []
+    const next = document.querySelector<HTMLButtonElement>('.turn-page[aria-label="Next picture"]')!
+    for (const name of names) {
+      const svg = document.querySelector('.colour-paper > svg')!
+      if (svg.getAttribute('aria-label') !== name) failures.push('Wrong page at ' + name)
+      const parts = [...svg.querySelectorAll<SVGGeometryElement>('[data-area]')]
+      const labels = new Set(parts.map(part => part.getAttribute('aria-label')))
+      if (parts.length < 4 || labels.size !== parts.length) failures.push(name + ' has missing or repeated areas')
+      for (const part of parts) {
+        const box = part.getBoundingClientRect()
+        const samples = [.5, .25, .75, .1, .9, .35, .65]
+        const visible = samples.some(u => samples.some(v =>
+          document.elementFromPoint(box.x + box.width * u, box.y + box.height * v) === part))
+        if (!visible) failures.push(name + ' / ' + part.dataset.area + ' unreachable')
+      }
+      parts[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      if (parts[0].getAttribute('fill') !== '#40bf80') failures.push('Wrong colour on ' + name)
+      next.click()
     }
-    await fill(page, parts.first())
-    await expect(parts.first()).toHaveAttribute('fill', '#40bf80')
-    await press(button(page, 'Next picture'))
-  }
+    return failures
+  }, names)
+  expect(problems).toEqual([])
   await expect(art).toHaveAccessibleName(names[0])
   await press(button(page, 'Previous picture'))
   await expect(art).toHaveAccessibleName(names.at(-1)!)
   await page.reload()
   await expect(art).toHaveAccessibleName(names.at(-1)!)
   await press(gallery)
-  await expect(thumbs.locator('[fill="#40bf80"]')).toHaveCount(36)
-  await press(button(page, 'Cheeky Parrot'))
+  await expect(page.locator('.colour-thumbnail[aria-description="Has colours"]')).toHaveCount(pictures.length)
+  const parrot = button(page, 'Cheeky Parrot')
+  await parrot.scrollIntoViewIfNeeded()
+  await expect(parrot.locator('[fill="#40bf80"]')).toHaveCount(1)
+  await press(parrot)
   await expect(art).toHaveAccessibleName('Cheeky Parrot')
   await expect(art.locator('[fill="#40bf80"]')).toHaveCount(1)
   const { width, height } = page.viewportSize()!
@@ -187,4 +205,53 @@ test('koala points to a blank part, and storage failures keep the picture playab
   await press(button(page, 'blue'))
   await fill(page, button(page, 'Face'))
   await expect(button(page, 'Face')).toHaveAttribute('aria-description', 'blue')
+})
+
+test('topics and Mine lead back to the right pictures with their saved colours', async ({ page }) => {
+  await press(button(page, 'Choose a picture'))
+  await expect(button(page, 'My colours')).toBeDisabled()
+  await press(button(page, 'Topics'))
+  await expect(page.locator('.colour-topic')).toHaveCount(collections.length)
+  const topic = collections.at(-1)!
+  await press(button(page, topic.name))
+  await expect(page.locator('.colour-thumbnail')).toHaveCount(topic.pictures.length)
+  const last = topic.pictures.at(-1)!
+  await press(button(page, last.name))
+  await expect(sheet(page)).toHaveAccessibleName(last.name)
+  await fill(page, sheet(page).locator('[data-area]').first())
+  await page.reload()
+  await press(button(page, 'Choose a picture'))
+  await press(button(page, 'My colours'))
+  await expect(page.locator('.colour-thumbnail')).toHaveCount(1)
+  await expect(button(page, last.name).locator('[fill="#f565a9"]')).toHaveCount(1)
+  await press(button(page, 'All pictures'))
+  await expect(page.locator('.colour-thumbnail')).toHaveCount(pictures.length)
+})
+
+test('the dice skip even partly coloured pages and never clear a picture', async ({ page }) => {
+  const dice = button(page, 'Random blank picture')
+  await press(dice)
+  await expect(sheet(page)).not.toHaveAccessibleName('Butterfly')
+  await page.evaluate(items => {
+    localStorage.setItem('olivia-play-garden:colouring-page', 'butterfly')
+    // Leave just one blank page at the far end of the book.
+    for (const picture of items.slice(0, -1)) {
+      localStorage.setItem('olivia-play-garden:colouring-v1-' + picture.id, JSON.stringify({ [picture.area]: 'blue' }))
+    }
+  }, pictures.map(item => ({ id: item.id, area: item.art.match(/data-area="([^"]+)"/)![1] })))
+  await page.reload()
+  await expect(sheet(page).locator('[fill="#3b9cf1"]')).toHaveCount(1)
+  await press(dice)
+  await expect(sheet(page)).toHaveAccessibleName(pictures.at(-1)!.name)
+  await expect(dice).toBeDisabled()
+  await fill(page, sheet(page).locator('[data-area]').first())
+  await press(button(page, 'Next picture'))
+  await expect(dice).toBeDisabled()
+  await expect(sheet(page).locator('[fill="#3b9cf1"]')).toHaveCount(1)
+  await press(button(page, 'Clear picture'))
+  await press(button(page, 'Next picture'))
+  await expect(dice).toBeEnabled()
+  await press(dice)
+  await expect(sheet(page)).toHaveAccessibleName('Butterfly')
+  await expect(button(page, 'Undo')).toBeEnabled()
 })

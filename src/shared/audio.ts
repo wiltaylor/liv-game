@@ -1,6 +1,6 @@
 import { read, save } from './storage'
 
-type Effect = 'pop' | 'bloop' | 'crunch' | 'ding' | 'water' | 'tap' | 'chirp'
+type Effect = 'pop' | 'bloop' | 'crunch' | 'ding' | 'water' | 'tap' | 'chirp' | 'launch' | 'crackle'
 export type Animal = 'cow' | 'pig' | 'sheep' | 'horse' | 'duck' | 'hen'
 type Clip = Effect | Animal
 

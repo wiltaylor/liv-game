@@ -14,6 +14,8 @@ import { cheekyParrot } from './games/parrot'
 import { buildTown } from './games/town'
 import { playXO } from './games/xo'
 import { colourIn } from './games/colouring'
+import { playJigsaw } from './games/jigsaw'
+import { launchFireworks } from './games/fireworks'
 
 const games = {
   bubbles: { title: 'Bubble Pop', play: playBubbles },
@@ -26,6 +28,8 @@ const games = {
   town: { title: 'Tiny Town', play: buildTown },
   xo: { title: 'X & O', play: playXO },
   colouring: { title: 'Colouring In', play: colourIn },
+  jigsaw: { title: 'Jigsaw', play: playJigsaw },
+  fireworks: { title: 'Fireworks', play: launchFireworks },
 }
 type GameId = keyof typeof games
 const ids = Object.keys(games) as GameId[]

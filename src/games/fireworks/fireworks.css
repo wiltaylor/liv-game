@@ -1,0 +1,77 @@
+#app[data-page="fireworks"] {
+  --title: #ffc833;
+  background: #0c155f url('/art/night.webp') center / 100% 100% no-repeat;
+}
+@media (orientation: portrait) {
+  #app[data-page="fireworks"] { background-image: url('/art/night-tall.webp'); }
+}
+[data-page="fireworks"] .game-title {
+  -webkit-text-stroke-color: #fff3ce;
+  filter: drop-shadow(0 .065em 0 #fa833c) drop-shadow(0 .1em .16em #291759);
+}
+[data-page="fireworks"] .stage { inset: 0; }
+[data-page="fireworks"] .game-heading { pointer-events: none; }
+[data-page="fireworks"] .helper { pointer-events: auto; }
+.firework-sky {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+.firework-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.firework-sky:focus-visible { outline: 4px solid #ffed7d; outline-offset: -7px; }
+.fireworks-rack {
+  --rocket: min(19cqw, 13.6cqh, 168px);
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), .5cqh);
+  left: var(--left);
+  right: var(--right);
+  display: flex;
+  justify-content: center;
+  gap: min(3.8cqh, 3cqw);
+  pointer-events: none;
+}
+.firework-rocket {
+  pointer-events: auto;
+  width: var(--rocket);
+  aspect-ratio: .65;
+  border-radius: 50% 50% 25% 25%;
+  touch-action: none;
+  transform-origin: center bottom;
+  transition: transform .22s;
+}
+.firework-rocket img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 .6cqmin .35cqmin #12082c9c);
+}
+.firework-rocket::before {
+  content: '';
+  position: absolute;
+  width: 88%;
+  height: 10%;
+  left: 6%;
+  bottom: 0;
+  background: #20104199;
+  border-radius: 100%;
+}
+.firework-rocket[aria-pressed="true"] { transform: translateY(-5%) scale(1.06); }
+.firework-rocket[aria-pressed="true"]::before {
+  background: #ffcc41;
+  box-shadow: 0 0 0 .48cqmin #fff7a1, 0 0 3cqmin 1cqmin #ffad33cc;
+}
+.firework-rocket[aria-pressed="true"] img { filter: drop-shadow(0 0 .95cqmin #ffd875); }
+.firework-rocket:focus-visible { outline-color: #fff5a1; }
+.firework-rocket.fired img { animation: firework-launch .45s ease-out; }
+.firework-rocket .hand { top: 48%; width: 70%; }
+@keyframes firework-launch {
+  15% { translate: 0 7%; scale: 1.07 .88; }
+  46% { translate: 0 -8%; scale: .92 1.06; }
+}
+@media (hover:hover) {
+  .firework-rocket:hover { transform: translateY(-8%) scale(1.08); }
+}
+.firework-status { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }

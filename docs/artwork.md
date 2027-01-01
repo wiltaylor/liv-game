@@ -496,7 +496,7 @@ Use case: illustration-story. A single square full-bleed picture book game backg
 
 ## Colouring In
 
-The 36 original [line drawings](../src/games/colouring) are SVG shapes written in TypeScript. Each named region can take a crayon colour. Small details such as whiskers and eyes let taps through to the region underneath. The gallery and PNG downloads use the same shapes as the game.
+The [colouring book](../src/games/colouring/book.ts) has 336 original line drawings made of SVG shapes written in TypeScript. The first 36 keep their original picture and region names so saved colours still match. The [15 new collections](../src/games/colouring/sets) each contain 20 more pictures. Each named region can take a crayon colour. Small details such as whiskers and eyes let taps through to the region underneath. The gallery and PNG downloads use the same shapes as the game.
 
 The built-in image generation tool created the menu cover and craft table in [public/art](../public/art).
 
@@ -522,6 +522,216 @@ Use case: illustration-story. A joyful single full bleed 3:2 landscape menu illu
 
 ```text
 Use case: game-asset. Single full bleed square background painting for a colourful toddler's colouring book website. Straight overhead flat-lay. Mint green craft table with softly mottled turquoise gouache paper texture, gorgeous sunny soft light from top left. The essential middle 84 percent is plain calm pale mint. Just a few gorgeously painted chunky wax crayons lying on the table around the outer edges, cropped off by the image edges, small cheerful pencil scribbles in between. Show only two grouped crayons at the left lower edge (coral pink and golden yellow) and a pair of lovely blue and purple crayons at the right upper edge. Chunky wrinkled paper wrappers with double bands and no text or logos, waxy tips. Loose little doodles of hearts, squiggly dashes, a small sketch of a daisy in white wax, a yellow star drawn with a crayon here and there along the very outside side edges of the table. Whimsical, polished traditional mixed media children's picture book illustration with painterly paper texture, bright gouache colours, dry crayon strokes, soft convincing shadows, pale luminous mint. No page, no paper sheet, no sketchbook, no palette, no paint, no UI, no human, no numbers, no words, no frame or borders, quiet open blank centre and blank top centre. Not photorealistic.
+```
+
+</details>
+
+## Jigsaw and Fireworks
+
+The built-in OpenAI image generation tool made the following paintings. The game renders the moving trails and bursts directly on the canvas.
+
+### Jigsaw and Fireworks menu pictures
+
+`jigsaw.webp`, `fireworks.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Game art sheet, portrait overall 3:4. Two separate horizontal 3:2 landscape picture book paintings stacked exactly one above the other, split on the horizontal centreline, full bleed edge to edge. No gutters, borders, words, letters, numbers, signatures or UI. Premium toddler's storybook illustration, soft hand-painted gouache, rich luminous colours, warm light, beautifully blended slight coloured pencil texture, simple adorable round shapes, no black outlines. Both paintings have large, very clear central subjects and simple edges so they will read at thumbnail size. Keep the most important subjects inside the centre 75% width and centre 70% height of each picture.
+TOP HALF picture: Three big, chunky colourful classic toy jigsaw puzzle pieces, a smiling bright turquoise piece at left with a cute little face and a golden yellow piece clicked together in the centre, and one loose pink piece floating at right playfully tilted. Each piece has iconic rounded jigsaw tabs and sockets and soft bevelled edges. Cheerful pale apricot peach background with a few white and yellow star sparkles. Fill the picture with the lovely play pieces.
+BOTTOM HALF picture: A brilliant golden yellow firework bursting open like a big flower in the middle of an indigo-blue purple night sky, smaller vibrant pink firework on the left, smaller turquoise firework on the right. Beautiful distinct rounded streaks, sparkly five-pointed stars, glowing dots and trails of light, fun and festive. A few soft lilac cloud tufts at the lower corners. No buildings or people.
+```
+
+</details>
+
+### Jigsaw tabletop
+
+`jigsaw-table.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. A single square full-bleed children's game background seen straight down from overhead. An inviting smooth pastel turquoise aqua painted wooden tabletop with a few very very faint horizontal plank seams, a subtle warm sunlit pale seafoam glow in the middle and a little soft dappled sunlight at the far edges. Luminous soft gouache paint with a subtle grain and delicate strokes of coloured pencil, charming, airy, premium children's picture book style. The centre 85% of the whole image must be a completely clear quiet uninterrupted light aqua surface; keep it open for playing. Frame the four extreme corners only with little touches of lush green trailing garden leaves, a few tiny white daisies with golden centres and a few pink flowers peeking in from beyond the image casting soft shadows, perhaps a single sweet red ladybug on a leaf. A couple of tiny pale star glints among the foliage. Very small clusters only at the edges, each at most 12 percent of the width or height. No objects on the table, no frame, no game pieces or cards or UI, no people, no text or watermark.
+```
+
+</details>
+
+### Jigsaw pictures
+
+The nine sheets use this shared prompt followed by the four subjects listed under each sheet. The 36 panels are saved as square WebP files in [the jigsaw folder](../public/art/jigsaw/). The game draws the interlocking cuts over the chosen picture.
+
+```text
+Use case: illustration-story. One high-resolution SQUARE game art sheet in a strict 2 by 2 grid of FOUR completely separate square full bleed children's picture book paintings, each scene fills one exact quadrant, meet at centre with no borders, gaps, margins, frames or dividing lines. Each scene will be used by itself for a toddler's matching game. No letters, numbers, words, text, UI, puzzle cuts, visible grid, signatures or watermarks. Charming, beautifully painted whimsical gouache with a subtle grain of coloured pencil, luminous dappled sunlight and warm reflected light. Saturated cheery pastels, fresh and vivid colours, round plump shapes and clear silhouettes. Expressive sweet little eyes with white glints, blush pink cheeks and happy smiles on the characters. No dark outlines or 3D rendering. Each scene must have ONE large centred hero filling most of its square with its entire face in frame, and a few lovely colourful details around the edges. Make all corners and sides of each picture visually distinct to help little children recognise where they belong. Each quadrant has its own palette.
+```
+
+<details>
+<summary>Sheet 1 — koala, lion, dinosaur, bunny</summary>
+
+```text
+Top left: An adorable fluffy silver-grey baby koala with round peach inner ears and a big dark oval nose wearing a little sprig of eucalyptus behind its ear, hugging a tree branch, turquoise sky, gum leaves and bright pink gum blossoms at the corners.
+Top right: A cheerful golden lion cub, round warm cinnamon mane, playing with a bright blue butterfly among yellow savanna grass and red flowers under a big acacia tree, peach sunset.
+Bottom left: A plump mint green long-necked baby dinosaur with yellow spots and tiny orange spikes on its back, a butterfly on its nose, lush prehistoric ferns, distant violet volcano and clouds.
+Bottom right: A smiling fluffy white bunny with one floppy ear in a little blue pinafore carrying a basket of red strawberries through a lush strawberry patch with white daisies and a garden fence.
+```
+
+</details>
+
+<details>
+<summary>Sheet 2 — whale, clownfish, octopus, turtle</summary>
+
+```text
+Top left: A round happy baby blue whale breaching and spouting a tiny rainbow of water, little yellow sailboat, white spray and crystalline turquoise waves under a bright sky and puffy clouds.
+Top right: Cheery orange-and-white striped clownfish swimming in a sunlit aqua tropical coral reef, purple fronds, little pink starfish, anemone and pearls of air.
+Bottom left: An adorable pink baby octopus with a big round head waving its curly arms above an open pirate treasure chest full of gold coins, clam, jewel, deep sapphire underwater adventure, beams of light.
+Bottom right: A sweet sea turtle with a bright green head and flippers, lovely patterned emerald and yellow shell above a seabed of orange branching coral and seaweed, sunbeams, tiny fish and bubbles.
+```
+
+</details>
+
+<details>
+<summary>Sheet 3 — train, biplane, tugboat, car</summary>
+
+```text
+Top left: A little red and yellow steam train with brass bell, blue wheels, a happy face and plumes of creamy smoke coming towards you along a curving track in lush rolling hills with a sunflower and tall pine tree.
+Top right: A cheerful puppy with long floppy brown ears and fluttering red scarf flying a bright golden yellow vintage biplane with a red spinning propeller through puffy white clouds in a blue summer sky with patchwork green countryside below.
+Bottom left: A jolly little orange tugboat with a smiling face on its bow, bright blue lifebuoy, red and cream striped lighthouse behind, teal sea, pink sunrise, white seagulls flying.
+Bottom right: A smiling fluffy white cat in a rounded ruby-red convertible car, turning along a country lane lined with daisies and a cheery apple tree, sunny fresh spring day.
+```
+
+</details>
+
+<details>
+<summary>Sheet 4 — castle, dragon, unicorn, toadstool</summary>
+
+```text
+Top left: A pink fairy-tale castle on a hill, with teal-tipped towers, fluttering gold flags, under a rainbow and clouds with pink rose bushes in the foreground.
+Top right: A very cute chubby friendly little purple baby dragon with tiny yellow horns, peach belly and teal wings sitting on a pile of colourful jewels, sunlight filtering through a grotto.
+Bottom left: A magical white unicorn foal with a swirled golden horn and flowing pastel rainbow mane cantering through pink and violet blossom trees under a luminous lavender sky with twinkling stars.
+Bottom right: A wonderful little red mushroom cottage with white spots, round yellow windows, a cheerful blue door and a curved stone path through ferns, daisies and fireflies in a magical woodland.
+```
+
+</details>
+
+<details>
+<summary>Sheet 5 — rocket, robot, panda, balloon</summary>
+
+```text
+Top left: A baby brown bear wearing a space helmet waving from the bubble window of a bright red toy rocket flying to the upper right, yellow plume of fire and sparkling trail in deep blue outer space, a crescent moon and little stars.
+Top right: A cute, friendly round teal robot with a silver smiling face, two yellow antennae and spring arms waving hello from an orange planet, colourful ringed planets and distant violet stars.
+Bottom left: A fluffy baby panda asleep on a glowing yellow crescent moon in a deep periwinkle night sky with hanging golden stars and billowing pastel pink clouds.
+Bottom right: A little red fox in a wicker basket under a big red, yellow, turquoise striped hot-air balloon flying over a green patchwork of fields and winding river, peach dawn sky with sun on the horizon.
+```
+
+</details>
+
+<details>
+<summary>Sheet 6 — puppy, duckling, penguin, squirrel</summary>
+
+```text
+Top left: A smiling brown puppy with a blue collar proudly carrying a bright red ball at the seaside, sandcastle, shell, beach umbrella, little turquoise waves behind.
+Top right: A joyful fluffy yellow duckling in bright red gumboots splashing in a rain puddle, yellow umbrella, dewdrops on leaves and a rainbow arching across pale blue sky.
+Bottom left: A laughing penguin chick in a red scarf speeding down a snowy hill on a wooden sled, snowflakes, snow-covered pines and teal mountains with a setting sun.
+Bottom right: A very sweet cinnamon squirrel holding an acorn in an autumn forest of gold, orange and scarlet maple leaves, mushrooms and pumpkins around a hollow log.
+```
+
+</details>
+
+<details>
+<summary>Sheet 7 — parrot, bee, frog, butterfly</summary>
+
+```text
+Top left: A bright red cheeky parrot with a big curved yellow beak, wide-open wings with blue and yellow feathers, among tropical palm leaves, pink hibiscus and a waterfall.
+Top right: A lovely plump bumblebee with fuzzy honey-yellow and black stripes and blue translucent wings hovering over a giant sunflower among little pink and blue flowers in a sunny meadow.
+Bottom left: A merry bright green frog on a water lily pad with a little golden crown, a dragonfly, soft pink lotus flowers and a lush pond with rushes in the late afternoon.
+Bottom right: A close-up of a lovely orange and turquoise butterfly with decorative spots and heart markings on large open wings above a bed of daisies, pretty lilac flowers, grasses and bright turquoise sky.
+```
+
+</details>
+
+<details>
+<summary>Sheet 8 — calf, tractor, pony, piglet</summary>
+
+```text
+Top left: A sweet baby black-and-white calf with a rosy pink nose and a golden bell on a red collar at an old wooden fence, red barn, green meadow of daisies and buttercups, blue sky.
+Top right: A little yellow chick in a straw hat driving a big red farm tractor with chunky black wheels happily through golden wheat fields, distant white windmill and sun.
+Bottom left: A beautiful smiling chestnut pony with a white blaze on its face, flowing blonde mane with little purple flowers galloping through a lavender field with distant mountains and sunset clouds.
+Bottom right: An adorable pink piglet with a curly tail happily splashing in a little mud puddle in front of a vegetable patch with orange pumpkins, corn, garden shed and a robin.
+```
+
+</details>
+
+<details>
+<summary>Sheet 9 — elephant, cake, raccoon, kangaroo</summary>
+
+```text
+Top left: An adorable elephant calf in a tiny party hat with a bunch of colourful balloons held in its trunk at a sunny garden party with pennant flags and confetti.
+Top right: A beautiful layered birthday cake frosted in strawberry pink with whipped cream swirls, rainbow sprinkles, strawberries, three small glowing striped candles, gifts and ribbons on a turquoise background with confetti.
+Bottom left: A laughing raccoon with a stripey tail having a picnic under the cherry trees on a red gingham blanket, wicker picnic basket full of fruit, sandwiches and a glass of lemonade.
+Bottom right: A sweet baby kangaroo peeking from its smiling mother's pouch watching bright pink, golden and turquoise fireworks light up a deep indigo starry sky over a lake with tiny cottages, gum leaves at the corners.
+```
+
+</details>
+
+### Fireworks lake
+
+`night.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Wide landscape 16:9 full bleed children's picture book background, a magical starry midsummer NIGHT over a tiny sleepy lakeside village. Hand-painted in rich luminous gouache, slightly textured coloured pencil details, soft round shapes, adorable and inviting. The whole TOP 75 percent must be an uninterrupted expansive dark cobalt and deep indigo blue open sky, very dark blue at the very top, turning to violet, periwinkle and a thin soft pink-gold glow near the very low horizon. A light scattering of pinprick little warm cream and cool blue stars and a few four-point white glimmers. A small glowing pale butter-yellow crescent moon high on the left at x=20%, y=24%. Keep centre dark, completely empty open night sky. A few tiny dusky pink cloud wisps only at distant horizon. The BOTTOM quarter is like a miniature painted storybook world: layered soft lilac hills, a strip of still lake reflecting the stars, clusters of tiny snug cottages at left and right with golden glowing windows, colourful red and teal roofs, tufts of dark turquoise rounded trees, and a sweet little windmill. A few fireflies among midnight bushes and little jewel-toned flowers at the very bottom corners. Very low horizon. Beautiful and enchanting, calm and restful. No people or animals, no text, no UI, no borders, no fireworks, no lettering, no watermark.
+```
+
+</details>
+
+### Portrait lake
+
+`night-tall.webp` uses the wide lake as its reference.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Make a matching tall 9:16 PORTRAIT phone background of this exact same starry night picture-book painting. Keep its lovely gouache texture, saturated colours, moon, hills, houses with glowing windows, flowers and reflections on the lake. Recompose so the TOP 75 percent of the image is dark, calm uninterrupted deep cobalt blue starry night sky. A small glowing crescent moon at upper left about 24% down the painting. Very low horizon with brightly lit lakeside cottages and windmill on the left and right framing the edge of the lake. Keep the beautiful reflections towards the very bottom. Same sense of distance and tiny buildings. No fireworks or characters. Single clean painting. No text, watermarks, panels or UI.
+```
+
+</details>
+
+### Firework rockets
+
+`firework-heart.webp`, `firework-star.webp`, `firework-rainbow.webp`, `firework-flower.webp`, `firework-planet.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: illustration-story. Landscape sprite sheet, five separate colourful TOY FIREWORK rockets in one horizontal row equally spaced side by side on a truly transparent background. All five have the same dimensions and same upright shape, each centred in one fifth of the image. Leave a fully transparent gap between them on all sides. Each is a very charming picture-book illustration in hand-painted gouache with coloured pencil highlights, rich luminous candy colours and round dimensional highlights. A classic chunky paper skyrocket, each shaped like a plump short vertical cylinder with a bright pointy cone hat wider than the cylinder like a little pointed roof, a short golden wooden stick extending downwards from the middle bottom. Cheerful glossy gold rim trim at bottom of cylinder. No fins. Facing forward, no tilt, all standing upright. Design each as a different colour with a SINGLE large, simple, very clearly legible symbol on its body, taking up the width of its body. From left to right:
+1. Rose pink with scarlet pink cone hat, large cream-white heart symbol.
+2. Orange with a yellow cone hat, large pale yellow five-pointed star symbol.
+3. Vivid bright blue body, red cone hat, large arched rainbow symbol with white clouds.
+4. Mint turquoise body with a green cone hat, large white daisy flower symbol with a yellow middle.
+5. Violet purple with a lilac cone hat, large golden ringed planet symbol.
+No text, faces, lettering, shadows under the objects, background, borders, flames, sparks, fireworks in the sky, smoke, explosions or extra objects. Five neat isolated individual sprites on transparent alpha.
+```
+
+</details>
+
+### Fireworks sound effects
+
+`launch.mp3` uses a short rising whistle. `crackle.mp3` mixes a soft pop with a shower of sparks. The two effects play separately at takeoff and when the firework opens. Both use the game’s speaker control.
+
+<details>
+<summary>View Sound prompts</summary>
+
+```text
+Short single gentle cartoon skyrocket launch sound effect for a toddler's touch game. Begins immediately with a little airy fwoosh and glides upwards like a soft slide whistle, trailing tiny fizzing sparks, then fades to silence. Cute, clear, warm, light, one quick ascending motion, isolated clean recording. Just the launch, no bang, no pop, no ambience, no voices or music.
+
+A single friendly toy firework blossoming overhead for a toddler's garden game. Immediately a round gentle low 'poom!' like popping a big bubble, then the lovely crisp delicate crackles of sparkling embers with a few tinkling little pops scattering out into the distance, fading naturally into silence. One charming cartoon firework effect. Soft, warm and magical. Clean, no harsh bang, no whistle, no ambience, no voices and no music.
+
+A beautiful sparkling firework crackle, a single firework heard from a safe distance. It blooms immediately into a small rounded pop followed by a prominent bright sustained shower of many tiny fizzy crackling snaps and sparkler sounds falling away to silence for the rest of the clip. Hear the magical cascade of sizzling, popping fireworks throughout. Bright, gentle, playful game sound effect, clear with no background noise, no voices or music.
 ```
 
 </details>
