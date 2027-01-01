@@ -184,8 +184,8 @@ h1 { margin: 0; font-weight: 700; }
   padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
 }
 .menu {
-  width: min(86vw, 121vh, 1500px);
-  width: min(86vw, 1.21 * var(--usable-height), 1500px);
+  width: min(86vw, 132vh, 1500px);
+  width: min(86vw, 1.32 * var(--usable-height), 1500px);
   container-type: inline-size;
   margin-bottom: 3vh;
   position: relative;
@@ -270,12 +270,15 @@ h1 { margin: 0; font-weight: 700; }
   animation: hover-friend 6s ease-in-out infinite reverse;
 }
 .choices {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.4cqw 2cqw;
+  --columns: 5;
+  --gutter: 2cqw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.4cqw var(--gutter);
 }
 .choice {
-  width: 100%;
+  width: calc((100% - (var(--columns) - 1) * var(--gutter)) / var(--columns));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -305,7 +308,7 @@ h1 { margin: 0; font-weight: 700; }
   height: 20%;
   background: var(--cream);
   font-weight: 650;
-  font-size: 2.49cqw;
+  font-size: 2.1cqw;
   letter-spacing: -.018em;
   line-height: 1;
   padding-bottom: .37cqw;
@@ -335,27 +338,28 @@ h1 { margin: 0; font-weight: 700; }
   #app[data-page="menu"], #app[data-page="bunny"], #app[data-page="artist"] {
     background-image: url("/art/portrait.webp"); background-size: 100% 100%;
   }
-  .menu { width: min(92vw, .708 * var(--usable-height)); }
   .masthead { height: 19cqw; }
   .logo { bottom: 5.6cqw; font-size: 6.95cqw; }
   .butterfly { top: auto; bottom: 2.5%; left: 8%; }
   .bee { right: 3cqw; top: 0; }
 }
-/* Twelve illustrations fit in complete rows at every orientation. */
+/* Centre a short final row as the garden changes shape. */
 @media (1/2 < aspect-ratio <= 1/1) {
-  .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu {
+    width: min(92vw, .61 * (var(--usable-height) - var(--edge) - var(--control)));
+    margin-block: calc(var(--edge) + var(--control)) 1dvh;
+  }
+  .choices { --columns: 3; }
   .choice { aspect-ratio: 1.26; }
   .label { font-size: 3.52cqw; }
 }
-/* A nearly square window needs space above the koala for the app controls. */
-@media (3/4 <= aspect-ratio <= 1/1) {
-  .menu {
-    width: min(92vw, .723 * (var(--usable-height) - var(--edge) - var(--control)));
-    margin-block: calc(var(--edge) + var(--control)) 1dvh;
-  }
+@media (.84 <= aspect-ratio <= 1) {
+  .menu { width: min(92vw, .94 * (var(--usable-height) - var(--edge) - var(--control))); }
+  .choices { --columns: 4; }
+  .label { font-size: 2.65cqw; }
 }
 @media (max-aspect-ratio: 1/2) {
-  .menu { width: min(92.5vw, .349 * var(--usable-height)); margin-bottom: 1.5dvh; }
+  .menu { width: min(92.5vw, .324 * var(--usable-height)); margin-bottom: 1.5dvh; }
   .masthead { height: 35cqw; }
   .logo {
     inset: auto 0 5.7cqw 16cqw;
@@ -369,9 +373,9 @@ h1 { margin: 0; font-weight: 700; }
   .peeking { width: 24cqw; left: -.6cqw; bottom: -2cqw; }
   .bee { width: 18cqw; top: 2cqw; right: auto; left: 6cqw; }
   .bee svg { top: 4cqw; }
-  .choices { grid-template-columns: repeat(2, 1fr); gap: 3.2cqw 3.8cqw; }
+  .choices { --columns: 2; --gutter: 3.8cqw; row-gap: 2.65cqw; }
   .choice {
-    aspect-ratio: 1.38;
+    aspect-ratio: 1.42;
     border-radius: 5.8cqw;
     border-width: 1.2cqw;
     box-shadow: 0 1.12cqw 0 #ecdbb8, 0 1.6cqw .6cqw #793e1428, 0 2.5cqw 3.7cqw #37512227;
@@ -381,6 +385,9 @@ h1 { margin: 0; font-weight: 700; }
   .cover { border-radius: 4.6cqw 4.6cqw 0 0; }
   .butterfly { display: none; }
 }
+@media (max-aspect-ratio: 1/2) and (width < 330px) {
+  .menu { width: min(92.5vw, .315 * var(--usable-height)); margin-top: var(--edge); }
+}
 @media (1/1 < aspect-ratio <= 6/5) {
   .menu { width: 87vw; }
   .bee { top: 1.2cqw; }
@@ -389,12 +396,12 @@ h1 { margin: 0; font-weight: 700; }
   :root { --control: 46px; --edge: 10px; }
   .butterfly { width: 6vw; }
 }
-@media (min-aspect-ratio: 31/20) {
-  .menu { width: min(89vw, 1.96 * var(--usable-height), 1750px); }
-  .choices { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2cqw 1.65cqw; }
-  .choice { aspect-ratio: 1.15; border-radius: 2.1cqw; border-width: .48cqw; }
+@media (min-aspect-ratio: 31/20) and (height > 500px), (min-aspect-ratio: 19/10) {
+  .menu { width: min(89vw, 2.08 * var(--usable-height), 1750px); }
+  .choices { --columns: 7; --gutter: 1.5cqw; row-gap: 1.8cqw; }
+  .choice { aspect-ratio: 1.1; border-radius: 1.8cqw; border-width: .43cqw; }
   .cover { border-radius: 1.6cqw 1.6cqw 0 0; }
-  .label { font-size: 1.84cqw; }
+  .label { font-size: 1.55cqw; }
 }
 @media (max-width: 369px) {
   .install { gap: .08em; padding: 0 .24em 0 .17em; }

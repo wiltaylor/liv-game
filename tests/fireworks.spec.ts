@@ -63,3 +63,65 @@ test('a sky launch rises, bursts with sound and is cleaned up when going home', 
   await expect(page.locator('canvas, .firework-rocket, .hand')).toHaveCount(0)
   await expect(button(page, 'Turn sound on')).toBeVisible()
 })
+
+test('Flower Pop grows each flower back and celebrates all six colours once per set', async ({ page }) => {
+  page.on('pageerror', error => { throw error })
+  await page.goto('./#flowers')
+  await button(page, 'Mute sound').click()
+  const names = ['Pink', 'Gold', 'Blue', 'Purple', 'Orange', 'Red']
+  const plants = page.locator('.flower-plant')
+  const status = page.getByRole('status')
+  await expect(plants).toHaveCount(6)
+
+  const pink = button(page, 'Pink flower')
+  await pink.press('Space')
+  await expect(pink).toBeDisabled()
+  await expect(status).toHaveText('Pink flower firework 1')
+  await expect(page.locator('.flower-plant[aria-description="Star collected"]')).toHaveCount(1)
+  await button(page, 'Show me where to tap').click()
+  await expect(button(page, 'Gold flower').locator('.hand')).toBeVisible()
+  await expect(pink).toBeEnabled()
+
+  for (const [i, name] of names.entries()) {
+    const plant = button(page, name + ' flower')
+    if (test.info().project.use.hasTouch) await plant.tap()
+    else await plant.click()
+    const encore = i === 5 ? '. Rainbow finale!' : ''
+    await expect(status).toHaveText(name + ' flower firework ' + (i + 2) + encore)
+    await expect(page.locator('.flower-plant[aria-description="Star collected"]')).toHaveCount((i + 1) % 6)
+  }
+  await expect(page.locator('.flower-plant[aria-disabled="false"]')).toHaveCount(6)
+  expect(await lit(page)).toBe(true)
+  await expect.poll(() => lit(page), { timeout: 7000 }).toBe(false)
+  await pink.click()
+  await expect(status).toHaveText('Pink flower firework 8')
+  await expect(page.locator('.flower-plant[aria-description="Star collected"]')).toHaveCount(1)
+})
+
+test('the tapped flower itself takes flight before the burst and Home stops the show', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./#flowers')
+  const purple = button(page, 'Purple flower')
+  await purple.locator('.flower-head').evaluate((image: HTMLImageElement) => image.decode())
+  await page.evaluate(() => {
+    const proto = CanvasRenderingContext2D.prototype
+    proto.drawImage = new Proxy(proto.drawImage, {
+      apply(draw, ctx, args) {
+        const source = args[0]
+        if (source instanceof HTMLImageElement) performance.mark(source.getAttribute('src')!)
+        return Reflect.apply(draw, ctx, args)
+      },
+    })
+  })
+  await purple.click()
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByName('./art/bloom-purple.webp').length)).toBeGreaterThan(0)
+  await expect(purple).toBeEnabled()
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: height, height: width })
+  await expect.poll(() => lit(page)).toBe(true)
+  await page.locator('.flower-plant').evaluateAll(buttons => buttons.forEach(item => (item as HTMLButtonElement).click()))
+  await expect(page.getByRole('status')).toContainText('Rainbow finale!')
+  await button(page, 'Home').click()
+  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(page.locator('canvas, .flower-plant, .hand')).toHaveCount(0)
+})

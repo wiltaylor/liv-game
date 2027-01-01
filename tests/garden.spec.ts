@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Locator } from '@playwright/test'
 
-const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot', 'Tiny Town', 'X & O', 'Colouring In', 'Jigsaw', 'Fireworks']
+const games = ['Bubble Pop', 'Feed Bunny', 'Little Artist', 'Animal Farm', 'My Garden', 'Shape Match', 'Cheeky Parrot', 'Tiny Town', 'X & O', 'Colouring In', 'Jigsaw', 'Fireworks', 'Memory', 'Flower Pop']
 const byName = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function press(button: Locator) {

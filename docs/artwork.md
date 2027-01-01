@@ -735,3 +735,77 @@ A beautiful sparkling firework crackle, a single firework heard from a safe dist
 ```
 
 </details>
+
+## Memory and Flower Pop
+
+Memory draws pairs from 30 existing pictures. The browser draws the card backs around `star.webp`. In Flower Pop each new flower head sits on the garden’s `bud.webp` stem. Canvas draws the spark trails and petals, with the launch and crackle effects from Fireworks.
+
+### Menu paintings
+
+`memory.webp` and `flowers.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. A portrait aspect ratio 3:4 illustration sheet for two game menu covers in a preschool picture book. TWO wide full-bleed landscape paintings stacked vertically, each fills exactly half the height with no borders, gutter, rounded corners, line or text between or inside them. Clean hard horizontal cut at 50%. Both panels are simple enough to be clear tiny thumbnails for a 3 year old. Beautiful handcrafted children's gouache and coloured pencil, subtle rough paper, rounded shapes, cosy warm light and luminous cheerful saturated jewel colours.
+TOP HALF: a memory match game. Close overhead view of exactly THREE toy playing cards fanned out on a sunny butter yellow and apricot background with a few white painted sparkles. Fat rounded corners and warm cream borders. The two main cards are large, fully visible, facing up SIDE BY SIDE, EACH shows an identical super cute orange baby fox head portrait with creamy white cheeks, pointy ears, dot eyes, little black nose and happy smile, both foxes have the same mint background. The smaller middle card sits BEHIND them peeking up between them, turned over showing a turquoise-blue card back with a bright yellow smiling five-pointed star. The matching foxes are the heroes, both very big, they are centred in this top panel.
+BOTTOM HALF: a magical firework flower. A big happy flower at lower centre, with wide rounded hot pink daisy petals and a sunny yellow smiling centre with dot eyes, pink cheeks, lush green stem and two little leaves. Behind and above this flower, a large luminous coral pink and gold firework blooming like flower petals with trails of glowing stars across a deep indigo and violet evening sky. Tiny teal grass and fireflies at the bottom corners. The pink flower and its matching pink firework are clearly visible. No text anywhere, no letters, numbers, card suits or prices, no realistic objects, hands, branding or UI.
+```
+
+</details>
+
+### Picnic blanket
+
+`blanket.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Full bleed SQUARE picture book painting, flat-lay looking directly down at a cosy sunny buttercream and soft peach gingham picnic blanket covering the entire picture. Big soft woven checks are subtle and very low contrast in the pale apricot yellow centre, with slightly richer orange checks toward the margins. Corners are gently folded with a little emerald fresh meadow grass peeking out. A couple of tiny, cut-off red strawberries and white daisies and a few little clover leaves just in the extreme corners. A very clear, calm background in the MIDDLE 85 percent where we will place the game pieces ourselves. Keep all decorations close to the outermost edges, out of the way. Sunny spring morning with faint dappled light on the edges and soft painted shadows. Warm whimsical gouache and dry crayon, softly textured paper grain with loose brushwork like a traditional Australian child's picture book, rounded adorable gentle style. No people, no animals, no faces, no baskets, no other objects, no game pieces, cards, writing, numbers, letters, logos or text.
+```
+
+</details>
+
+### Flower heads
+
+`bloom-pink.webp`, `bloom-gold.webp`, `bloom-blue.webp`, `bloom-purple.webp`, `bloom-orange.webp` and `bloom-red.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. A 3-column, 2-row sprite atlas of six DIFFERENT big smiling magical flower heads on a fully transparent background. Landscape 3:2 aspect ratio. Six objects total with one object centred inside each equal square cell. NO stems, NO leaves, no bodies, just the six separate round blossoms. Each flower head is centred, facing directly toward the viewer, symmetrical round, entirely visible with some breathing room and plenty of transparent space between objects. Same size and scale. All have an adorable big circular golden yellow centre, two shiny simple chocolate dot eyes with tiny white catchlights, little pink blush spots and a small joyful smile. Chunky rounded, puffy, plump petals. Bright saturated incandescent candy-coloured petals with delicate luminous lighter warm rims, a gentle sunny glimmer near each tip. Detailed traditional storybook gouache and pastel pencil, fine grain, soft rich dimensional colour, warm rim light, handcrafted texture for a high quality toddler's enchanted garden game, irresistibly cute and simple, soft shading with no harsh outlines.
+Top row left to right: a vivid candy pink cosmos with 8 round petals, a brilliant golden-yellow sunflower with lots of petals and a darker honey orange centre, a turquoise sky blue daisy with 10 plump petals.
+Bottom row left to right: a rich purple violet with five puffy rounded petals, a vivid tangerine flower with 6 round petals, a hot reddish coral zinnia with two layers of petals.
+Keep flowers equally spaced and at the same diameter. Front view, no cast shadows, no text or logos, no extra sparkles outside the petals, no stems, foliage, pots, ground or frames.
+```
+
+</details>
+
+### Twilight meadow
+
+`twilight.webp`
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. One full-bleed LANDSCAPE panoramic illustration in 16:9 of an enchanted twilit meadow at ground level in a magical picture book for toddlers. Upper 72 percent of canvas is very open, quiet indigo and midnight blue night sky, softly gradating down through rich violet and blush peach on horizon. The sky should be dark enough for overlay fireworks. A few tiny twinkling pinpoints of golden light and several little four-point star specks, very sparse and restrained. No large objects in sky, no moon, no fireworks. At the bottom quarter only, distant rolling lavender hills fade into a tiny faraway valley with a couple of amber-lit mushroom cottages at the very edges, and a close meadow carpet of lush turquoise blue-green forest grasses rising to the bottom 16 percent of frame. Golden glowing fireflies here and there in the grass. Softly lit leafy shrubs and delicate ferns just in the bottom corners, little pale turquoise leaves with glowing edges, clear central meadow. A few leafy branches just entering the very top left and top right corners like a theatre. Dreamy luminous scene, handcrafted storybook illustration in traditional gouache with delicate dry pastel, crayon grain and deep layered painted paper texture, enchanted blue hour. No big flowers or central objects, no animals, people, typography, buttons, text or interfaces. This is a background for a flower game, keep the central space clear for the characters we will add separately.
+```
+
+</details>
+
+### Portrait meadow
+
+`twilight-tall.webp` uses the wide meadow as its reference.
+
+<details>
+<summary>View prompt</summary>
+
+```text
+Use case: game-asset. Recompose this enchanted meadow background painting for a tall smartphone screen, portrait 9:16. Retain the original beautiful traditional gouache texture and colour palette, indigo blue twilight softly fading to mauve and rose, and the tiny mushroom houses with glowing windows. This is a portrait background, not a crop. Extend the sky up, add vertical space to the meadow below. Let the distant hills sit at 65% of image height. Tall near grasses and delicate blue-green leaves in bottom corners and little fireflies at the very bottom. Tiny mushroom cottages just at the far edges of the horizon at 65% height, no large objects. In the top 60 percent of the portrait frame, empty clear, dark blue night sky, a few very small glistening stars. Two leafy twigs entering very top corners. Preserve the considerable calm open space to allow fireworks to be placed later. No flowers, no people, characters, no fireworks, no words or UI.
+```
+
+</details>

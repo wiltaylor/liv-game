@@ -2,9 +2,9 @@
 
 [Play in your browser](https://wiltaylor.github.io/liv-game/)
 
-Twelve illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices or time limits.
+Fourteen illustrated games for little hands. Touch a picture to begin, tap the koala for a pointing hand, and use the house to come back. The speaker turns animal calls and sound effects on or off. There are no voices or time limits.
 
-[![The garden menu with a koala and twelve illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
+[![The garden menu with a koala and fourteen illustrated games](docs/garden.webp)](https://wiltaylor.github.io/liv-game/)
 
 | Game | How to play |
 | --- | --- |
@@ -20,6 +20,8 @@ Twelve illustrated games for little hands. Touch a picture to begin, tap the koa
 | [Colouring In](https://wiltaylor.github.io/liv-game/#colouring) | Choose from 336 pictures. Tap a crayon, then a shape. Tap the dice to find a blank picture. |
 | [Jigsaw](https://wiltaylor.github.io/liv-game/#jigsaw) | Put together 36 pictures with 4, 9 or 16 pieces each. Drag a piece into place or tap the piece and then its spot. |
 | [Fireworks](https://wiltaylor.github.io/liv-game/#fireworks) | Tap a rocket to launch a heart, star, rainbow, flower or planet. Tap the sky to aim the next one, or sweep a finger across the sky to launch a row. |
+| [Memory](https://wiltaylor.github.io/liv-game/#memory) | Turn over two cards. Find matching pictures to earn stars and keep the cards face up. |
+| [Flower Pop](https://wiltaylor.github.io/liv-game/#flowers) | Tap a flower and watch it fly up and burst into sparkling petals. Pick all six colours for a rainbow finale. |
 
 <p>
   <a href="https://wiltaylor.github.io/liv-game/#garden"><img src="docs/again.webp" width="19%" alt="The big pink Again button among three flowers"></a>
@@ -56,6 +58,17 @@ In **Jigsaw**, pick a size under the tray. The koala can show you which piece to
 
 In **Fireworks**, the glowing rocket shows which shape will burst when you tap the sky. The speaker mutes the launch and crackle sounds. With reduced motion enabled, the fireworks appear where you tap and fade gently.
 
+## Memory and Flower Pop
+
+<p>
+  <a href="https://wiltaylor.github.io/liv-game/#memory"><img src="docs/memory.webp" width="34%" alt="A pair of matching foxes and a gold star on the Memory board"></a>
+  <a href="https://wiltaylor.github.io/liv-game/#flowers"><img src="docs/flowers.webp" width="34%" alt="Six smiling flowers below blue, pink and orange fireworks shaped like petals"></a>
+</p>
+
+**Memory** starts with two pairs. Try four or six when you’re ready for a bigger board. Turn one card over and tap the koala for a hint about its partner. Each size remembers its cards and the pairs you’ve found. **New cards** starts a fresh round for that size with different pictures from a collection of 30.
+
+In **Flower Pop**, each flower grows back after launch. A little star on a leaf shows which colours you’ve tried. Once you’ve picked all six, rainbow fireworks light up the sky and you can collect the stars again.
+
 ## On a phone or tablet
 
 Scan this card with your phone camera or [open the game](https://wiltaylor.github.io/liv-game/) in a browser.
@@ -67,7 +80,7 @@ Tap **Install** in the top left of the game menu. In a short landscape window, l
 - **Android** — In Chrome, tap **Install app** and confirm. If Chrome hasn’t offered the prompt, use its **⋮** menu, choose **Install and create shortcut** or **Add to Home screen**, then **Install**.
 - **iPhone and iPad** — In Safari, tap **Share**, then **Add to Home Screen**. Look under **View More** if needed. Turn on **Open as Web App** if shown and tap **Add**.
 
-Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All twelve games can then open without a connection.
+Open the new **Play Garden** koala icon once while online. Let the pictures and sounds download before going offline. All fourteen games can then open without a connection.
 
 The installed game asks to open in full screen. On devices that open it in a window and support [full screen after a tap](https://web.dev/learn/pwa/app-design), use the four corners button at the top left of the menu. Some phones keep the status bar visible.
 
@@ -79,7 +92,7 @@ Tap **Update** on the main menu. On smaller screens, look for the two circular a
 
 If your installed game predates the Update button, open it while online, give it time to download, then fully close and reopen it.
 
-**Updating keeps your colours, including partly finished pictures.** The picture book, colouring pages, jigsaw progress for each size, town, garden and sound preference stay in the current browser or installed app on this device. Clearing app or site data removes them, including starred pictures. They don’t sync between devices.
+**Updating keeps your colours, including partly finished pictures.** The picture book, colouring pages, jigsaw progress, Memory boards, town, garden and sound preference stay in the current browser or installed app on this device. Clearing app or site data removes them, including starred pictures. They don’t sync between devices.
 
 The name Olivia is part of the public game. The game has no sign-in, advertising, analytics or backend. All artwork, audio and fonts are served with the game.
 

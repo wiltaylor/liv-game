@@ -2,9 +2,10 @@ export const rockets = ['Heart', 'Star', 'Rainbow', 'Flower', 'Planet'] as const
 export type Rocket = typeof rockets[number]
 
 type Spark = { x: number, y: number, colour: string, size: number, life: number }
+type Bloom = { colour: string, petals: number, sprite?: { head: HTMLImageElement, diameter: number } }
 export type Shell = {
   kind: Rocket, fromX: number, fromY: number, x: number, y: number,
-  radius: number, sparks: Spark[], start: number, flight: number, popped: boolean
+  radius: number, sparks: Spark[], start: number, flight: number, popped: boolean, bloom?: Bloom
 }
 
 const gold = '#ffae29'
@@ -16,9 +17,15 @@ const mint = '#36ffab'
 const colours = [pink, gold, lemon, mint, aqua, lilac]
 const tau = Math.PI * 2
 
+// Space the petal centres around the golden middle and leave a little
+// darkness between neighbouring petals, even on the smallest screens.
+function petalWidth(count: number) {
+  return .51 * Math.sin(Math.PI / count)
+}
+
 // Give the sparks initial velocities that trace a silhouette at full bloom.
 // The common drag and gravity keep them together as the shape falls away.
-function pattern(kind: Rocket) {
+function pattern(kind: Rocket, bloom?: Bloom) {
   const sparks: Spark[] = []
   function spark(x: number, y: number, colour: string, size = 1) {
     sparks.push({ x, y, colour, size, life: .78 + Math.random() * .22 })
@@ -58,6 +65,21 @@ function pattern(kind: Rocket) {
       }
       break
     case 'Flower':
+      if (bloom) {
+        // Launch sparks along the outline of each petal.
+        for (let i = 0; i < bloom.petals; i++) {
+          const angle = tau * i / bloom.petals
+          for (let j = 0; j < 8; j++) {
+            const t = tau * j / 8
+            const r = .64 + .36 * Math.cos(t)
+            const side = petalWidth(bloom.petals) * Math.sin(t)
+            spark(Math.sin(angle) * r + Math.cos(angle) * side,
+              -Math.cos(angle) * r + Math.sin(angle) * side, bloom.colour, j ? .74 : 1.45)
+          }
+        }
+        ring(11, .18, gold)
+        break
+      }
       for (let i = 0; i < 60; i++) {
         const t = tau * i / 60
         const r = .39 + .61 * Math.abs(Math.cos(3 * t))
@@ -76,8 +98,8 @@ function pattern(kind: Rocket) {
   return sparks
 }
 
-export function shell(kind: Rocket, fromX: number, fromY: number, x: number, y: number, radius: number, flight: number): Shell {
-  return { kind, fromX, fromY, x, y, radius, flight, sparks: pattern(kind), start: performance.now(), popped: false }
+export function shell(kind: Rocket, fromX: number, fromY: number, x: number, y: number, radius: number, flight: number, bloom?: Bloom): Shell {
+  return { kind, fromX, fromY, x, y, radius, flight, bloom, sparks: pattern(kind, bloom), start: performance.now(), popped: false }
 }
 
 // A small reusable glow per colour is much cheaper than a shadow filter for
@@ -115,8 +137,10 @@ function trail(ctx: CanvasRenderingContext2D, fromX: number, fromY: number, x: n
   ctx.stroke()
 }
 
-function rise(ctx: CanvasRenderingContext2D, t: number, dx: number, dy: number, radius: number) {
+function rise(ctx: CanvasRenderingContext2D, shot: Shell, width: number, height: number, radius: number, t: number) {
   // Coordinates relative to the burst, with a curved, slowing ascent.
+  const dx = (shot.fromX - shot.x) * width
+  const dy = (shot.fromY - shot.y) * height
   const x = (u: number) => dx * (1 - u) + radius * .2 * Math.sin(Math.PI * u)
   const y = (u: number) => dy * (1 - u) * (1 - .6 * u)
   for (let i = 0; i < 28; i++) {
@@ -129,6 +153,36 @@ function rise(ctx: CanvasRenderingContext2D, t: number, dx: number, dy: number, 
   ctx.globalAlpha = 1
   glow(ctx, x(t), y(t), radius * .27, gold)
   glow(ctx, x(t), y(t), radius * .12, lemon)
+  const sprite = shot.bloom?.sprite
+  if (sprite?.head.naturalWidth) {
+    const size = Math.min(width, height) * sprite.diameter * (1 - .82 * t ** 3)
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.translate(x(t), y(t))
+    ctx.rotate(.45 * Math.sin(Math.PI * t))
+    ctx.drawImage(sprite.head, -size / 2, -size / 2, size, size)
+  }
+}
+
+function drawPetals(ctx: CanvasRenderingContext2D, bloom: Bloom, spread: number, fall: number, elapsed: number) {
+  ctx.save()
+  ctx.translate(0, fall)
+  ctx.scale(spread, spread)
+  const width = petalWidth(bloom.petals)
+  const intensity = Math.max(0, Math.min(1, (1 - elapsed) * 1.7))
+  ctx.strokeStyle = ctx.fillStyle = bloom.colour
+  for (let i = 0; i < bloom.petals; i++) {
+    ctx.beginPath()
+    ctx.ellipse(0, -.64, width, .36, 0, 0, tau)
+    ctx.globalAlpha = .14 * intensity
+    ctx.fill()
+    ctx.lineWidth = .045
+    ctx.stroke()
+    ctx.globalAlpha = .85 * intensity
+    ctx.lineWidth = .018
+    ctx.stroke()
+    ctx.rotate(tau / bloom.petals)
+  }
+  ctx.restore()
 }
 
 export const lifetime = 1950
@@ -140,7 +194,7 @@ export function drawShell(ctx: CanvasRenderingContext2D, shot: Shell, width: num
   ctx.lineCap = 'round'
   ctx.globalCompositeOperation = 'lighter'
   if (age < shot.flight) {
-    rise(ctx, age / shot.flight, (shot.fromX - shot.x) * width, (shot.fromY - shot.y) * height, radius)
+    rise(ctx, shot, width, height, radius, age / shot.flight)
   } else {
     const elapsed = (age - shot.flight) / lifetime
     const t = still ? .36 : elapsed
@@ -149,10 +203,11 @@ export function drawShell(ctx: CanvasRenderingContext2D, shot: Shell, width: num
     const behind = 1 - Math.exp(-5.4 * tail)
     const fall = .49 * t * t
     ctx.scale(radius, radius)
+    if (shot.bloom) drawPetals(ctx, shot.bloom, spread, fall, elapsed)
     ctx.globalAlpha = Math.max(0, 1 - elapsed * 1.6)
     glow(ctx, 0, fall, .52, gold)
     shot.sparks.forEach(({ x, y, colour, size, life }, i) => {
-      const strength = Math.max(0, Math.min(1, (life - elapsed) * 2.3))
+      const strength = Math.max(0, Math.min(1, (life - elapsed) * 2.3)) * (shot.bloom ? .78 : 1)
       if (!strength) return
       const hx = x * spread
       const hy = y * spread + fall

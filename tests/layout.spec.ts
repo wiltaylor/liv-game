@@ -6,9 +6,10 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
     [768, 1024], [1024, 768], [480, 320], [568, 320], [844, 390], [1366, 768],
   ]
   await page.goto('./')
-  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo', 'colouring', 'jigsaw', 'fireworks']) {
+  for (const game of ['menu', 'bubbles', 'bunny', 'artist', 'farm', 'garden', 'shapes', 'parrot', 'town', 'xo', 'colouring', 'jigsaw', 'fireworks', 'memory', 'flowers']) {
     if (game !== 'menu') await page.evaluate(hash => { location.hash = hash }, game)
     await expect(page.locator('#app')).toHaveAttribute('data-page', game)
+    if (game === 'memory') await page.getByRole('button', { name: '6 pairs' }).click()
     if (game === 'jigsaw') await page.getByRole('button', { name: '16 pieces' }).click()
     await page.evaluate(() => document.fonts.ready)
     for (const [width, height] of viewports) {
@@ -16,7 +17,7 @@ test('menu, controls and play areas fit phones, tablets and landscape windows', 
       const problems = await page.evaluate(async () => {
         await new Promise(requestAnimationFrame)
         const issues = []
-        for (const control of document.querySelectorAll<HTMLElement>('button:not([hidden]), canvas, .colour-paper, h1')) {
+        for (const control of document.querySelectorAll<HTMLElement>('button:not([hidden]), canvas:not([aria-hidden="true"]), .colour-paper, h1')) {
           const { left, top, right, bottom, width, height } = control.getBoundingClientRect()
           const label = control.getAttribute('aria-label') || control.className
           if (left < -1 || top < -1 || right > innerWidth + 1 || bottom > innerHeight + 1) {

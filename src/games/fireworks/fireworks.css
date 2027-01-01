@@ -18,7 +18,7 @@
   touch-action: none;
   cursor: crosshair;
 }
-.firework-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.firework-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .firework-sky:focus-visible { outline: 4px solid #ffed7d; outline-offset: -7px; }
 .fireworks-rack {
   --rocket: min(19cqw, 13.6cqh, 168px);

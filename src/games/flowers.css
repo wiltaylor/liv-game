@@ -1,0 +1,83 @@
+#app[data-page="flowers"] {
+  --title: #ff67a7;
+  background: #0d1559 url('/art/twilight.webp') center / 100% 100% no-repeat;
+}
+[data-page="flowers"] .game-title {
+  filter: drop-shadow(0 .08em 0 #a22965) drop-shadow(0 .1em .16em #291759);
+}
+[data-page="flowers"] .stage { inset: 0; }
+[data-page="flowers"] .firework-canvas { pointer-events: none; }
+.flower-bed {
+  --bloom: min(13.8cqw, 21.3cqh);
+  position: absolute;
+  bottom: max(5cqh, var(--bottom));
+  left: var(--left);
+  right: var(--right);
+  display: grid;
+  grid-template-columns: repeat(6, var(--bloom));
+  justify-content: center;
+  gap: min(1.65cqw, 3.8cqh);
+}
+.flower-plant {
+  width: 100%;
+  aspect-ratio: 1 / 1.6;
+  border-radius: 45%;
+  touch-action: none;
+}
+.flower-plant:nth-child(odd) { top: -9%; }
+.flower-plant:nth-child(3), .flower-plant:nth-child(6) { translate: 0 6%; }
+.flower-plant:focus-visible { outline-color: #fffcac; }
+.flower-plant::before {
+  content: '';
+  position: absolute;
+  width: 78%;
+  height: 12%;
+  left: 11%;
+  bottom: -1%;
+  background: radial-gradient(ellipse, #052335b8, #08194300 70%);
+}
+.flower-plant img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 .6cqmin .5cqmin #13133680);
+}
+.flower-stem { width: 90%; height: 63%; left: 5%; bottom: 0; }
+.flower-plant .flower-head {
+  width: 100%;
+  aspect-ratio: 1;
+  inset: 0 0 auto;
+  filter: drop-shadow(0 .85cqmin .65cqmin #31144c66) drop-shadow(0 0 .85cqmin var(--glow));
+  transform-origin: 50% 75%;
+  animation: sway 4.2s var(--delay) ease-in-out infinite alternate;
+  transition: scale .42s cubic-bezier(.2, 1.7, .52, 1);
+}
+.flower-plant[aria-disabled="true"] .flower-head { scale: 0; transition: none; }
+.flower-plant .flower-star {
+  width: 34%;
+  aspect-ratio: 1;
+  right: 3%;
+  bottom: 9%;
+  scale: 0;
+  transition: scale .34s;
+  filter: drop-shadow(0 0 1cqmin #ffc02a);
+}
+.flower-plant[aria-description] .flower-star { scale: 1; }
+.flower-plant .hand { width: 55%; left: 50%; top: 27%; }
+@keyframes sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@media (hover: hover) {
+  .flower-plant:not([aria-disabled="true"]):hover .flower-head { scale: 1.07; }
+}
+@media (orientation: portrait) {
+  #app[data-page="flowers"] { background-image: url('/art/twilight-tall.webp'); }
+  .flower-bed {
+    --bloom: min(26cqw, 13cqh);
+    grid-template-columns: repeat(3, var(--bloom));
+    gap: .6cqh 4.5cqw;
+    bottom: max(3cqh, var(--bottom));
+  }
+  .flower-plant:nth-child(-n+3) { left: -7%; }
+  .flower-plant:nth-child(n+4) { left: 7%; }
+}

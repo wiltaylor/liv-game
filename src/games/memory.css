@@ -1,0 +1,213 @@
+#app[data-page="memory"] {
+  --title: #0c918e;
+  background: #ffe6b0 url('/art/blanket.webp') center / 100% 100% no-repeat;
+}
+
+.memory {
+  --columns: 2;
+  --rows: 2;
+  --key: clamp(40px, min(12cqw, 8cqh), 74px);
+  --gap: min(3cqmin, 24px);
+  --space: min(4.5cqmin, 32px);
+  --width: min(94cqw, 870px);
+  --height: calc(96cqh - 2 * var(--space) - 2 * var(--key));
+  display: grid;
+  grid-template-areas: 'score' 'cards' 'controls';
+  gap: var(--space);
+  place-items: center;
+}
+.memory[data-pairs="4"], .memory[data-pairs="6"] { --rows: 4; }
+.memory[data-pairs="6"] { --columns: 3; }
+.memory-board {
+  --max-width: calc((var(--width) - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  --max-height: calc((var(--height) - (var(--rows) - 1) * var(--gap)) / var(--rows));
+  --size: min(var(--max-width), .92 * var(--max-height), 335px);
+  grid-area: cards;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--columns), var(--size));
+}
+.memory-card {
+  aspect-ratio: .92;
+  width: 100%;
+  perspective: 900px;
+  border-radius: 16%;
+}
+.memory-back, .memory-front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: max(3px, .05 * var(--size)) solid #fffef0;
+  border-radius: 16%;
+  box-shadow: 0 calc(.034 * var(--size)) #e7b36b, 0 calc(.05 * var(--size)) calc(.07 * var(--size)) #91522866;
+  /* Swap visible sides at the edge of the turn. Some mobile browsers
+     otherwise paint the hidden picture through the back of the card. */
+  transition: transform .34s ease-in-out, visibility 0s .17s;
+  pointer-events: none;
+}
+.memory-back {
+  background:
+    radial-gradient(circle, #d9ffff42 0 10%, transparent 12%) 0 0 / 20% 20%,
+    linear-gradient(140deg, #3ad6cd, #12b1c6 52%, #138fc1);
+}
+.memory-back::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: max(1.4px, .011 * var(--size)) dashed #e7ffedaf;
+  border-radius: 12%;
+}
+.memory-back img {
+  width: 68%;
+  filter: drop-shadow(0 .7cqmin .35cqmin #125c8b61);
+}
+.memory-front {
+  background: linear-gradient(#fffef6, #fff3d6);
+  transform: rotateY(180deg);
+  visibility: hidden;
+}
+.memory-card.face-up .memory-back { transform: rotateY(-180deg); visibility: hidden; }
+.memory-card.face-up .memory-front { transform: rotateY(0); visibility: visible; }
+.memory-front img {
+  position: absolute;
+  width: 93%;
+  height: 89%;
+  object-fit: contain;
+  filter: drop-shadow(0 .4cqmin .28cqmin #89431331);
+}
+.memory-card.matched .memory-front {
+  background: #dbffe3;
+  border-color: #fffef0;
+  box-shadow: 0 calc(.034 * var(--size)) #73c786, 0 calc(.05 * var(--size)) calc(.07 * var(--size)) #91522842;
+}
+.memory-tick {
+  display: none;
+  position: absolute;
+  right: -7%;
+  bottom: -6%;
+  width: 29%;
+  aspect-ratio: 1;
+  place-items: center;
+  color: white;
+  background: #27b473;
+  border: max(2px, .02 * var(--size)) solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 .35cqmin .4cqmin #01604a48;
+}
+.memory-tick svg { width: 74%; height: auto; }
+.matched .memory-tick { display: grid; animation: hop .5s .1s; }
+.memory-card .hand { width: min(42%, 76px); left: 51%; top: 46%; }
+.memory-card:active:enabled { scale: .95; }
+@media (hover: hover) {
+  .memory-card:enabled:not(.face-up):hover { translate: 0 -2%; }
+}
+
+.memory-score, .memory-controls, .memory-sizes, .memory-stars, .memory-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.memory-score, .memory-controls button {
+  height: var(--key);
+  border-radius: var(--key);
+  background: var(--cream);
+  border: max(2px, var(--key) * .055) solid white;
+  box-shadow: 0 .55cqmin #e9bd7f, 0 1cqmin 1.4cqmin #a35a2940;
+  color: #8a4b32;
+}
+.memory-score {
+  grid-area: score;
+  font-size: calc(.4 * var(--key));
+  padding: 0 .8em;
+  gap: .52em;
+  white-space: nowrap;
+}
+.memory-score strong { font-weight: 600; }
+.memory-stars { gap: .12em; }
+.memory-stars svg { width: 1.3em; height: auto; fill: #f5e5bf; stroke: #e4c995; stroke-width: 2; }
+.memory-stars .earned { fill: #ffda26; stroke: #f29821; animation: hop .5s; }
+.memory-controls { grid-area: controls; gap: calc(.4 * var(--key)); }
+.memory-sizes { gap: calc(.15 * var(--key)); }
+.memory-controls button {
+  font-weight: 600;
+  font-size: calc(.42 * var(--key));
+  transition: scale .15s;
+}
+.memory-controls button:active { scale: .94; }
+.memory-sizes button { width: 3.5em; gap: .35em; }
+.mini-cards {
+  position: relative;
+  display: block;
+  width: 1.13em;
+  height: 1.12em;
+  rotate: -12deg;
+}
+.mini-cards::before, .mini-cards::after {
+  content: '';
+  position: absolute;
+  inset: 4% 33% 10% 0;
+  border-radius: 20%;
+  background: currentColor;
+}
+.mini-cards::after {
+  inset: 17% 0 -3% 36%;
+  border: max(1.5px, .09em) solid var(--cream);
+  rotate: 21deg;
+}
+.memory-sizes [aria-pressed="true"] {
+  background: #0a9e9c;
+  color: white;
+  box-shadow: 0 .55cqmin #077272, 0 1cqmin 1.4cqmin #a35a2933;
+}
+.memory-sizes [aria-pressed="true"] .mini-cards::after { border-color: #0a9e9c; }
+.memory-controls .memory-again { gap: .32em; padding: 0 .65em; color: #94428f; white-space: nowrap; }
+.memory-again svg { width: 1.22em; height: auto; }
+.memory.complete .memory-again {
+  background: #e54179;
+  color: white;
+  box-shadow: 0 .55cqmin #b92e56, 0 1cqmin 1.4cqmin #a35a2933;
+}
+@container (width < 361px) or ((aspect-ratio < 1.22) and (width < 505px)) {
+  .memory-controls { gap: calc(.26 * var(--key)); }
+  .memory-controls button { font-size: min(.4 * var(--key), 4.8cqw); }
+  .memory-sizes button { width: 3.3em; }
+  .memory-controls .memory-again { padding: 0 .5em; }
+}
+@container (aspect-ratio >= .82) {
+  .memory[data-pairs="4"] { --rows: 2; --columns: 4; }
+  .memory[data-pairs="6"] { --rows: 3; --columns: 4; }
+}
+@container (height < 300px) and (width < 361px) {
+  .memory { --key: 36px; --space: 2cqmin; --gap: 2cqmin; }
+}
+@container (aspect-ratio >= 1.22) and (width >= 361px) {
+  .memory {
+    --key: clamp(36px, min(11cqh, 5.4cqw), 80px);
+    --space: min(5cqw, 9cqh);
+    --gap: min(2.4cqh, 24px);
+    --width: calc(97cqw - 4.85 * var(--key) - var(--space));
+    --height: 94cqh;
+    grid-template-areas: 'cards score' 'cards controls';
+    grid-template-columns: auto calc(4.85 * var(--key));
+    grid-template-rows: 1fr 1fr;
+    row-gap: calc(.55 * var(--key));
+  }
+  .memory-score {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: .55em 0 .64em;
+    gap: .22em;
+    border-radius: .96em;
+    align-self: end;
+    font-size: calc(.55 * var(--key));
+  }
+  .memory-stars svg { width: 1.15em; }
+  .memory-controls { align-self: start; flex-direction: column; gap: calc(.45 * var(--key)); }
+  .memory-again { min-width: 9em; }
+}
+@container (height < 335px) and (aspect-ratio >= 1.22) and (width >= 361px) {
+  .memory { --key: 37px; --space: 3cqw; }
+  .memory-score { font-size: 17px; }
+}
